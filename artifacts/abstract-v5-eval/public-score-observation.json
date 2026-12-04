@@ -1,0 +1,14 @@
+{
+  "candidate_id": "cefc5f66670792dcedb8",
+  "submission_sha256": "8bfc5a03752f50b4982f2fb165aeeae8df694e83a2bb03d4bb8b56c2ae90824b",
+  "public_score": 0.64891,
+  "source": "user_report",
+  "independently_verified": false,
+  "reported_date_local": "2026-10-23",
+  "timezone": "Asia/Saigon",
+  "kaggle_page": "https://www.kaggle.com/competitions/assignment-data-mining-261/submissions#",
+  "previous_user_reported_catboost_public": 0.64493,
+  "delta_vs_previous_catboost_public": 0.00398,
+  "private_score_unknown": true,
+  "attribution": "Full ensemble comparison; not an isolated abstract-v5 effect."
+}

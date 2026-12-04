@@ -1,0 +1,22 @@
+{
+  "embeddings-title.npy": {
+    "source": "artifacts/specter2-abstracts-v5/embeddings-title.npy",
+    "sha256": "a6e1101c5c05bc462b798b2d947fd1772fd4507e745efe71e2d2ffd480acfb4b"
+  },
+  "embeddings-title_abstract.npy": {
+    "source": "artifacts/specter2-abstracts-v5/embeddings-title_abstract.npy",
+    "sha256": "0bfe9045832c40a619f4778f95d3404892b5546ffa520e4f49a64ebf2a4c2db4"
+  },
+  "embedding-rows.json": {
+    "source": "artifacts/specter2-abstracts-v5/embedding-rows.json",
+    "sha256": "0ccb5e04ca8dece2fcb840f967943fa1e5bbe416496de37cdfb2502c344f22ad"
+  },
+  "train.csv": {
+    "source": "artifacts/prepared-v1/train.csv",
+    "sha256": "d591c126e1a7554895a72749f04ea95be199526d1b05ebe42803783d8be4822a"
+  },
+  "test.csv": {
+    "source": "artifacts/prepared-v1/test.csv",
+    "sha256": "d114e625fc0003c717d421bb4b2c90097fe2b4b141319394b8bacb6553edc032"
+  }
+}

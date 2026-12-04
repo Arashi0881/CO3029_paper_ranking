@@ -1,0 +1,5 @@
+active-inputs/*.csv -text
+active-inputs/*.json -text
+active-inputs/*.npy -text
+active-inputs/outer/*.csv -text
+active-inputs/outer/*.json -text

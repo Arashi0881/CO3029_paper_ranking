@@ -1,0 +1,14 @@
+{
+  "branch_id": "ff368520f722cdb0fef7c1e72dd6ebe88dfd3bd05a119bb883f6f39b87f0e374",
+  "selections": {
+    "outer-0": "8faa091a38082f6b442e3920a7d5195360feb56c3aa663e36368ebde994c0df6",
+    "outer-1": "290265ead7a3f48be19b3813b92a2b4949a0392a9f987a2bdeb0c5c740eb2a2d",
+    "outer-2": "75a7946bf9383955fd09faa5ec05f963d5db493abac472579d5c1434fdd9f8ad",
+    "outer-3": "ccadb53ade906c38e2bb687a083fd37d48e484b60d9e9517b23aff85800e988f",
+    "outer-4": "565d1dceb11cfe842ca0f0881fe6b8612d8df69ed025566edbb73265bfab70be"
+  },
+  "curve_sha256": "15821bd74287ff64d945e0f1ccc2659da114838ed21d98066f3212ae1a7b7390",
+  "curve_rows": 600,
+  "outer_evaluated": false,
+  "original_cpu_invariance_pass": false
+}

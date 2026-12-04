@@ -1,0 +1,32 @@
+{
+  "protocol_hash": "3601ea5765e1f3bf65282fe139e07df3f0676ebdf41c53681669064c323b5758",
+  "evaluation_selection_sha256": "dc13c49e9732c5e4f1303ef9f8933aeb0c2313171cb601de091e63ef4f5c652b",
+  "candidate": {
+    "version": "v5",
+    "head": "ridge",
+    "recipe": "fusion",
+    "weight": 0.1,
+    "policy": {
+      "kind": "fraction",
+      "value": 0.65
+    },
+    "candidate_id": "cefc5f66670792dcedb8",
+    "status": "complete",
+    "n_cv": 21,
+    "n_halves": 120,
+    "mean_Q": 0.5441217870439381,
+    "mean_R": 0.8147700986896966,
+    "mean_score": 0.652439441199069,
+    "mean_panel_score": 0.6371059599349109,
+    "repeat_scores": [
+      0.6529599993568536,
+      0.6518290973575304,
+      0.6525292268828233
+    ]
+  },
+  "selection_mode": "explicit_user_override",
+  "automatic_gate_passed": false,
+  "authorization": "User requested replacing the selected model with best v5 and generating submission.",
+  "release_script_sha256": "2fa879e31d0c465483e5c0504c012d8a5616668ae567fa8edc1510da74315f22",
+  "research_selection_feedback": false
+}

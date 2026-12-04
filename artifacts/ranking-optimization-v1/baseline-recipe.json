@@ -1,0 +1,35 @@
+{
+  "specter_alpha": 0.1,
+  "specter_weight": 0.5,
+  "metadata_ensemble": {
+    "family": "ensemble",
+    "component_ids": [
+      "4a364da329819a57796d",
+      "c1a6d12a802c7a6bb254"
+    ],
+    "weight": 0.75,
+    "mode": "percentile",
+    "heads": 2,
+    "model_id": "e5577ab88acb1980f52a"
+  },
+  "metadata_components": [
+    {
+      "family": "logistic",
+      "representation": "HY",
+      "min_df": 2,
+      "regularization": 1,
+      "metadata": false,
+      "heads": 1,
+      "model_id": "4a364da329819a57796d"
+    },
+    {
+      "family": "ridge",
+      "representation": "W",
+      "min_df": 2,
+      "regularization": 1,
+      "metadata": true,
+      "heads": 1,
+      "model_id": "c1a6d12a802c7a6bb254"
+    }
+  ]
+}

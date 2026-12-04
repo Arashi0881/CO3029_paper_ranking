@@ -1,0 +1,40 @@
+{
+  "manifest_sha256": "005d8f7353e96a9f5e0a874166f4eaa04348fc25d6de75ac6cc858fd2e0dab4b",
+  "rows": 3090,
+  "found": 2419,
+  "coverage": 0.7828478964401294,
+  "train_found": 1976,
+  "test_found": 443,
+  "newly_recovered": 18,
+  "gains_by_split": {
+    "train": 13,
+    "test": 5
+  },
+  "lost_vs_v4": [
+    {
+      "split": "test",
+      "id": "1032",
+      "reason": "known generic-title mismatch excluded"
+    }
+  ],
+  "existing_abstracts_reselected": 0,
+  "source_v4_outputs_unchanged": true,
+  "evidence_files_verified": 948,
+  "selected_candidate_identity_checks": 2419,
+  "training_loader_compatible": true,
+  "remaining": 671,
+  "missing_reasons": {
+    "no_source_url": 281,
+    "fulltext_no_extractable_abstract": 9,
+    "identity_review": 17,
+    "access_blocked": 335,
+    "metadata_only": 28,
+    "retryable_error": 1
+  },
+  "author_queries_completed": 689,
+  "paper_recoveries_completed": 672,
+  "tests_passed": 9,
+  "model_fits": 0,
+  "new_network_requests_during_audit": 0,
+  "gains_csv_sha256": "65a4f04ec5ae00157a99ab98c0c920094e5f79db68e03c39f365f31a2149c5c4"
+}

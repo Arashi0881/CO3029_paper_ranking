@@ -1,0 +1,36 @@
+{
+  "reported_date": "2026-11-29",
+  "public_score": 0.65036,
+  "source": "user_report",
+  "independently_verified": false,
+  "source_url": "https://www.kaggle.com/competitions/assignment-data-mining-261/submissions",
+  "web_page_access": "not_accessible_via_web_tool",
+  "submission_file": "D:\\Code\\Datamining\\DataMining\\src\\artifacts\\ce-adapter-submission-v1\\returned-inference\\submission_ce_adapter_inner_selected.csv",
+  "submission_sha256": "6b0633099ecf0dad96f8e83f4061a7c6434de8122214a90592a66a3f6dad6d33",
+  "source_verification_sha256": "3e21ab032dc0e1b419a49ce0d817c459a6de1fbd47e3f6095cb8c1acf52b3cee",
+  "active_public_score": 0.64891,
+  "delta_public_vs_active": 0.00145,
+  "bagged_TA_public_score": 0.64615,
+  "delta_public_vs_bagged_TA": 0.00421,
+  "inference_device": "cpu",
+  "epochs": [
+    5,
+    8,
+    3,
+    8,
+    8
+  ],
+  "blend_weights": [
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3
+  ],
+  "aggregation": "mean5permodelactiveadapterpercentileblends_top65_once",
+  "leaderboard_selection_independent": false,
+  "development_gate_passed": false,
+  "candidate_outer_score_for_test_aggregation": null,
+  "active_changed": false,
+  "private_score_unknown": true
+}

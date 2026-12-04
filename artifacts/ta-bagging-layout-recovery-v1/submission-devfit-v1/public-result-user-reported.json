@@ -1,0 +1,18 @@
+{
+  "reported_date": "2026-11-29",
+  "public_score": 0.64615,
+  "source": "user_report",
+  "independently_verified": false,
+  "submission_file": "submission_bagged_ta_top65.csv",
+  "submission_sha256": "5d6e2afac78905ac7dab2612b7d6a45bddee69702618ac6af978e719b459f711",
+  "release_commit_sha256": "f5ea268bbfca0cc75e7c09d94d07f340b083497d439b666bda234d81004a52af",
+  "active_public_score": 0.64891,
+  "active_public_source": "user_report",
+  "delta_public_vs_active": -0.00276,
+  "comparable_fit_scope": false,
+  "new_TA_fit_rows": 2181,
+  "active_TA_fit_rows": 2494,
+  "attribution_limit": "Observed submission result; cannot isolate bagging from TA fit-scope change. No test labels inferred, no grid or activation.",
+  "active_changed": false,
+  "private_score_unknown": true
+}

@@ -1,0 +1,6068 @@
+{
+  "schema_version": 1,
+  "dataset_id": "290415e24e13d7599405d1b85aeb7f269ce3f13b6a68768f03d8f4c53ec4ecd5",
+  "row_counts": {
+    "train": 2494,
+    "test": 596,
+    "sample": 596
+  },
+  "label_counts": {
+    "1": 903,
+    "2": 514,
+    "3": 438,
+    "4": 367,
+    "5": 272
+  },
+  "metadata": {
+    "train": {
+      "id": {
+        "n": 2494,
+        "missing": 0,
+        "missing_rate": 0.0,
+        "unique_nonmissing": 2494
+      },
+      "title": {
+        "n": 2494,
+        "missing": 0,
+        "missing_rate": 0.0,
+        "unique_nonmissing": 2485,
+        "mean_characters": 66.68524458700882
+      },
+      "venue": {
+        "n": 2494,
+        "missing": 0,
+        "missing_rate": 0.0,
+        "unique_nonmissing": 5
+      },
+      "year": {
+        "n": 2494,
+        "missing": 0,
+        "missing_rate": 0.0,
+        "unique_nonmissing": 11,
+        "invalid_nonempty": 0,
+        "outside_1500_2027": 0
+      },
+      "authors": {
+        "n": 2494,
+        "missing": 192,
+        "missing_rate": 0.07698476343223737,
+        "unique_nonmissing": 2162,
+        "mean_characters": 42.27064955894146
+      },
+      "doi": {
+        "n": 2494,
+        "missing": 0,
+        "missing_rate": 0.0,
+        "unique_nonmissing": 2456,
+        "identifier_types": {
+          "doi": 1458,
+          "semantic_scholar": 1011,
+          "other": 25
+        }
+      }
+    },
+    "test": {
+      "id": {
+        "n": 596,
+        "missing": 0,
+        "missing_rate": 0.0,
+        "unique_nonmissing": 596
+      },
+      "title": {
+        "n": 596,
+        "missing": 0,
+        "missing_rate": 0.0,
+        "unique_nonmissing": 596,
+        "mean_characters": 65.66778523489933
+      },
+      "venue": {
+        "n": 596,
+        "missing": 0,
+        "missing_rate": 0.0,
+        "unique_nonmissing": 4
+      },
+      "year": {
+        "n": 596,
+        "missing": 0,
+        "missing_rate": 0.0,
+        "unique_nonmissing": 10,
+        "invalid_nonempty": 0,
+        "outside_1500_2027": 0
+      },
+      "authors": {
+        "n": 596,
+        "missing": 41,
+        "missing_rate": 0.06879194630872483,
+        "unique_nonmissing": 548,
+        "mean_characters": 44.66275167785235
+      },
+      "doi": {
+        "n": 596,
+        "missing": 0,
+        "missing_rate": 0.0,
+        "unique_nonmissing": 595,
+        "identifier_types": {
+          "doi": 359,
+          "semantic_scholar": 235,
+          "other": 2
+        }
+      }
+    }
+  },
+  "shift": {
+    "id": {
+      "test_n": 596,
+      "unseen_values_count": 596,
+      "unseen_values_rate": 1.0,
+      "meaning": "descriptive raw-value comparison, not a fitted feature"
+    },
+    "title": {
+      "test_n": 596,
+      "unseen_values_count": 596,
+      "unseen_values_rate": 1.0,
+      "meaning": "descriptive raw-value comparison, not a fitted feature"
+    },
+    "venue": {
+      "test_n": 596,
+      "unseen_values_count": 0,
+      "unseen_values_rate": 0.0,
+      "meaning": "descriptive raw-value comparison, not a fitted feature"
+    },
+    "year": {
+      "test_n": 596,
+      "unseen_values_count": 0,
+      "unseen_values_rate": 0.0,
+      "meaning": "descriptive raw-value comparison, not a fitted feature"
+    },
+    "authors": {
+      "test_n": 596,
+      "unseen_values_count": 528,
+      "unseen_values_rate": 0.8859060402684564,
+      "meaning": "descriptive raw-value comparison, not a fitted feature"
+    },
+    "doi": {
+      "test_n": 596,
+      "unseen_values_count": 592,
+      "unseen_values_rate": 0.9932885906040269,
+      "meaning": "descriptive raw-value comparison, not a fitted feature"
+    }
+  },
+  "associations": {
+    "year": [
+      {
+        "year": "2016",
+        "count": 192,
+        "mean": 2.3177083333333335
+      },
+      {
+        "year": "2017",
+        "count": 160,
+        "mean": 2.21875
+      },
+      {
+        "year": "2018",
+        "count": 206,
+        "mean": 2.2281553398058254
+      },
+      {
+        "year": "2019",
+        "count": 203,
+        "mean": 2.2118226600985222
+      },
+      {
+        "year": "2020",
+        "count": 223,
+        "mean": 2.5426008968609866
+      },
+      {
+        "year": "2021",
+        "count": 243,
+        "mean": 2.316872427983539
+      },
+      {
+        "year": "2022",
+        "count": 195,
+        "mean": 2.723076923076923
+      },
+      {
+        "year": "2023",
+        "count": 221,
+        "mean": 2.6108597285067874
+      },
+      {
+        "year": "2024",
+        "count": 277,
+        "mean": 2.5018050541516246
+      },
+      {
+        "year": "2025",
+        "count": 260,
+        "mean": 2.580769230769231
+      },
+      {
+        "year": "2026",
+        "count": 1,
+        "mean": 1.0
+      }
+    ],
+    "venue": [
+      {
+        "venue": "cav",
+        "count": 565,
+        "mean": 2.1415929203539825
+      },
+      {
+        "venue": "iclp",
+        "count": 412,
+        "mean": 2.936893203883495
+      },
+      {
+        "venue": "kr",
+        "count": 568,
+        "mean": 2.709507042253521
+      },
+      {
+        "venue": "lics",
+        "count": 536,
+        "mean": 1.9384328358208955
+      },
+      {
+        "venue": "lpnmr",
+        "count": 100,
+        "mean": 3.13
+      }
+    ],
+    "authors": [
+      {
+        "author_count": 0,
+        "count": 161,
+        "mean": 2.3043478260869565
+      },
+      {
+        "author_count": 1,
+        "count": 397,
+        "mean": 2.654911838790932
+      },
+      {
+        "author_count": 2,
+        "count": 492,
+        "mean": 2.3333333333333335
+      },
+      {
+        "author_count": 3,
+        "count": 514,
+        "mean": 2.394941634241245
+      },
+      {
+        "author_count": 4,
+        "count": 330,
+        "mean": 2.4060606060606062
+      },
+      {
+        "author_count": 5,
+        "count": 170,
+        "mean": 2.4823529411764707
+      },
+      {
+        "author_count": 6,
+        "count": 67,
+        "mean": 2.298507462686567
+      },
+      {
+        "author_count": 7,
+        "count": 25,
+        "mean": 2.8
+      },
+      {
+        "author_count": 8,
+        "count": 14,
+        "mean": 2.5714285714285716
+      },
+      {
+        "author_count": 9,
+        "count": 3,
+        "mean": 2.0
+      },
+      {
+        "author_count": 10,
+        "count": 4,
+        "mean": 3.0
+      },
+      {
+        "author_count": 12,
+        "count": 1,
+        "mean": 3.0
+      },
+      {
+        "author_count": 13,
+        "count": 1,
+        "mean": 5.0
+      },
+      {
+        "author_count": 16,
+        "count": 1,
+        "mean": 1.0
+      },
+      {
+        "author_count": 17,
+        "count": 1,
+        "mean": 4.0
+      }
+    ],
+    "title": [
+      {
+        "token": "for",
+        "count": 635,
+        "mean": 2.48503937007874
+      },
+      {
+        "token": "of",
+        "count": 605,
+        "mean": 2.2413223140495866
+      },
+      {
+        "token": "and",
+        "count": 523,
+        "mean": 2.4818355640535374
+      },
+      {
+        "token": "in",
+        "count": 401,
+        "mean": 2.481296758104738
+      },
+      {
+        "token": "the",
+        "count": 318,
+        "mean": 2.1289308176100628
+      },
+      {
+        "token": "with",
+        "count": 314,
+        "mean": 2.5127388535031847
+      },
+      {
+        "token": "logic",
+        "count": 262,
+        "mean": 2.801526717557252
+      },
+      {
+        "token": "on",
+        "count": 232,
+        "mean": 2.163793103448276
+      },
+      {
+        "token": "based",
+        "count": 184,
+        "mean": 2.755434782608696
+      },
+      {
+        "token": "programming",
+        "count": 164,
+        "mean": 3.3841463414634148
+      },
+      {
+        "token": "reasoning",
+        "count": 147,
+        "mean": 2.891156462585034
+      },
+      {
+        "token": "to",
+        "count": 138,
+        "mean": 2.6739130434782608
+      },
+      {
+        "token": "answer",
+        "count": 115,
+        "mean": 4.026086956521739
+      },
+      {
+        "token": "set",
+        "count": 114,
+        "mean": 3.9473684210526314
+      },
+      {
+        "token": "model",
+        "count": 102,
+        "mean": 2.2745098039215685
+      },
+      {
+        "token": "probabilistic",
+        "count": 100,
+        "mean": 3.48
+      },
+      {
+        "token": "verification",
+        "count": 100,
+        "mean": 2.27
+      },
+      {
+        "token": "learning",
+        "count": 98,
+        "mean": 3.2346938775510203
+      },
+      {
+        "token": "programs",
+        "count": 90,
+        "mean": 2.977777777777778
+      },
+      {
+        "token": "using",
+        "count": 87,
+        "mean": 2.7586206896551726
+      },
+      {
+        "token": "synthesis",
+        "count": 86,
+        "mean": 2.244186046511628
+      },
+      {
+        "token": "asp",
+        "count": 85,
+        "mean": 3.8
+      },
+      {
+        "token": "systems",
+        "count": 83,
+        "mean": 2.2289156626506026
+      },
+      {
+        "token": "an",
+        "count": 81,
+        "mean": 2.6790123456790123
+      },
+      {
+        "token": "via",
+        "count": 81,
+        "mean": 2.493827160493827
+      },
+      {
+        "token": "argumentation",
+        "count": 80,
+        "mean": 2.7125
+      },
+      {
+        "token": "order",
+        "count": 77,
+        "mean": 1.9870129870129871
+      },
+      {
+        "token": "knowledge",
+        "count": 76,
+        "mean": 3.1447368421052633
+      },
+      {
+        "token": "semantics",
+        "count": 76,
+        "mean": 2.1315789473684212
+      },
+      {
+        "token": "analysis",
+        "count": 70,
+        "mean": 2.1
+      },
+      {
+        "token": "models",
+        "count": 62,
+        "mean": 2.935483870967742
+      },
+      {
+        "token": "checking",
+        "count": 61,
+        "mean": 2.1147540983606556
+      },
+      {
+        "token": "complexity",
+        "count": 56,
+        "mean": 2.0714285714285716
+      },
+      {
+        "token": "abstract",
+        "count": 53,
+        "mean": 2.6792452830188678
+      },
+      {
+        "token": "framework",
+        "count": 53,
+        "mean": 3.0377358490566038
+      },
+      {
+        "token": "from",
+        "count": 53,
+        "mean": 2.5660377358490565
+      },
+      {
+        "token": "temporal",
+        "count": 52,
+        "mean": 2.9423076923076925
+      },
+      {
+        "token": "multi",
+        "count": 51,
+        "mean": 2.627450980392157
+      },
+      {
+        "token": "theory",
+        "count": 51,
+        "mean": 2.196078431372549
+      },
+      {
+        "token": "automata",
+        "count": 49,
+        "mean": 1.816326530612245
+      },
+      {
+        "token": "approach",
+        "count": 48,
+        "mean": 3.1666666666666665
+      },
+      {
+        "token": "international",
+        "count": 48,
+        "mean": 1.0833333333333333
+      },
+      {
+        "token": "proceedings",
+        "count": 48,
+        "mean": 1.0
+      },
+      {
+        "token": "logics",
+        "count": 47,
+        "mean": 3.148936170212766
+      },
+      {
+        "token": "networks",
+        "count": 47,
+        "mean": 3.6808510638297873
+      },
+      {
+        "token": "over",
+        "count": 45,
+        "mean": 2.3555555555555556
+      },
+      {
+        "token": "conference",
+        "count": 44,
+        "mean": 1.0
+      },
+      {
+        "token": "data",
+        "count": 44,
+        "mean": 2.522727272727273
+      },
+      {
+        "token": "first",
+        "count": 43,
+        "mean": 2.1627906976744184
+      },
+      {
+        "token": "games",
+        "count": 42,
+        "mean": 1.7619047619047619
+      },
+      {
+        "token": "language",
+        "count": 42,
+        "mean": 3.2142857142857144
+      },
+      {
+        "token": "linear",
+        "count": 42,
+        "mean": 2.357142857142857
+      },
+      {
+        "token": "neural",
+        "count": 42,
+        "mean": 4.357142857142857
+      },
+      {
+        "token": "by",
+        "count": 39,
+        "mean": 2.0256410256410255
+      },
+      {
+        "token": "planning",
+        "count": 39,
+        "mean": 2.6923076923076925
+      },
+      {
+        "token": "time",
+        "count": 39,
+        "mean": 1.9743589743589745
+      },
+      {
+        "token": "system",
+        "count": 38,
+        "mean": 2.6578947368421053
+      },
+      {
+        "token": "finite",
+        "count": 36,
+        "mean": 1.8888888888888888
+      },
+      {
+        "token": "about",
+        "count": 35,
+        "mean": 3.4
+      },
+      {
+        "token": "constraint",
+        "count": 35,
+        "mean": 2.8
+      },
+      {
+        "token": "hybrid",
+        "count": 35,
+        "mean": 2.6857142857142855
+      },
+      {
+        "token": "towards",
+        "count": 35,
+        "mean": 2.6
+      },
+      {
+        "token": "formal",
+        "count": 34,
+        "mean": 2.4705882352941178
+      },
+      {
+        "token": "graph",
+        "count": 34,
+        "mean": 3.3823529411764706
+      },
+      {
+        "token": "counting",
+        "count": 33,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "solving",
+        "count": 33,
+        "mean": 2.8484848484848486
+      },
+      {
+        "token": "applications",
+        "count": 32,
+        "mean": 2.46875
+      },
+      {
+        "token": "as",
+        "count": 32,
+        "mean": 2.21875
+      },
+      {
+        "token": "bounded",
+        "count": 32,
+        "mean": 1.8125
+      },
+      {
+        "token": "non",
+        "count": 32,
+        "mean": 2.40625
+      },
+      {
+        "token": "symbolic",
+        "count": 32,
+        "mean": 2.71875
+      },
+      {
+        "token": "verifying",
+        "count": 32,
+        "mean": 2.71875
+      },
+      {
+        "token": "july",
+        "count": 31,
+        "mean": 1.0
+      },
+      {
+        "token": "problems",
+        "count": 31,
+        "mean": 2.7419354838709675
+      },
+      {
+        "token": "smt",
+        "count": 31,
+        "mean": 1.7096774193548387
+      },
+      {
+        "token": "type",
+        "count": 31,
+        "mean": 1.967741935483871
+      },
+      {
+        "token": "apos",
+        "count": 30,
+        "mean": 2.033333333333333
+      },
+      {
+        "token": "regular",
+        "count": 30,
+        "mean": 2.1333333333333333
+      },
+      {
+        "token": "tool",
+        "count": 30,
+        "mean": 2.6
+      },
+      {
+        "token": "under",
+        "count": 30,
+        "mean": 2.1
+      },
+      {
+        "token": "belief",
+        "count": 29,
+        "mean": 2.793103448275862
+      },
+      {
+        "token": "calculus",
+        "count": 29,
+        "mean": 1.8275862068965518
+      },
+      {
+        "token": "decision",
+        "count": 28,
+        "mean": 2.8214285714285716
+      },
+      {
+        "token": "description",
+        "count": 28,
+        "mean": 3.0
+      },
+      {
+        "token": "efficient",
+        "count": 28,
+        "mean": 2.4285714285714284
+      },
+      {
+        "token": "epistemic",
+        "count": 28,
+        "mean": 2.892857142857143
+      },
+      {
+        "token": "graphs",
+        "count": 28,
+        "mean": 2.607142857142857
+      },
+      {
+        "token": "information",
+        "count": 28,
+        "mean": 2.7142857142857144
+      },
+      {
+        "token": "is",
+        "count": 28,
+        "mean": 2.2857142857142856
+      },
+      {
+        "token": "reachability",
+        "count": 28,
+        "mean": 1.9285714285714286
+      },
+      {
+        "token": "agent",
+        "count": 27,
+        "mean": 2.740740740740741
+      },
+      {
+        "token": "automated",
+        "count": 27,
+        "mean": 2.2962962962962963
+      },
+      {
+        "token": "languages",
+        "count": 27,
+        "mean": 2.037037037037037
+      },
+      {
+        "token": "problem",
+        "count": 27,
+        "mean": 1.7037037037037037
+      },
+      {
+        "token": "program",
+        "count": 27,
+        "mean": 3.074074074074074
+      },
+      {
+        "token": "quantum",
+        "count": 27,
+        "mean": 1.2962962962962963
+      },
+      {
+        "token": "computer",
+        "count": 26,
+        "mean": 1.1923076923076923
+      },
+      {
+        "token": "representation",
+        "count": 25,
+        "mean": 2.56
+      },
+      {
+        "token": "guided",
+        "count": 24,
+        "mean": 2.2083333333333335
+      },
+      {
+        "token": "higher",
+        "count": 24,
+        "mean": 1.7083333333333333
+      },
+      {
+        "token": "inference",
+        "count": 24,
+        "mean": 2.5416666666666665
+      },
+      {
+        "token": "machine",
+        "count": 24,
+        "mean": 3.3333333333333335
+      },
+      {
+        "token": "rules",
+        "count": 24,
+        "mean": 2.7083333333333335
+      },
+      {
+        "token": "stochastic",
+        "count": 24,
+        "mean": 2.2083333333333335
+      },
+      {
+        "token": "case",
+        "count": 23,
+        "mean": 2.869565217391304
+      },
+      {
+        "token": "complete",
+        "count": 23,
+        "mean": 1.9565217391304348
+      },
+      {
+        "token": "generation",
+        "count": 23,
+        "mean": 2.6956521739130435
+      },
+      {
+        "token": "logical",
+        "count": 23,
+        "mean": 3.0434782608695654
+      },
+      {
+        "token": "sets",
+        "count": 23,
+        "mean": 3.0
+      },
+      {
+        "token": "constraints",
+        "count": 22,
+        "mean": 2.5454545454545454
+      },
+      {
+        "token": "quantitative",
+        "count": 22,
+        "mean": 1.8181818181818181
+      },
+      {
+        "token": "satisfiability",
+        "count": 22,
+        "mean": 2.227272727272727
+      },
+      {
+        "token": "answering",
+        "count": 21,
+        "mean": 3.2857142857142856
+      },
+      {
+        "token": "explanations",
+        "count": 21,
+        "mean": 3.5238095238095237
+      },
+      {
+        "token": "inductive",
+        "count": 21,
+        "mean": 2.619047619047619
+      },
+      {
+        "token": "prolog",
+        "count": 21,
+        "mean": 3.142857142857143
+      },
+      {
+        "token": "proof",
+        "count": 21,
+        "mean": 2.0
+      },
+      {
+        "token": "structures",
+        "count": 21,
+        "mean": 2.0476190476190474
+      },
+      {
+        "token": "abstraction",
+        "count": 20,
+        "mean": 2.5
+      },
+      {
+        "token": "deep",
+        "count": 20,
+        "mean": 4.4
+      },
+      {
+        "token": "directed",
+        "count": 20,
+        "mean": 3.35
+      },
+      {
+        "token": "dynamic",
+        "count": 20,
+        "mean": 2.6
+      },
+      {
+        "token": "frameworks",
+        "count": 20,
+        "mean": 2.55
+      },
+      {
+        "token": "markov",
+        "count": 20,
+        "mean": 2.95
+      },
+      {
+        "token": "queries",
+        "count": 20,
+        "mean": 2.3
+      },
+      {
+        "token": "two",
+        "count": 20,
+        "mean": 1.95
+      },
+      {
+        "token": "types",
+        "count": 20,
+        "mean": 2.2
+      },
+      {
+        "token": "algorithms",
+        "count": 19,
+        "mean": 2.0
+      },
+      {
+        "token": "autonomous",
+        "count": 19,
+        "mean": 2.6842105263157894
+      },
+      {
+        "token": "bases",
+        "count": 19,
+        "mean": 2.3684210526315788
+      },
+      {
+        "token": "cav",
+        "count": 19,
+        "mean": 1.0
+      },
+      {
+        "token": "equivalence",
+        "count": 19,
+        "mean": 1.631578947368421
+      },
+      {
+        "token": "functions",
+        "count": 19,
+        "mean": 2.1052631578947367
+      },
+      {
+        "token": "ltl",
+        "count": 19,
+        "mean": 1.4210526315789473
+      },
+      {
+        "token": "partial",
+        "count": 19,
+        "mean": 1.736842105263158
+      },
+      {
+        "token": "agents",
+        "count": 18,
+        "mean": 2.4444444444444446
+      },
+      {
+        "token": "algebraic",
+        "count": 18,
+        "mean": 2.4444444444444446
+      },
+      {
+        "token": "co",
+        "count": 18,
+        "mean": 1.2222222222222223
+      },
+      {
+        "token": "datalog",
+        "count": 18,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "evaluation",
+        "count": 18,
+        "mean": 2.7777777777777777
+      },
+      {
+        "token": "explainable",
+        "count": 18,
+        "mean": 4.222222222222222
+      },
+      {
+        "token": "free",
+        "count": 18,
+        "mean": 2.2222222222222223
+      },
+      {
+        "token": "network",
+        "count": 18,
+        "mean": 3.2222222222222223
+      },
+      {
+        "token": "ontology",
+        "count": 18,
+        "mean": 3.4444444444444446
+      },
+      {
+        "token": "query",
+        "count": 18,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "relational",
+        "count": 18,
+        "mean": 2.5
+      },
+      {
+        "token": "revision",
+        "count": 18,
+        "mean": 3.111111111111111
+      },
+      {
+        "token": "search",
+        "count": 18,
+        "mean": 3.111111111111111
+      },
+      {
+        "token": "solver",
+        "count": 18,
+        "mean": 2.2222222222222223
+      },
+      {
+        "token": "state",
+        "count": 18,
+        "mean": 1.7222222222222223
+      },
+      {
+        "token": "boolean",
+        "count": 17,
+        "mean": 2.2941176470588234
+      },
+      {
+        "token": "causal",
+        "count": 17,
+        "mean": 3.1176470588235294
+      },
+      {
+        "token": "compositional",
+        "count": 17,
+        "mean": 1.9411764705882353
+      },
+      {
+        "token": "computation",
+        "count": 17,
+        "mean": 2.764705882352941
+      },
+      {
+        "token": "computing",
+        "count": 17,
+        "mean": 1.7647058823529411
+      },
+      {
+        "token": "control",
+        "count": 17,
+        "mean": 2.2941176470588234
+      },
+      {
+        "token": "domain",
+        "count": 17,
+        "mean": 3.235294117647059
+      },
+      {
+        "token": "driven",
+        "count": 17,
+        "mean": 2.4705882352941178
+      },
+      {
+        "token": "extended",
+        "count": 17,
+        "mean": 3.0
+      },
+      {
+        "token": "its",
+        "count": 17,
+        "mean": 2.5294117647058822
+      },
+      {
+        "token": "large",
+        "count": 17,
+        "mean": 3.0
+      },
+      {
+        "token": "minimal",
+        "count": 17,
+        "mean": 2.1176470588235294
+      },
+      {
+        "token": "modal",
+        "count": 17,
+        "mean": 2.176470588235294
+      },
+      {
+        "token": "polynomial",
+        "count": 17,
+        "mean": 1.7058823529411764
+      },
+      {
+        "token": "safety",
+        "count": 17,
+        "mean": 2.411764705882353
+      },
+      {
+        "token": "study",
+        "count": 17,
+        "mean": 3.4705882352941178
+      },
+      {
+        "token": "theorem",
+        "count": 17,
+        "mean": 2.176470588235294
+      },
+      {
+        "token": "weighted",
+        "count": 17,
+        "mean": 2.411764705882353
+      },
+      {
+        "token": "aided",
+        "count": 16,
+        "mean": 1.0
+      },
+      {
+        "token": "concurrent",
+        "count": 16,
+        "mean": 1.8125
+      },
+      {
+        "token": "explaining",
+        "count": 16,
+        "mean": 4.0625
+      },
+      {
+        "token": "iclp",
+        "count": 16,
+        "mean": 1.0
+      },
+      {
+        "token": "new",
+        "count": 16,
+        "mean": 2.4375
+      },
+      {
+        "token": "path",
+        "count": 16,
+        "mean": 2.125
+      },
+      {
+        "token": "spaces",
+        "count": 16,
+        "mean": 2.0
+      },
+      {
+        "token": "workshop",
+        "count": 16,
+        "mean": 1.0
+      },
+      {
+        "token": "ai",
+        "count": 15,
+        "mean": 3.6666666666666665
+      },
+      {
+        "token": "automatic",
+        "count": 15,
+        "mean": 2.4
+      },
+      {
+        "token": "beyond",
+        "count": 15,
+        "mean": 2.1333333333333333
+      },
+      {
+        "token": "conditional",
+        "count": 15,
+        "mean": 2.466666666666667
+      },
+      {
+        "token": "declarative",
+        "count": 15,
+        "mean": 2.8
+      },
+      {
+        "token": "event",
+        "count": 15,
+        "mean": 2.0
+      },
+      {
+        "token": "functional",
+        "count": 15,
+        "mean": 2.4
+      },
+      {
+        "token": "goal",
+        "count": 15,
+        "mean": 3.933333333333333
+      },
+      {
+        "token": "infinite",
+        "count": 15,
+        "mean": 1.9333333333333333
+      },
+      {
+        "token": "into",
+        "count": 15,
+        "mean": 3.2
+      },
+      {
+        "token": "methods",
+        "count": 15,
+        "mean": 2.6
+      },
+      {
+        "token": "natural",
+        "count": 15,
+        "mean": 3.8666666666666667
+      },
+      {
+        "token": "part",
+        "count": 15,
+        "mean": 1.0
+      },
+      {
+        "token": "proofs",
+        "count": 15,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "report",
+        "count": 15,
+        "mean": 2.8
+      },
+      {
+        "token": "rule",
+        "count": 15,
+        "mean": 3.066666666666667
+      },
+      {
+        "token": "simple",
+        "count": 15,
+        "mean": 3.2666666666666666
+      },
+      {
+        "token": "smart",
+        "count": 15,
+        "mean": 1.5333333333333334
+      },
+      {
+        "token": "syntax",
+        "count": 15,
+        "mean": 1.8666666666666667
+      },
+      {
+        "token": "through",
+        "count": 15,
+        "mean": 3.0
+      },
+      {
+        "token": "timed",
+        "count": 15,
+        "mean": 1.8
+      },
+      {
+        "token": "application",
+        "count": 14,
+        "mean": 2.7142857142857144
+      },
+      {
+        "token": "are",
+        "count": 14,
+        "mean": 2.5
+      },
+      {
+        "token": "design",
+        "count": 14,
+        "mean": 2.7142857142857144
+      },
+      {
+        "token": "general",
+        "count": 14,
+        "mean": 2.142857142857143
+      },
+      {
+        "token": "local",
+        "count": 14,
+        "mean": 3.0
+      },
+      {
+        "token": "optimal",
+        "count": 14,
+        "mean": 1.5
+      },
+      {
+        "token": "perspective",
+        "count": 14,
+        "mean": 3.0
+      },
+      {
+        "token": "property",
+        "count": 14,
+        "mean": 2.142857142857143
+      },
+      {
+        "token": "qualitative",
+        "count": 14,
+        "mean": 2.9285714285714284
+      },
+      {
+        "token": "recursive",
+        "count": 14,
+        "mean": 1.8571428571428572
+      },
+      {
+        "token": "refinement",
+        "count": 14,
+        "mean": 2.0714285714285716
+      },
+      {
+        "token": "semantic",
+        "count": 14,
+        "mean": 2.2857142857142856
+      },
+      {
+        "token": "theories",
+        "count": 14,
+        "mean": 2.0714285714285716
+      },
+      {
+        "token": "weak",
+        "count": 14,
+        "mean": 1.5
+      },
+      {
+        "token": "action",
+        "count": 13,
+        "mean": 2.0
+      },
+      {
+        "token": "actions",
+        "count": 13,
+        "mean": 2.5384615384615383
+      },
+      {
+        "token": "assumption",
+        "count": 13,
+        "mean": 2.6923076923076925
+      },
+      {
+        "token": "aware",
+        "count": 13,
+        "mean": 2.1538461538461537
+      },
+      {
+        "token": "categories",
+        "count": 13,
+        "mean": 1.3846153846153846
+      },
+      {
+        "token": "checker",
+        "count": 13,
+        "mean": 1.6153846153846154
+      },
+      {
+        "token": "compilation",
+        "count": 13,
+        "mean": 3.076923076923077
+      },
+      {
+        "token": "continuous",
+        "count": 13,
+        "mean": 2.6153846153846154
+      },
+      {
+        "token": "existential",
+        "count": 13,
+        "mean": 2.0
+      },
+      {
+        "token": "expressive",
+        "count": 13,
+        "mean": 2.230769230769231
+      },
+      {
+        "token": "formulas",
+        "count": 13,
+        "mean": 2.3846153846153846
+      },
+      {
+        "token": "game",
+        "count": 13,
+        "mean": 1.8461538461538463
+      },
+      {
+        "token": "located",
+        "count": 13,
+        "mean": 1.0
+      },
+      {
+        "token": "modeling",
+        "count": 13,
+        "mean": 2.3076923076923075
+      },
+      {
+        "token": "modulo",
+        "count": 13,
+        "mean": 2.076923076923077
+      },
+      {
+        "token": "monitoring",
+        "count": 13,
+        "mean": 2.076923076923077
+      },
+      {
+        "token": "ontologies",
+        "count": 13,
+        "mean": 3.1538461538461537
+      },
+      {
+        "token": "point",
+        "count": 13,
+        "mean": 2.5384615384615383
+      },
+      {
+        "token": "properties",
+        "count": 13,
+        "mean": 1.8461538461538463
+      },
+      {
+        "token": "robust",
+        "count": 13,
+        "mean": 3.1538461538461537
+      },
+      {
+        "token": "scalable",
+        "count": 13,
+        "mean": 2.923076923076923
+      },
+      {
+        "token": "science",
+        "count": 13,
+        "mean": 1.6153846153846154
+      },
+      {
+        "token": "space",
+        "count": 13,
+        "mean": 2.923076923076923
+      },
+      {
+        "token": "specification",
+        "count": 13,
+        "mean": 2.230769230769231
+      },
+      {
+        "token": "specifications",
+        "count": 13,
+        "mean": 2.076923076923077
+      },
+      {
+        "token": "strategies",
+        "count": 13,
+        "mean": 2.3076923076923075
+      },
+      {
+        "token": "usa",
+        "count": 13,
+        "mean": 1.0
+      },
+      {
+        "token": "valued",
+        "count": 13,
+        "mean": 1.9230769230769231
+      },
+      {
+        "token": "17",
+        "count": 12,
+        "mean": 1.0
+      },
+      {
+        "token": "abduction",
+        "count": 12,
+        "mean": 2.5833333333333335
+      },
+      {
+        "token": "at",
+        "count": 12,
+        "mean": 2.5
+      },
+      {
+        "token": "circuits",
+        "count": 12,
+        "mean": 2.0833333333333335
+      },
+      {
+        "token": "computational",
+        "count": 12,
+        "mean": 3.1666666666666665
+      },
+      {
+        "token": "context",
+        "count": 12,
+        "mean": 2.0833333333333335
+      },
+      {
+        "token": "decidability",
+        "count": 12,
+        "mean": 2.0
+      },
+      {
+        "token": "differential",
+        "count": 12,
+        "mean": 2.0
+      },
+      {
+        "token": "distributed",
+        "count": 12,
+        "mean": 1.5833333333333333
+      },
+      {
+        "token": "fixpoint",
+        "count": 12,
+        "mean": 1.5833333333333333
+      },
+      {
+        "token": "high",
+        "count": 12,
+        "mean": 2.1666666666666665
+      },
+      {
+        "token": "ieee",
+        "count": 12,
+        "mean": 1.0
+      },
+      {
+        "token": "lics",
+        "count": 12,
+        "mean": 1.0
+      },
+      {
+        "token": "processes",
+        "count": 12,
+        "mean": 2.5833333333333335
+      },
+      {
+        "token": "reactive",
+        "count": 12,
+        "mean": 1.5
+      },
+      {
+        "token": "real",
+        "count": 12,
+        "mean": 2.1666666666666665
+      },
+      {
+        "token": "reinforcement",
+        "count": 12,
+        "mean": 3.0833333333333335
+      },
+      {
+        "token": "relations",
+        "count": 12,
+        "mean": 1.6666666666666667
+      },
+      {
+        "token": "scheduling",
+        "count": 12,
+        "mean": 3.5
+      },
+      {
+        "token": "separation",
+        "count": 12,
+        "mean": 2.0
+      },
+      {
+        "token": "september",
+        "count": 12,
+        "mean": 1.0
+      },
+      {
+        "token": "termination",
+        "count": 12,
+        "mean": 1.9166666666666667
+      },
+      {
+        "token": "tree",
+        "count": 12,
+        "mean": 2.4166666666666665
+      },
+      {
+        "token": "value",
+        "count": 12,
+        "mean": 1.3333333333333333
+      },
+      {
+        "token": "variable",
+        "count": 12,
+        "mean": 2.4166666666666665
+      },
+      {
+        "token": "vehicle",
+        "count": 12,
+        "mean": 3.25
+      },
+      {
+        "token": "algebras",
+        "count": 11,
+        "mean": 2.0
+      },
+      {
+        "token": "algorithm",
+        "count": 11,
+        "mean": 1.8181818181818181
+      },
+      {
+        "token": "approximate",
+        "count": 11,
+        "mean": 2.272727272727273
+      },
+      {
+        "token": "counter",
+        "count": 11,
+        "mean": 1.7272727272727273
+      },
+      {
+        "token": "deterministic",
+        "count": 11,
+        "mean": 2.090909090909091
+      },
+      {
+        "token": "el",
+        "count": 11,
+        "mean": 3.0
+      },
+      {
+        "token": "fixed",
+        "count": 11,
+        "mean": 2.0
+      },
+      {
+        "token": "foundations",
+        "count": 11,
+        "mean": 3.6363636363636362
+      },
+      {
+        "token": "generalized",
+        "count": 11,
+        "mean": 2.1818181818181817
+      },
+      {
+        "token": "grounding",
+        "count": 11,
+        "mean": 2.5454545454545454
+      },
+      {
+        "token": "inconsistency",
+        "count": 11,
+        "mean": 2.8181818181818183
+      },
+      {
+        "token": "iteration",
+        "count": 11,
+        "mean": 1.9090909090909092
+      },
+      {
+        "token": "optimization",
+        "count": 11,
+        "mean": 3.0
+      },
+      {
+        "token": "paper",
+        "count": 11,
+        "mean": 1.6363636363636365
+      },
+      {
+        "token": "power",
+        "count": 11,
+        "mean": 1.4545454545454546
+      },
+      {
+        "token": "preliminary",
+        "count": 11,
+        "mean": 2.909090909090909
+      },
+      {
+        "token": "principles",
+        "count": 11,
+        "mean": 1.5454545454545454
+      },
+      {
+        "token": "propositional",
+        "count": 11,
+        "mean": 2.3636363636363638
+      },
+      {
+        "token": "protocols",
+        "count": 11,
+        "mean": 1.8181818181818181
+      },
+      {
+        "token": "resolution",
+        "count": 11,
+        "mean": 3.0
+      },
+      {
+        "token": "short",
+        "count": 11,
+        "mean": 2.090909090909091
+      },
+      {
+        "token": "stable",
+        "count": 11,
+        "mean": 2.5454545454545454
+      },
+      {
+        "token": "strong",
+        "count": 11,
+        "mean": 1.7272727272727273
+      },
+      {
+        "token": "structure",
+        "count": 11,
+        "mean": 3.1818181818181817
+      },
+      {
+        "token": "symposium",
+        "count": 11,
+        "mean": 1.0
+      },
+      {
+        "token": "testing",
+        "count": 11,
+        "mean": 1.7272727272727273
+      },
+      {
+        "token": "traces",
+        "count": 11,
+        "mean": 2.1818181818181817
+      },
+      {
+        "token": "universal",
+        "count": 11,
+        "mean": 2.1818181818181817
+      },
+      {
+        "token": "vector",
+        "count": 11,
+        "mean": 2.0
+      },
+      {
+        "token": "2017",
+        "count": 10,
+        "mean": 1.0
+      },
+      {
+        "token": "abstractions",
+        "count": 10,
+        "mean": 2.4
+      },
+      {
+        "token": "acm",
+        "count": 10,
+        "mean": 1.0
+      },
+      {
+        "token": "annual",
+        "count": 10,
+        "mean": 1.0
+      },
+      {
+        "token": "approximation",
+        "count": 10,
+        "mean": 2.6
+      },
+      {
+        "token": "between",
+        "count": 10,
+        "mean": 2.4
+      },
+      {
+        "token": "chains",
+        "count": 10,
+        "mean": 2.7
+      },
+      {
+        "token": "code",
+        "count": 10,
+        "mean": 1.6
+      },
+      {
+        "token": "combining",
+        "count": 10,
+        "mean": 2.9
+      },
+      {
+        "token": "communication",
+        "count": 10,
+        "mean": 1.3
+      },
+      {
+        "token": "communications",
+        "count": 10,
+        "mean": 1.3
+      },
+      {
+        "token": "consistency",
+        "count": 10,
+        "mean": 1.7
+      },
+      {
+        "token": "construction",
+        "count": 10,
+        "mean": 2.4
+      },
+      {
+        "token": "depth",
+        "count": 10,
+        "mean": 1.8
+      },
+      {
+        "token": "detection",
+        "count": 10,
+        "mean": 3.3
+      },
+      {
+        "token": "elimination",
+        "count": 10,
+        "mean": 2.5
+      },
+      {
+        "token": "fast",
+        "count": 10,
+        "mean": 1.9
+      },
+      {
+        "token": "heuristics",
+        "count": 10,
+        "mean": 3.5
+      },
+      {
+        "token": "implementation",
+        "count": 10,
+        "mean": 2.8
+      },
+      {
+        "token": "memory",
+        "count": 10,
+        "mean": 1.6
+      },
+      {
+        "token": "one",
+        "count": 10,
+        "mean": 2.2
+      },
+      {
+        "token": "open",
+        "count": 10,
+        "mean": 2.3
+      },
+      {
+        "token": "pushdown",
+        "count": 10,
+        "mean": 1.8
+      },
+      {
+        "token": "quantifier",
+        "count": 10,
+        "mean": 1.9
+      },
+      {
+        "token": "question",
+        "count": 10,
+        "mean": 3.4
+      },
+      {
+        "token": "results",
+        "count": 10,
+        "mean": 2.6
+      },
+      {
+        "token": "rewriting",
+        "count": 10,
+        "mean": 2.3
+      },
+      {
+        "token": "satisfaction",
+        "count": 10,
+        "mean": 2.2
+      },
+      {
+        "token": "security",
+        "count": 10,
+        "mean": 1.4
+      },
+      {
+        "token": "traffic",
+        "count": 10,
+        "mean": 3.4
+      },
+      {
+        "token": "validation",
+        "count": 10,
+        "mean": 2.2
+      },
+      {
+        "token": "verified",
+        "count": 10,
+        "mean": 2.0
+      },
+      {
+        "token": "when",
+        "count": 10,
+        "mean": 2.9
+      },
+      {
+        "token": "2016",
+        "count": 9,
+        "mean": 1.0
+      },
+      {
+        "token": "2019",
+        "count": 9,
+        "mean": 1.4444444444444444
+      },
+      {
+        "token": "argumentative",
+        "count": 9,
+        "mean": 2.5555555555555554
+      },
+      {
+        "token": "arithmetic",
+        "count": 9,
+        "mean": 2.0
+      },
+      {
+        "token": "bounds",
+        "count": 9,
+        "mean": 2.0
+      },
+      {
+        "token": "casp",
+        "count": 9,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "characterization",
+        "count": 9,
+        "mean": 1.8888888888888888
+      },
+      {
+        "token": "choice",
+        "count": 9,
+        "mean": 2.888888888888889
+      },
+      {
+        "token": "commonsense",
+        "count": 9,
+        "mean": 2.7777777777777777
+      },
+      {
+        "token": "cost",
+        "count": 9,
+        "mean": 2.0
+      },
+      {
+        "token": "decomposition",
+        "count": 9,
+        "mean": 2.2222222222222223
+      },
+      {
+        "token": "driving",
+        "count": 9,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "expressions",
+        "count": 9,
+        "mean": 2.4444444444444446
+      },
+      {
+        "token": "finding",
+        "count": 9,
+        "mean": 2.4444444444444446
+      },
+      {
+        "token": "flexible",
+        "count": 9,
+        "mean": 3.111111111111111
+      },
+      {
+        "token": "human",
+        "count": 9,
+        "mean": 2.0
+      },
+      {
+        "token": "hyperproperties",
+        "count": 9,
+        "mean": 2.2222222222222223
+      },
+      {
+        "token": "kr",
+        "count": 9,
+        "mean": 1.1111111111111112
+      },
+      {
+        "token": "level",
+        "count": 9,
+        "mean": 1.7777777777777777
+      },
+      {
+        "token": "liveness",
+        "count": 9,
+        "mean": 2.111111111111111
+      },
+      {
+        "token": "measures",
+        "count": 9,
+        "mean": 1.8888888888888888
+      },
+      {
+        "token": "modular",
+        "count": 9,
+        "mean": 2.5555555555555554
+      },
+      {
+        "token": "nets",
+        "count": 9,
+        "mean": 2.888888888888889
+      },
+      {
+        "token": "not",
+        "count": 9,
+        "mean": 2.0
+      },
+      {
+        "token": "objectives",
+        "count": 9,
+        "mean": 2.111111111111111
+      },
+      {
+        "token": "operators",
+        "count": 9,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "parameterized",
+        "count": 9,
+        "mean": 1.7777777777777777
+      },
+      {
+        "token": "preference",
+        "count": 9,
+        "mean": 3.2222222222222223
+      },
+      {
+        "token": "quantified",
+        "count": 9,
+        "mean": 2.5555555555555554
+      },
+      {
+        "token": "reduction",
+        "count": 9,
+        "mean": 2.111111111111111
+      },
+      {
+        "token": "restricted",
+        "count": 9,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "sampling",
+        "count": 9,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "scale",
+        "count": 9,
+        "mean": 2.4444444444444446
+      },
+      {
+        "token": "states",
+        "count": 9,
+        "mean": 1.7777777777777777
+      },
+      {
+        "token": "stream",
+        "count": 9,
+        "mean": 2.4444444444444446
+      },
+      {
+        "token": "techniques",
+        "count": 9,
+        "mean": 3.3333333333333335
+      },
+      {
+        "token": "trees",
+        "count": 9,
+        "mean": 2.7777777777777777
+      },
+      {
+        "token": "well",
+        "count": 9,
+        "mean": 2.0
+      },
+      {
+        "token": "world",
+        "count": 9,
+        "mean": 2.2222222222222223
+      },
+      {
+        "token": "23",
+        "count": 8,
+        "mean": 1.0
+      },
+      {
+        "token": "bisimulation",
+        "count": 8,
+        "mean": 1.375
+      },
+      {
+        "token": "bit",
+        "count": 8,
+        "mean": 1.5
+      },
+      {
+        "token": "classes",
+        "count": 8,
+        "mean": 2.375
+      },
+      {
+        "token": "classical",
+        "count": 8,
+        "mean": 2.375
+      },
+      {
+        "token": "completeness",
+        "count": 8,
+        "mean": 2.5
+      },
+      {
+        "token": "contract",
+        "count": 8,
+        "mean": 1.625
+      },
+      {
+        "token": "controlled",
+        "count": 8,
+        "mean": 3.625
+      },
+      {
+        "token": "counterfactual",
+        "count": 8,
+        "mean": 2.375
+      },
+      {
+        "token": "disjunctive",
+        "count": 8,
+        "mean": 1.5
+      },
+      {
+        "token": "domains",
+        "count": 8,
+        "mean": 2.125
+      },
+      {
+        "token": "extensions",
+        "count": 8,
+        "mean": 2.25
+      },
+      {
+        "token": "flow",
+        "count": 8,
+        "mean": 2.875
+      },
+      {
+        "token": "forgetting",
+        "count": 8,
+        "mean": 3.125
+      },
+      {
+        "token": "formally",
+        "count": 8,
+        "mean": 3.375
+      },
+      {
+        "token": "function",
+        "count": 8,
+        "mean": 2.25
+      },
+      {
+        "token": "generating",
+        "count": 8,
+        "mean": 3.375
+      },
+      {
+        "token": "germany",
+        "count": 8,
+        "mean": 1.0
+      },
+      {
+        "token": "homotopy",
+        "count": 8,
+        "mean": 1.125
+      },
+      {
+        "token": "horn",
+        "count": 8,
+        "mean": 1.5
+      },
+      {
+        "token": "how",
+        "count": 8,
+        "mean": 3.5
+      },
+      {
+        "token": "ii",
+        "count": 8,
+        "mean": 1.125
+      },
+      {
+        "token": "incomplete",
+        "count": 8,
+        "mean": 3.375
+      },
+      {
+        "token": "incremental",
+        "count": 8,
+        "mean": 2.625
+      },
+      {
+        "token": "interactive",
+        "count": 8,
+        "mean": 2.625
+      },
+      {
+        "token": "invariant",
+        "count": 8,
+        "mean": 2.625
+      },
+      {
+        "token": "june",
+        "count": 8,
+        "mean": 1.5
+      },
+      {
+        "token": "legal",
+        "count": 8,
+        "mean": 4.0
+      },
+      {
+        "token": "meets",
+        "count": 8,
+        "mean": 2.75
+      },
+      {
+        "token": "metric",
+        "count": 8,
+        "mean": 2.5
+      },
+      {
+        "token": "modelling",
+        "count": 8,
+        "mean": 2.375
+      },
+      {
+        "token": "nonmonotonic",
+        "count": 8,
+        "mean": 1.25
+      },
+      {
+        "token": "physical",
+        "count": 8,
+        "mean": 1.375
+      },
+      {
+        "token": "practical",
+        "count": 8,
+        "mean": 2.25
+      },
+      {
+        "token": "prediction",
+        "count": 8,
+        "mean": 3.875
+      },
+      {
+        "token": "probability",
+        "count": 8,
+        "mean": 2.75
+      },
+      {
+        "token": "process",
+        "count": 8,
+        "mean": 2.25
+      },
+      {
+        "token": "progress",
+        "count": 8,
+        "mean": 2.0
+      },
+      {
+        "token": "rational",
+        "count": 8,
+        "mean": 1.875
+      },
+      {
+        "token": "recursion",
+        "count": 8,
+        "mean": 1.625
+      },
+      {
+        "token": "resource",
+        "count": 8,
+        "mean": 1.5
+      },
+      {
+        "token": "selection",
+        "count": 8,
+        "mean": 2.75
+      },
+      {
+        "token": "software",
+        "count": 8,
+        "mean": 1.5
+      },
+      {
+        "token": "sound",
+        "count": 8,
+        "mean": 2.25
+      },
+      {
+        "token": "statistical",
+        "count": 8,
+        "mean": 3.125
+      },
+      {
+        "token": "teaching",
+        "count": 8,
+        "mean": 3.5
+      },
+      {
+        "token": "technical",
+        "count": 8,
+        "mean": 1.875
+      },
+      {
+        "token": "their",
+        "count": 8,
+        "mean": 2.125
+      },
+      {
+        "token": "trace",
+        "count": 8,
+        "mean": 2.25
+      },
+      {
+        "token": "tractable",
+        "count": 8,
+        "mean": 2.75
+      },
+      {
+        "token": "understanding",
+        "count": 8,
+        "mean": 3.25
+      },
+      {
+        "token": "up",
+        "count": 8,
+        "mean": 2.625
+      },
+      {
+        "token": "vehicles",
+        "count": 8,
+        "mean": 2.875
+      },
+      {
+        "token": "view",
+        "count": 8,
+        "mean": 3.125
+      },
+      {
+        "token": "virtual",
+        "count": 8,
+        "mean": 1.0
+      },
+      {
+        "token": "what",
+        "count": 8,
+        "mean": 2.25
+      },
+      {
+        "token": "2021",
+        "count": 7,
+        "mean": 1.0
+      },
+      {
+        "token": "2024",
+        "count": 7,
+        "mean": 1.0
+      },
+      {
+        "token": "active",
+        "count": 7,
+        "mean": 2.4285714285714284
+      },
+      {
+        "token": "aggregates",
+        "count": 7,
+        "mean": 2.5714285714285716
+      },
+      {
+        "token": "algebra",
+        "count": 7,
+        "mean": 1.8571428571428572
+      },
+      {
+        "token": "algorithmic",
+        "count": 7,
+        "mean": 1.8571428571428572
+      },
+      {
+        "token": "approaches",
+        "count": 7,
+        "mean": 2.2857142857142856
+      },
+      {
+        "token": "approximating",
+        "count": 7,
+        "mean": 2.142857142857143
+      },
+      {
+        "token": "asynchronous",
+        "count": 7,
+        "mean": 1.4285714285714286
+      },
+      {
+        "token": "automating",
+        "count": 7,
+        "mean": 3.5714285714285716
+      },
+      {
+        "token": "certified",
+        "count": 7,
+        "mean": 2.0
+      },
+      {
+        "token": "change",
+        "count": 7,
+        "mean": 2.7142857142857144
+      },
+      {
+        "token": "closed",
+        "count": 7,
+        "mean": 1.2857142857142858
+      },
+      {
+        "token": "closure",
+        "count": 7,
+        "mean": 2.4285714285714284
+      },
+      {
+        "token": "common",
+        "count": 7,
+        "mean": 2.7142857142857144
+      },
+      {
+        "token": "composition",
+        "count": 7,
+        "mean": 3.0
+      },
+      {
+        "token": "constrained",
+        "count": 7,
+        "mean": 2.142857142857143
+      },
+      {
+        "token": "decidable",
+        "count": 7,
+        "mean": 2.0
+      },
+      {
+        "token": "dependent",
+        "count": 7,
+        "mean": 1.8571428571428572
+      },
+      {
+        "token": "environment",
+        "count": 7,
+        "mean": 2.0
+      },
+      {
+        "token": "estimation",
+        "count": 7,
+        "mean": 3.4285714285714284
+      },
+      {
+        "token": "extending",
+        "count": 7,
+        "mean": 2.4285714285714284
+      },
+      {
+        "token": "extraction",
+        "count": 7,
+        "mean": 3.0
+      },
+      {
+        "token": "gradual",
+        "count": 7,
+        "mean": 1.4285714285714286
+      },
+      {
+        "token": "handling",
+        "count": 7,
+        "mean": 2.142857142857143
+      },
+      {
+        "token": "hardware",
+        "count": 7,
+        "mean": 1.7142857142857142
+      },
+      {
+        "token": "imperfect",
+        "count": 7,
+        "mean": 1.8571428571428572
+      },
+      {
+        "token": "integer",
+        "count": 7,
+        "mean": 2.4285714285714284
+      },
+      {
+        "token": "intelligent",
+        "count": 7,
+        "mean": 2.142857142857143
+      },
+      {
+        "token": "interaction",
+        "count": 7,
+        "mean": 2.857142857142857
+      },
+      {
+        "token": "intuitionistic",
+        "count": 7,
+        "mean": 3.0
+      },
+      {
+        "token": "iterated",
+        "count": 7,
+        "mean": 2.857142857142857
+      },
+      {
+        "token": "llms",
+        "count": 7,
+        "mean": 2.4285714285714284
+      },
+      {
+        "token": "loop",
+        "count": 7,
+        "mean": 2.142857142857143
+      },
+      {
+        "token": "lower",
+        "count": 7,
+        "mean": 1.2857142857142858
+      },
+      {
+        "token": "making",
+        "count": 7,
+        "mean": 3.0
+      },
+      {
+        "token": "management",
+        "count": 7,
+        "mean": 3.2857142857142856
+      },
+      {
+        "token": "monads",
+        "count": 7,
+        "mean": 1.4285714285714286
+      },
+      {
+        "token": "nondeterministic",
+        "count": 7,
+        "mean": 1.5714285714285714
+      },
+      {
+        "token": "nonlinear",
+        "count": 7,
+        "mean": 2.4285714285714284
+      },
+      {
+        "token": "number",
+        "count": 7,
+        "mean": 1.5714285714285714
+      },
+      {
+        "token": "parallel",
+        "count": 7,
+        "mean": 2.2857142857142856
+      },
+      {
+        "token": "parity",
+        "count": 7,
+        "mean": 1.5714285714285714
+      },
+      {
+        "token": "performance",
+        "count": 7,
+        "mean": 2.4285714285714284
+      },
+      {
+        "token": "policies",
+        "count": 7,
+        "mean": 2.5714285714285716
+      },
+      {
+        "token": "policy",
+        "count": 7,
+        "mean": 2.142857142857143
+      },
+      {
+        "token": "python",
+        "count": 7,
+        "mean": 2.7142857142857144
+      },
+      {
+        "token": "querying",
+        "count": 7,
+        "mean": 2.7142857142857144
+      },
+      {
+        "token": "requirements",
+        "count": 7,
+        "mean": 2.142857142857143
+      },
+      {
+        "token": "sequences",
+        "count": 7,
+        "mean": 1.7142857142857142
+      },
+      {
+        "token": "spatial",
+        "count": 7,
+        "mean": 3.0
+      },
+      {
+        "token": "strategic",
+        "count": 7,
+        "mean": 2.5714285714285716
+      },
+      {
+        "token": "strategy",
+        "count": 7,
+        "mean": 2.5714285714285716
+      },
+      {
+        "token": "structured",
+        "count": 7,
+        "mean": 2.5714285714285716
+      },
+      {
+        "token": "support",
+        "count": 7,
+        "mean": 3.5714285714285716
+      },
+      {
+        "token": "text",
+        "count": 7,
+        "mean": 3.142857142857143
+      },
+      {
+        "token": "transducers",
+        "count": 7,
+        "mean": 2.0
+      },
+      {
+        "token": "translation",
+        "count": 7,
+        "mean": 2.4285714285714284
+      },
+      {
+        "token": "uniform",
+        "count": 7,
+        "mean": 3.2857142857142856
+      },
+      {
+        "token": "verifier",
+        "count": 7,
+        "mean": 1.8571428571428572
+      },
+      {
+        "token": "visual",
+        "count": 7,
+        "mean": 4.571428571428571
+      },
+      {
+        "token": "web",
+        "count": 7,
+        "mean": 2.7142857142857144
+      },
+      {
+        "token": "width",
+        "count": 7,
+        "mean": 1.4285714285714286
+      },
+      {
+        "token": "18",
+        "count": 6,
+        "mean": 1.0
+      },
+      {
+        "token": "20",
+        "count": 6,
+        "mean": 1.0
+      },
+      {
+        "token": "2023",
+        "count": 6,
+        "mean": 1.0
+      },
+      {
+        "token": "affine",
+        "count": 6,
+        "mean": 2.0
+      },
+      {
+        "token": "against",
+        "count": 6,
+        "mean": 2.0
+      },
+      {
+        "token": "all",
+        "count": 6,
+        "mean": 1.8333333333333333
+      },
+      {
+        "token": "amp",
+        "count": 6,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "arguments",
+        "count": 6,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "blockchain",
+        "count": 6,
+        "mean": 1.1666666666666667
+      },
+      {
+        "token": "canada",
+        "count": 6,
+        "mean": 1.0
+      },
+      {
+        "token": "categorical",
+        "count": 6,
+        "mean": 2.1666666666666665
+      },
+      {
+        "token": "challenges",
+        "count": 6,
+        "mean": 2.8333333333333335
+      },
+      {
+        "token": "chef",
+        "count": 6,
+        "mean": 3.5
+      },
+      {
+        "token": "classification",
+        "count": 6,
+        "mean": 3.8333333333333335
+      },
+      {
+        "token": "coherence",
+        "count": 6,
+        "mean": 3.3333333333333335
+      },
+      {
+        "token": "compiler",
+        "count": 6,
+        "mean": 1.8333333333333333
+      },
+      {
+        "token": "compliance",
+        "count": 6,
+        "mean": 3.0
+      },
+      {
+        "token": "concurrency",
+        "count": 6,
+        "mean": 2.1666666666666665
+      },
+      {
+        "token": "conditions",
+        "count": 6,
+        "mean": 1.8333333333333333
+      },
+      {
+        "token": "conflict",
+        "count": 6,
+        "mean": 3.3333333333333335
+      },
+      {
+        "token": "connected",
+        "count": 6,
+        "mean": 2.1666666666666665
+      },
+      {
+        "token": "constructive",
+        "count": 6,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "contracts",
+        "count": 6,
+        "mean": 1.3333333333333333
+      },
+      {
+        "token": "cooperative",
+        "count": 6,
+        "mean": 3.6666666666666665
+      },
+      {
+        "token": "coq",
+        "count": 6,
+        "mean": 1.5
+      },
+      {
+        "token": "csps",
+        "count": 6,
+        "mean": 1.1666666666666667
+      },
+      {
+        "token": "defeasible",
+        "count": 6,
+        "mean": 3.0
+      },
+      {
+        "token": "definability",
+        "count": 6,
+        "mean": 1.6666666666666667
+      },
+      {
+        "token": "defined",
+        "count": 6,
+        "mean": 1.6666666666666667
+      },
+      {
+        "token": "definitions",
+        "count": 6,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "delay",
+        "count": 6,
+        "mean": 1.5
+      },
+      {
+        "token": "different",
+        "count": 6,
+        "mean": 3.1666666666666665
+      },
+      {
+        "token": "dimensional",
+        "count": 6,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "distribution",
+        "count": 6,
+        "mean": 3.5
+      },
+      {
+        "token": "dynamics",
+        "count": 6,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "effects",
+        "count": 6,
+        "mean": 1.6666666666666667
+      },
+      {
+        "token": "elementary",
+        "count": 6,
+        "mean": 1.8333333333333333
+      },
+      {
+        "token": "enumeration",
+        "count": 6,
+        "mean": 2.5
+      },
+      {
+        "token": "environments",
+        "count": 6,
+        "mean": 1.5
+      },
+      {
+        "token": "error",
+        "count": 6,
+        "mean": 1.5
+      },
+      {
+        "token": "examples",
+        "count": 6,
+        "mean": 2.8333333333333335
+      },
+      {
+        "token": "execution",
+        "count": 6,
+        "mean": 2.8333333333333335
+      },
+      {
+        "token": "extensible",
+        "count": 6,
+        "mean": 2.1666666666666665
+      },
+      {
+        "token": "floating",
+        "count": 6,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "generative",
+        "count": 6,
+        "mean": 3.0
+      },
+      {
+        "token": "geometry",
+        "count": 6,
+        "mean": 3.3333333333333335
+      },
+      {
+        "token": "global",
+        "count": 6,
+        "mean": 3.0
+      },
+      {
+        "token": "groups",
+        "count": 6,
+        "mean": 1.1666666666666667
+      },
+      {
+        "token": "hard",
+        "count": 6,
+        "mean": 2.1666666666666665
+      },
+      {
+        "token": "hierarchical",
+        "count": 6,
+        "mean": 3.3333333333333335
+      },
+      {
+        "token": "independence",
+        "count": 6,
+        "mean": 2.1666666666666665
+      },
+      {
+        "token": "induction",
+        "count": 6,
+        "mean": 2.1666666666666665
+      },
+      {
+        "token": "integrating",
+        "count": 6,
+        "mean": 2.8333333333333335
+      },
+      {
+        "token": "interpretation",
+        "count": 6,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "invited",
+        "count": 6,
+        "mean": 2.0
+      },
+      {
+        "token": "italy",
+        "count": 6,
+        "mean": 1.0
+      },
+      {
+        "token": "laws",
+        "count": 6,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "max",
+        "count": 6,
+        "mean": 1.6666666666666667
+      },
+      {
+        "token": "medical",
+        "count": 6,
+        "mean": 4.166666666666667
+      },
+      {
+        "token": "merging",
+        "count": 6,
+        "mean": 2.8333333333333335
+      },
+      {
+        "token": "method",
+        "count": 6,
+        "mean": 2.5
+      },
+      {
+        "token": "mknf",
+        "count": 6,
+        "mean": 1.3333333333333333
+      },
+      {
+        "token": "monadic",
+        "count": 6,
+        "mean": 1.5
+      },
+      {
+        "token": "monotonic",
+        "count": 6,
+        "mean": 2.8333333333333335
+      },
+      {
+        "token": "multiple",
+        "count": 6,
+        "mean": 2.1666666666666665
+      },
+      {
+        "token": "no",
+        "count": 6,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "normal",
+        "count": 6,
+        "mean": 2.1666666666666665
+      },
+      {
+        "token": "numerical",
+        "count": 6,
+        "mean": 2.1666666666666665
+      },
+      {
+        "token": "october",
+        "count": 6,
+        "mean": 1.0
+      },
+      {
+        "token": "playing",
+        "count": 6,
+        "mean": 2.5
+      },
+      {
+        "token": "preferences",
+        "count": 6,
+        "mean": 2.8333333333333335
+      },
+      {
+        "token": "privacy",
+        "count": 6,
+        "mean": 2.1666666666666665
+      },
+      {
+        "token": "product",
+        "count": 6,
+        "mean": 3.0
+      },
+      {
+        "token": "proving",
+        "count": 6,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "quality",
+        "count": 6,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "quantifiers",
+        "count": 6,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "realizability",
+        "count": 6,
+        "mean": 2.5
+      },
+      {
+        "token": "relation",
+        "count": 6,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "representations",
+        "count": 6,
+        "mean": 3.1666666666666665
+      },
+      {
+        "token": "robustness",
+        "count": 6,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "run",
+        "count": 6,
+        "mean": 2.1666666666666665
+      },
+      {
+        "token": "runtime",
+        "count": 6,
+        "mean": 1.3333333333333333
+      },
+      {
+        "token": "safe",
+        "count": 6,
+        "mean": 1.8333333333333333
+      },
+      {
+        "token": "sat",
+        "count": 6,
+        "mean": 2.5
+      },
+      {
+        "token": "scenarios",
+        "count": 6,
+        "mean": 3.5
+      },
+      {
+        "token": "secure",
+        "count": 6,
+        "mean": 1.6666666666666667
+      },
+      {
+        "token": "sequential",
+        "count": 6,
+        "mean": 1.8333333333333333
+      },
+      {
+        "token": "simulation",
+        "count": 6,
+        "mean": 1.1666666666666667
+      },
+      {
+        "token": "solutions",
+        "count": 6,
+        "mean": 2.5
+      },
+      {
+        "token": "solvers",
+        "count": 6,
+        "mean": 1.8333333333333333
+      },
+      {
+        "token": "some",
+        "count": 6,
+        "mean": 2.8333333333333335
+      },
+      {
+        "token": "sparse",
+        "count": 6,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "standpoint",
+        "count": 6,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "string",
+        "count": 6,
+        "mean": 2.1666666666666665
+      },
+      {
+        "token": "synthesizing",
+        "count": 6,
+        "mean": 1.8333333333333333
+      },
+      {
+        "token": "three",
+        "count": 6,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "tools",
+        "count": 6,
+        "mean": 3.0
+      },
+      {
+        "token": "transductions",
+        "count": 6,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "treewidth",
+        "count": 6,
+        "mean": 2.8333333333333335
+      },
+      {
+        "token": "typed",
+        "count": 6,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "unified",
+        "count": 6,
+        "mean": 2.5
+      },
+      {
+        "token": "14",
+        "count": 5,
+        "mean": 1.0
+      },
+      {
+        "token": "2018",
+        "count": 5,
+        "mean": 1.0
+      },
+      {
+        "token": "2020",
+        "count": 5,
+        "mean": 1.0
+      },
+      {
+        "token": "2022",
+        "count": 5,
+        "mean": 1.0
+      },
+      {
+        "token": "2025",
+        "count": 5,
+        "mean": 1.0
+      },
+      {
+        "token": "22",
+        "count": 5,
+        "mean": 1.0
+      },
+      {
+        "token": "24",
+        "count": 5,
+        "mean": 1.0
+      },
+      {
+        "token": "29",
+        "count": 5,
+        "mean": 1.8
+      },
+      {
+        "token": "abilities",
+        "count": 5,
+        "mean": 2.2
+      },
+      {
+        "token": "access",
+        "count": 5,
+        "mean": 2.6
+      },
+      {
+        "token": "addition",
+        "count": 5,
+        "mean": 1.6
+      },
+      {
+        "token": "admissibility",
+        "count": 5,
+        "mean": 2.0
+      },
+      {
+        "token": "advanced",
+        "count": 5,
+        "mean": 3.2
+      },
+      {
+        "token": "alc",
+        "count": 5,
+        "mean": 2.6
+      },
+      {
+        "token": "alternating",
+        "count": 5,
+        "mean": 2.4
+      },
+      {
+        "token": "architecture",
+        "count": 5,
+        "mean": 1.6
+      },
+      {
+        "token": "attack",
+        "count": 5,
+        "mean": 2.0
+      },
+      {
+        "token": "august",
+        "count": 5,
+        "mean": 1.0
+      },
+      {
+        "token": "bdd",
+        "count": 5,
+        "mean": 1.8
+      },
+      {
+        "token": "beliefs",
+        "count": 5,
+        "mean": 3.4
+      },
+      {
+        "token": "binary",
+        "count": 5,
+        "mean": 2.6
+      },
+      {
+        "token": "bisimilarity",
+        "count": 5,
+        "mean": 2.6
+      },
+      {
+        "token": "blockchains",
+        "count": 5,
+        "mean": 1.6
+      },
+      {
+        "token": "branching",
+        "count": 5,
+        "mean": 1.8
+      },
+      {
+        "token": "büchi",
+        "count": 5,
+        "mean": 1.6
+      },
+      {
+        "token": "calculi",
+        "count": 5,
+        "mean": 1.8
+      },
+      {
+        "token": "causality",
+        "count": 5,
+        "mean": 3.2
+      },
+      {
+        "token": "clinical",
+        "count": 5,
+        "mean": 3.0
+      },
+      {
+        "token": "collective",
+        "count": 5,
+        "mean": 2.0
+      },
+      {
+        "token": "comparing",
+        "count": 5,
+        "mean": 1.2
+      },
+      {
+        "token": "computable",
+        "count": 5,
+        "mean": 2.0
+      },
+      {
+        "token": "computations",
+        "count": 5,
+        "mean": 2.0
+      },
+      {
+        "token": "concepts",
+        "count": 5,
+        "mean": 2.4
+      },
+      {
+        "token": "configuration",
+        "count": 5,
+        "mean": 3.0
+      },
+      {
+        "token": "controller",
+        "count": 5,
+        "mean": 2.2
+      },
+      {
+        "token": "counterexample",
+        "count": 5,
+        "mean": 2.0
+      },
+      {
+        "token": "cyber",
+        "count": 5,
+        "mean": 1.4
+      },
+      {
+        "token": "default",
+        "count": 5,
+        "mean": 2.8
+      },
+      {
+        "token": "descriptions",
+        "count": 5,
+        "mean": 2.6
+      },
+      {
+        "token": "dialectical",
+        "count": 5,
+        "mean": 1.8
+      },
+      {
+        "token": "differentiable",
+        "count": 5,
+        "mean": 3.0
+      },
+      {
+        "token": "discrete",
+        "count": 5,
+        "mean": 2.6
+      },
+      {
+        "token": "distance",
+        "count": 5,
+        "mean": 4.0
+      },
+      {
+        "token": "distributions",
+        "count": 5,
+        "mean": 4.0
+      },
+      {
+        "token": "do",
+        "count": 5,
+        "mean": 2.6
+      },
+      {
+        "token": "early",
+        "count": 5,
+        "mean": 2.4
+      },
+      {
+        "token": "effective",
+        "count": 5,
+        "mean": 2.6
+      },
+      {
+        "token": "energy",
+        "count": 5,
+        "mean": 1.6
+      },
+      {
+        "token": "engineering",
+        "count": 5,
+        "mean": 2.2
+      },
+      {
+        "token": "enhancing",
+        "count": 5,
+        "mean": 3.8
+      },
+      {
+        "token": "entity",
+        "count": 5,
+        "mean": 3.8
+      },
+      {
+        "token": "equational",
+        "count": 5,
+        "mean": 1.8
+      },
+      {
+        "token": "equations",
+        "count": 5,
+        "mean": 2.4
+      },
+      {
+        "token": "exact",
+        "count": 5,
+        "mean": 2.6
+      },
+      {
+        "token": "expansion",
+        "count": 5,
+        "mean": 1.8
+      },
+      {
+        "token": "explainability",
+        "count": 5,
+        "mean": 5.0
+      },
+      {
+        "token": "explanation",
+        "count": 5,
+        "mean": 4.4
+      },
+      {
+        "token": "exploration",
+        "count": 5,
+        "mean": 2.6
+      },
+      {
+        "token": "extension",
+        "count": 5,
+        "mean": 1.8
+      },
+      {
+        "token": "falsification",
+        "count": 5,
+        "mean": 2.0
+      },
+      {
+        "token": "fine",
+        "count": 5,
+        "mean": 3.4
+      },
+      {
+        "token": "finitely",
+        "count": 5,
+        "mean": 1.4
+      },
+      {
+        "token": "fragments",
+        "count": 5,
+        "mean": 2.0
+      },
+      {
+        "token": "full",
+        "count": 5,
+        "mean": 3.2
+      },
+      {
+        "token": "good",
+        "count": 5,
+        "mean": 2.6
+      },
+      {
+        "token": "gpu",
+        "count": 5,
+        "mean": 1.0
+      },
+      {
+        "token": "grounded",
+        "count": 5,
+        "mean": 2.4
+      },
+      {
+        "token": "guarded",
+        "count": 5,
+        "mean": 2.0
+      },
+      {
+        "token": "haifa",
+        "count": 5,
+        "mean": 1.0
+      },
+      {
+        "token": "integration",
+        "count": 5,
+        "mean": 3.0
+      },
+      {
+        "token": "interpolation",
+        "count": 5,
+        "mean": 2.4
+      },
+      {
+        "token": "interpretable",
+        "count": 5,
+        "mean": 4.8
+      },
+      {
+        "token": "intersection",
+        "count": 5,
+        "mean": 2.2
+      },
+      {
+        "token": "interval",
+        "count": 5,
+        "mean": 2.2
+      },
+      {
+        "token": "israel",
+        "count": 5,
+        "mean": 1.0
+      },
+      {
+        "token": "lazy",
+        "count": 5,
+        "mean": 2.4
+      },
+      {
+        "token": "lifted",
+        "count": 5,
+        "mean": 2.0
+      },
+      {
+        "token": "lpnmr",
+        "count": 5,
+        "mean": 1.0
+      },
+      {
+        "token": "mdps",
+        "count": 5,
+        "mean": 2.4
+      },
+      {
+        "token": "mediated",
+        "count": 5,
+        "mean": 4.0
+      },
+      {
+        "token": "meta",
+        "count": 5,
+        "mean": 2.2
+      },
+      {
+        "token": "more",
+        "count": 5,
+        "mean": 3.2
+      },
+      {
+        "token": "neuro",
+        "count": 5,
+        "mean": 2.8
+      },
+      {
+        "token": "neurosymbolic",
+        "count": 5,
+        "mean": 4.6
+      },
+      {
+        "token": "novel",
+        "count": 5,
+        "mean": 2.4
+      },
+      {
+        "token": "object",
+        "count": 5,
+        "mean": 3.8
+      },
+      {
+        "token": "online",
+        "count": 5,
+        "mean": 1.8
+      },
+      {
+        "token": "patterns",
+        "count": 5,
+        "mean": 2.4
+      },
+      {
+        "token": "petri",
+        "count": 5,
+        "mean": 2.8
+      },
+      {
+        "token": "post",
+        "count": 5,
+        "mean": 2.0
+      },
+      {
+        "token": "predicate",
+        "count": 5,
+        "mean": 2.2
+      },
+      {
+        "token": "principle",
+        "count": 5,
+        "mean": 2.8
+      },
+      {
+        "token": "propagation",
+        "count": 5,
+        "mean": 2.2
+      },
+      {
+        "token": "prover",
+        "count": 5,
+        "mean": 3.0
+      },
+      {
+        "token": "random",
+        "count": 5,
+        "mean": 2.4
+      },
+      {
+        "token": "rank",
+        "count": 5,
+        "mean": 1.8
+      },
+      {
+        "token": "ranking",
+        "count": 5,
+        "mean": 2.0
+      },
+      {
+        "token": "re",
+        "count": 5,
+        "mean": 2.4
+      },
+      {
+        "token": "rende",
+        "count": 5,
+        "mean": 1.0
+      },
+      {
+        "token": "robot",
+        "count": 5,
+        "mean": 2.0
+      },
+      {
+        "token": "second",
+        "count": 5,
+        "mean": 1.8
+      },
+      {
+        "token": "self",
+        "count": 5,
+        "mean": 2.0
+      },
+      {
+        "token": "semi",
+        "count": 5,
+        "mean": 1.4
+      },
+      {
+        "token": "separability",
+        "count": 5,
+        "mean": 1.8
+      },
+      {
+        "token": "situation",
+        "count": 5,
+        "mean": 1.8
+      },
+      {
+        "token": "size",
+        "count": 5,
+        "mean": 1.6
+      },
+      {
+        "token": "splitting",
+        "count": 5,
+        "mean": 3.2
+      },
+      {
+        "token": "standard",
+        "count": 5,
+        "mean": 2.2
+      },
+      {
+        "token": "statements",
+        "count": 5,
+        "mean": 3.8
+      },
+      {
+        "token": "streams",
+        "count": 5,
+        "mean": 2.0
+      },
+      {
+        "token": "subsets",
+        "count": 5,
+        "mean": 2.6
+      },
+      {
+        "token": "supporting",
+        "count": 5,
+        "mean": 2.2
+      },
+      {
+        "token": "talk",
+        "count": 5,
+        "mean": 2.2
+      },
+      {
+        "token": "taylor",
+        "count": 5,
+        "mean": 1.8
+      },
+      {
+        "token": "term",
+        "count": 5,
+        "mean": 2.8
+      },
+      {
+        "token": "theorems",
+        "count": 5,
+        "mean": 2.8
+      },
+      {
+        "token": "training",
+        "count": 5,
+        "mean": 3.6
+      },
+      {
+        "token": "trajectory",
+        "count": 5,
+        "mean": 3.2
+      },
+      {
+        "token": "transition",
+        "count": 5,
+        "mean": 2.0
+      },
+      {
+        "token": "unification",
+        "count": 5,
+        "mean": 1.8
+      },
+      {
+        "token": "way",
+        "count": 5,
+        "mean": 2.2
+      },
+      {
+        "token": "workshops",
+        "count": 5,
+        "mean": 1.8
+      },
+      {
+        "token": "xai",
+        "count": 5,
+        "mean": 4.8
+      },
+      {
+        "token": "your",
+        "count": 5,
+        "mean": 2.8
+      },
+      {
+        "token": "11",
+        "count": 4,
+        "mean": 1.0
+      },
+      {
+        "token": "31st",
+        "count": 4,
+        "mean": 1.0
+      },
+      {
+        "token": "35th",
+        "count": 4,
+        "mean": 1.0
+      },
+      {
+        "token": "36th",
+        "count": 4,
+        "mean": 1.0
+      },
+      {
+        "token": "actual",
+        "count": 4,
+        "mean": 3.5
+      },
+      {
+        "token": "aircraft",
+        "count": 4,
+        "mean": 3.25
+      },
+      {
+        "token": "almost",
+        "count": 4,
+        "mean": 1.5
+      },
+      {
+        "token": "assessing",
+        "count": 4,
+        "mean": 2.5
+      },
+      {
+        "token": "attacks",
+        "count": 4,
+        "mean": 2.5
+      },
+      {
+        "token": "automation",
+        "count": 4,
+        "mean": 1.5
+      },
+      {
+        "token": "back",
+        "count": 4,
+        "mean": 2.0
+      },
+      {
+        "token": "block",
+        "count": 4,
+        "mean": 2.25
+      },
+      {
+        "token": "bound",
+        "count": 4,
+        "mean": 1.75
+      },
+      {
+        "token": "call",
+        "count": 4,
+        "mean": 1.0
+      },
+      {
+        "token": "cartesian",
+        "count": 4,
+        "mean": 1.25
+      },
+      {
+        "token": "circuit",
+        "count": 4,
+        "mean": 1.75
+      },
+      {
+        "token": "classifiers",
+        "count": 4,
+        "mean": 2.25
+      },
+      {
+        "token": "clauses",
+        "count": 4,
+        "mean": 1.5
+      },
+      {
+        "token": "clustering",
+        "count": 4,
+        "mean": 3.5
+      },
+      {
+        "token": "coloring",
+        "count": 4,
+        "mean": 3.0
+      },
+      {
+        "token": "completion",
+        "count": 4,
+        "mean": 2.75
+      },
+      {
+        "token": "computability",
+        "count": 4,
+        "mean": 2.0
+      },
+      {
+        "token": "conflicting",
+        "count": 4,
+        "mean": 2.25
+      },
+      {
+        "token": "conjunctive",
+        "count": 4,
+        "mean": 1.25
+      },
+      {
+        "token": "contextual",
+        "count": 4,
+        "mean": 2.25
+      },
+      {
+        "token": "contraction",
+        "count": 4,
+        "mean": 2.25
+      },
+      {
+        "token": "database",
+        "count": 4,
+        "mean": 2.5
+      },
+      {
+        "token": "deduction",
+        "count": 4,
+        "mean": 3.0
+      },
+      {
+        "token": "defining",
+        "count": 4,
+        "mean": 3.0
+      },
+      {
+        "token": "dense",
+        "count": 4,
+        "mean": 3.0
+      },
+      {
+        "token": "deontic",
+        "count": 4,
+        "mean": 1.75
+      },
+      {
+        "token": "dichotomy",
+        "count": 4,
+        "mean": 1.75
+      },
+      {
+        "token": "discounted",
+        "count": 4,
+        "mean": 1.5
+      },
+      {
+        "token": "effectful",
+        "count": 4,
+        "mean": 1.0
+      },
+      {
+        "token": "embedded",
+        "count": 4,
+        "mean": 1.5
+      },
+      {
+        "token": "enabled",
+        "count": 4,
+        "mean": 3.0
+      },
+      {
+        "token": "encoding",
+        "count": 4,
+        "mean": 3.5
+      },
+      {
+        "token": "equilibrium",
+        "count": 4,
+        "mean": 1.75
+      },
+      {
+        "token": "exploiting",
+        "count": 4,
+        "mean": 3.5
+      },
+      {
+        "token": "exploring",
+        "count": 4,
+        "mean": 3.75
+      },
+      {
+        "token": "expressiveness",
+        "count": 4,
+        "mean": 1.75
+      },
+      {
+        "token": "fairness",
+        "count": 4,
+        "mean": 1.5
+      },
+      {
+        "token": "feature",
+        "count": 4,
+        "mean": 2.25
+      },
+      {
+        "token": "features",
+        "count": 4,
+        "mean": 3.25
+      },
+      {
+        "token": "form",
+        "count": 4,
+        "mean": 2.25
+      },
+      {
+        "token": "formalizing",
+        "count": 4,
+        "mean": 3.25
+      },
+      {
+        "token": "founded",
+        "count": 4,
+        "mean": 1.5
+      },
+      {
+        "token": "fragment",
+        "count": 4,
+        "mean": 1.75
+      },
+      {
+        "token": "freedom",
+        "count": 4,
+        "mean": 1.25
+      },
+      {
+        "token": "geometric",
+        "count": 4,
+        "mean": 2.5
+      },
+      {
+        "token": "grained",
+        "count": 4,
+        "mean": 3.0
+      },
+      {
+        "token": "grammars",
+        "count": 4,
+        "mean": 2.5
+      },
+      {
+        "token": "graphical",
+        "count": 4,
+        "mean": 1.25
+      },
+      {
+        "token": "group",
+        "count": 4,
+        "mean": 2.0
+      },
+      {
+        "token": "guidelines",
+        "count": 4,
+        "mean": 3.25
+      },
+      {
+        "token": "heidelberg",
+        "count": 4,
+        "mean": 1.0
+      },
+      {
+        "token": "hierarchy",
+        "count": 4,
+        "mean": 2.5
+      },
+      {
+        "token": "hoare",
+        "count": 4,
+        "mean": 1.0
+      },
+      {
+        "token": "homomorphism",
+        "count": 4,
+        "mean": 2.25
+      },
+      {
+        "token": "horizon",
+        "count": 4,
+        "mean": 2.25
+      },
+      {
+        "token": "horizontal",
+        "count": 4,
+        "mean": 2.0
+      },
+      {
+        "token": "impact",
+        "count": 4,
+        "mean": 2.75
+      },
+      {
+        "token": "independent",
+        "count": 4,
+        "mean": 2.0
+      },
+      {
+        "token": "infinitary",
+        "count": 4,
+        "mean": 1.25
+      },
+      {
+        "token": "infrastructure",
+        "count": 4,
+        "mean": 1.25
+      },
+      {
+        "token": "intensional",
+        "count": 4,
+        "mean": 1.75
+      },
+      {
+        "token": "interpolants",
+        "count": 4,
+        "mean": 2.0
+      },
+      {
+        "token": "interpretations",
+        "count": 4,
+        "mean": 3.5
+      },
+      {
+        "token": "introducing",
+        "count": 4,
+        "mean": 2.5
+      },
+      {
+        "token": "iterative",
+        "count": 4,
+        "mean": 2.25
+      },
+      {
+        "token": "joint",
+        "count": 4,
+        "mean": 1.0
+      },
+      {
+        "token": "law",
+        "count": 4,
+        "mean": 3.0
+      },
+      {
+        "token": "leman",
+        "count": 4,
+        "mean": 1.25
+      },
+      {
+        "token": "lexicographic",
+        "count": 4,
+        "mean": 2.25
+      },
+      {
+        "token": "llm",
+        "count": 4,
+        "mean": 3.5
+      },
+      {
+        "token": "low",
+        "count": 4,
+        "mean": 2.5
+      },
+      {
+        "token": "lpmln",
+        "count": 4,
+        "mean": 1.25
+      },
+      {
+        "token": "ltlf",
+        "count": 4,
+        "mean": 1.75
+      },
+      {
+        "token": "maximum",
+        "count": 4,
+        "mean": 2.0
+      },
+      {
+        "token": "minimization",
+        "count": 4,
+        "mean": 2.0
+      },
+      {
+        "token": "negation",
+        "count": 4,
+        "mean": 2.25
+      },
+      {
+        "token": "nested",
+        "count": 4,
+        "mean": 2.25
+      },
+      {
+        "token": "november",
+        "count": 4,
+        "mean": 1.0
+      },
+      {
+        "token": "owl",
+        "count": 4,
+        "mean": 4.25
+      },
+      {
+        "token": "oxford",
+        "count": 4,
+        "mean": 1.0
+      },
+      {
+        "token": "pac",
+        "count": 4,
+        "mean": 3.0
+      },
+      {
+        "token": "partially",
+        "count": 4,
+        "mean": 2.0
+      },
+      {
+        "token": "paths",
+        "count": 4,
+        "mean": 2.25
+      },
+      {
+        "token": "patient",
+        "count": 4,
+        "mean": 3.0
+      },
+      {
+        "token": "perfect",
+        "count": 4,
+        "mean": 1.5
+      },
+      {
+        "token": "plans",
+        "count": 4,
+        "mean": 1.25
+      },
+      {
+        "token": "platform",
+        "count": 4,
+        "mean": 1.75
+      },
+      {
+        "token": "playground",
+        "count": 4,
+        "mean": 2.0
+      },
+      {
+        "token": "points",
+        "count": 4,
+        "mean": 2.0
+      },
+      {
+        "token": "preferential",
+        "count": 4,
+        "mean": 2.5
+      },
+      {
+        "token": "preferred",
+        "count": 4,
+        "mean": 2.75
+      },
+      {
+        "token": "presence",
+        "count": 4,
+        "mean": 2.5
+      },
+      {
+        "token": "preserving",
+        "count": 4,
+        "mean": 1.75
+      },
+      {
+        "token": "procedures",
+        "count": 4,
+        "mean": 1.5
+      },
+      {
+        "token": "projection",
+        "count": 4,
+        "mean": 2.0
+      },
+      {
+        "token": "protocol",
+        "count": 4,
+        "mean": 1.5
+      },
+      {
+        "token": "pruning",
+        "count": 4,
+        "mean": 2.75
+      },
+      {
+        "token": "pure",
+        "count": 4,
+        "mean": 1.5
+      },
+      {
+        "token": "qbf",
+        "count": 4,
+        "mean": 1.0
+      },
+      {
+        "token": "quasi",
+        "count": 4,
+        "mean": 1.5
+      },
+      {
+        "token": "recurrent",
+        "count": 4,
+        "mean": 2.0
+      },
+      {
+        "token": "repair",
+        "count": 4,
+        "mean": 1.5
+      },
+      {
+        "token": "repairing",
+        "count": 4,
+        "mean": 2.75
+      },
+      {
+        "token": "representing",
+        "count": 4,
+        "mean": 2.5
+      },
+      {
+        "token": "research",
+        "count": 4,
+        "mean": 3.5
+      },
+      {
+        "token": "reversibility",
+        "count": 4,
+        "mean": 3.5
+      },
+      {
+        "token": "reward",
+        "count": 4,
+        "mean": 2.25
+      },
+      {
+        "token": "robots",
+        "count": 4,
+        "mean": 2.75
+      },
+      {
+        "token": "role",
+        "count": 4,
+        "mean": 2.25
+      },
+      {
+        "token": "scaling",
+        "count": 4,
+        "mean": 2.5
+      },
+      {
+        "token": "school",
+        "count": 4,
+        "mean": 3.25
+      },
+      {
+        "token": "separating",
+        "count": 4,
+        "mean": 2.5
+      },
+      {
+        "token": "sequent",
+        "count": 4,
+        "mean": 1.25
+      },
+      {
+        "token": "session",
+        "count": 4,
+        "mean": 1.0
+      },
+      {
+        "token": "shacl",
+        "count": 4,
+        "mean": 2.0
+      },
+      {
+        "token": "shot",
+        "count": 4,
+        "mean": 3.5
+      },
+      {
+        "token": "specific",
+        "count": 4,
+        "mean": 4.75
+      },
+      {
+        "token": "style",
+        "count": 4,
+        "mean": 1.25
+      },
+      {
+        "token": "sum",
+        "count": 4,
+        "mean": 2.0
+      },
+      {
+        "token": "symmetries",
+        "count": 4,
+        "mean": 2.25
+      },
+      {
+        "token": "syntactic",
+        "count": 4,
+        "mean": 2.25
+      },
+      {
+        "token": "theoretic",
+        "count": 4,
+        "mean": 1.75
+      },
+      {
+        "token": "theoretical",
+        "count": 4,
+        "mean": 3.5
+      },
+      {
+        "token": "tolerant",
+        "count": 4,
+        "mean": 2.5
+      },
+      {
+        "token": "topology",
+        "count": 4,
+        "mean": 3.5
+      },
+      {
+        "token": "transitive",
+        "count": 4,
+        "mean": 2.5
+      },
+      {
+        "token": "translating",
+        "count": 4,
+        "mean": 4.25
+      },
+      {
+        "token": "uk",
+        "count": 4,
+        "mean": 1.0
+      },
+      {
+        "token": "undecidable",
+        "count": 4,
+        "mean": 2.25
+      },
+      {
+        "token": "unique",
+        "count": 4,
+        "mean": 2.5
+      },
+      {
+        "token": "update",
+        "count": 4,
+        "mean": 2.0
+      },
+      {
+        "token": "urban",
+        "count": 4,
+        "mean": 4.0
+      },
+      {
+        "token": "vehicular",
+        "count": 4,
+        "mean": 2.5
+      },
+      {
+        "token": "versatile",
+        "count": 4,
+        "mean": 3.25
+      },
+      {
+        "token": "vs",
+        "count": 4,
+        "mean": 2.0
+      },
+      {
+        "token": "weisfeiler",
+        "count": 4,
+        "mean": 1.25
+      },
+      {
+        "token": "without",
+        "count": 4,
+        "mean": 1.5
+      },
+      {
+        "token": "work",
+        "count": 4,
+        "mean": 2.5
+      },
+      {
+        "token": "york",
+        "count": 4,
+        "mean": 1.5
+      },
+      {
+        "token": "you",
+        "count": 4,
+        "mean": 3.25
+      },
+      {
+        "token": "zero",
+        "count": 4,
+        "mean": 2.75
+      },
+      {
+        "token": "10th",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "12",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "14th",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "19",
+        "count": 3,
+        "mean": 1.3333333333333333
+      },
+      {
+        "token": "21st",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "22nd",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "26",
+        "count": 3,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "28",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "29th",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "32nd",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "33rd",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "37th",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "38th",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "39th",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "3rd",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "40th",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "41st",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "9th",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "aba",
+        "count": 3,
+        "mean": 1.3333333333333333
+      },
+      {
+        "token": "abox",
+        "count": 3,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "accelerating",
+        "count": 3,
+        "mean": 2.0
+      },
+      {
+        "token": "acquisition",
+        "count": 3,
+        "mean": 1.3333333333333333
+      },
+      {
+        "token": "adaptive",
+        "count": 3,
+        "mean": 3.3333333333333335
+      },
+      {
+        "token": "adding",
+        "count": 3,
+        "mean": 3.6666666666666665
+      },
+      {
+        "token": "advances",
+        "count": 3,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "air",
+        "count": 3,
+        "mean": 3.6666666666666665
+      },
+      {
+        "token": "allocation",
+        "count": 3,
+        "mean": 1.6666666666666667
+      },
+      {
+        "token": "analyzing",
+        "count": 3,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "answers",
+        "count": 3,
+        "mean": 4.333333333333333
+      },
+      {
+        "token": "applicative",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "approximations",
+        "count": 3,
+        "mean": 3.6666666666666665
+      },
+      {
+        "token": "array",
+        "count": 3,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "artificial",
+        "count": 3,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "aspects",
+        "count": 3,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "aspic",
+        "count": 3,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "associative",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "assumptions",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "atoms",
+        "count": 3,
+        "mean": 3.6666666666666665
+      },
+      {
+        "token": "authoring",
+        "count": 3,
+        "mean": 3.6666666666666665
+      },
+      {
+        "token": "awareness",
+        "count": 3,
+        "mean": 2.0
+      },
+      {
+        "token": "axiomatisation",
+        "count": 3,
+        "mean": 1.6666666666666667
+      },
+      {
+        "token": "bar",
+        "count": 3,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "barrier",
+        "count": 3,
+        "mean": 2.0
+      },
+      {
+        "token": "be",
+        "count": 3,
+        "mean": 3.0
+      },
+      {
+        "token": "behavior",
+        "count": 3,
+        "mean": 1.3333333333333333
+      },
+      {
+        "token": "behavioural",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "best",
+        "count": 3,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "biology",
+        "count": 3,
+        "mean": 3.0
+      },
+      {
+        "token": "bipolar",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "black",
+        "count": 3,
+        "mean": 4.0
+      },
+      {
+        "token": "bottleneck",
+        "count": 3,
+        "mean": 1.3333333333333333
+      },
+      {
+        "token": "carlo",
+        "count": 3,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "causally",
+        "count": 3,
+        "mean": 3.3333333333333335
+      },
+      {
+        "token": "cellular",
+        "count": 3,
+        "mean": 1.6666666666666667
+      },
+      {
+        "token": "certificates",
+        "count": 3,
+        "mean": 1.6666666666666667
+      },
+      {
+        "token": "characterisation",
+        "count": 3,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "characterizing",
+        "count": 3,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "chase",
+        "count": 3,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "checks",
+        "count": 3,
+        "mean": 1.6666666666666667
+      },
+      {
+        "token": "class",
+        "count": 3,
+        "mean": 1.3333333333333333
+      },
+      {
+        "token": "clingo",
+        "count": 3,
+        "mean": 3.6666666666666665
+      },
+      {
+        "token": "cloud",
+        "count": 3,
+        "mean": 1.6666666666666667
+      },
+      {
+        "token": "cognitive",
+        "count": 3,
+        "mean": 1.3333333333333333
+      },
+      {
+        "token": "coinductive",
+        "count": 3,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "comparative",
+        "count": 3,
+        "mean": 3.6666666666666665
+      },
+      {
+        "token": "comparison",
+        "count": 3,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "compiling",
+        "count": 3,
+        "mean": 3.3333333333333335
+      },
+      {
+        "token": "complex",
+        "count": 3,
+        "mean": 1.6666666666666667
+      },
+      {
+        "token": "comprehensive",
+        "count": 3,
+        "mean": 3.3333333333333335
+      },
+      {
+        "token": "conditionals",
+        "count": 3,
+        "mean": 3.3333333333333335
+      },
+      {
+        "token": "congruence",
+        "count": 3,
+        "mean": 1.6666666666666667
+      },
+      {
+        "token": "conjecture",
+        "count": 3,
+        "mean": 2.0
+      },
+      {
+        "token": "consensus",
+        "count": 3,
+        "mean": 1.3333333333333333
+      },
+      {
+        "token": "consistent",
+        "count": 3,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "contractions",
+        "count": 3,
+        "mean": 1.3333333333333333
+      },
+      {
+        "token": "controllers",
+        "count": 3,
+        "mean": 2.0
+      },
+      {
+        "token": "conversational",
+        "count": 3,
+        "mean": 1.6666666666666667
+      },
+      {
+        "token": "convolutional",
+        "count": 3,
+        "mean": 4.0
+      },
+      {
+        "token": "cores",
+        "count": 3,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "correct",
+        "count": 3,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "correcting",
+        "count": 3,
+        "mean": 1.6666666666666667
+      },
+      {
+        "token": "correctness",
+        "count": 3,
+        "mean": 1.6666666666666667
+      },
+      {
+        "token": "course",
+        "count": 3,
+        "mean": 3.3333333333333335
+      },
+      {
+        "token": "credal",
+        "count": 3,
+        "mean": 3.6666666666666665
+      },
+      {
+        "token": "cryptographic",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "cryptography",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "csp",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "ctl",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "cut",
+        "count": 3,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "cycle",
+        "count": 3,
+        "mean": 3.6666666666666665
+      },
+      {
+        "token": "dallas",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "dataset",
+        "count": 3,
+        "mean": 3.6666666666666665
+      },
+      {
+        "token": "deciding",
+        "count": 3,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "decompositions",
+        "count": 3,
+        "mean": 2.0
+      },
+      {
+        "token": "deductive",
+        "count": 3,
+        "mean": 3.0
+      },
+      {
+        "token": "definable",
+        "count": 3,
+        "mean": 1.6666666666666667
+      },
+      {
+        "token": "degrees",
+        "count": 3,
+        "mean": 1.3333333333333333
+      },
+      {
+        "token": "delayed",
+        "count": 3,
+        "mean": 2.0
+      },
+      {
+        "token": "dependencies",
+        "count": 3,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "determinization",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "diagnosis",
+        "count": 3,
+        "mean": 2.0
+      },
+      {
+        "token": "dialogues",
+        "count": 3,
+        "mean": 2.0
+      },
+      {
+        "token": "difference",
+        "count": 3,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "digital",
+        "count": 3,
+        "mean": 3.6666666666666665
+      },
+      {
+        "token": "dimension",
+        "count": 3,
+        "mean": 1.6666666666666667
+      },
+      {
+        "token": "disease",
+        "count": 3,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "dl",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "driver",
+        "count": 3,
+        "mean": 3.6666666666666665
+      },
+      {
+        "token": "duality",
+        "count": 3,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "edge",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "embedding",
+        "count": 3,
+        "mean": 4.0
+      },
+      {
+        "token": "embeddings",
+        "count": 3,
+        "mean": 3.3333333333333335
+      },
+      {
+        "token": "end",
+        "count": 3,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "enforcement",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "english",
+        "count": 3,
+        "mean": 3.3333333333333335
+      },
+      {
+        "token": "espoo",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "evaluating",
+        "count": 3,
+        "mean": 4.0
+      },
+      {
+        "token": "evidence",
+        "count": 3,
+        "mean": 2.0
+      },
+      {
+        "token": "evolution",
+        "count": 3,
+        "mean": 1.3333333333333333
+      },
+      {
+        "token": "example",
+        "count": 3,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "expert",
+        "count": 3,
+        "mean": 3.3333333333333335
+      },
+      {
+        "token": "explicit",
+        "count": 3,
+        "mean": 2.0
+      },
+      {
+        "token": "exponential",
+        "count": 3,
+        "mean": 1.3333333333333333
+      },
+      {
+        "token": "expressivity",
+        "count": 3,
+        "mean": 2.0
+      },
+      {
+        "token": "extensional",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "extracting",
+        "count": 3,
+        "mean": 3.6666666666666665
+      },
+      {
+        "token": "fault",
+        "count": 3,
+        "mean": 1.3333333333333333
+      },
+      {
+        "token": "fields",
+        "count": 3,
+        "mean": 1.3333333333333333
+      },
+      {
+        "token": "filtering",
+        "count": 3,
+        "mean": 3.0
+      },
+      {
+        "token": "finland",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "fixpoints",
+        "count": 3,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "formalisms",
+        "count": 3,
+        "mean": 4.0
+      },
+      {
+        "token": "formalization",
+        "count": 3,
+        "mean": 2.0
+      },
+      {
+        "token": "fully",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "generalizing",
+        "count": 3,
+        "mean": 2.0
+      },
+      {
+        "token": "go",
+        "count": 3,
+        "mean": 1.6666666666666667
+      },
+      {
+        "token": "goals",
+        "count": 3,
+        "mean": 3.0
+      },
+      {
+        "token": "gr",
+        "count": 3,
+        "mean": 1.3333333333333333
+      },
+      {
+        "token": "graded",
+        "count": 3,
+        "mean": 1.3333333333333333
+      },
+      {
+        "token": "guideline",
+        "count": 3,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "hardness",
+        "count": 3,
+        "mean": 1.3333333333333333
+      },
+      {
+        "token": "health",
+        "count": 3,
+        "mean": 2.0
+      },
+      {
+        "token": "hidden",
+        "count": 3,
+        "mean": 4.0
+      },
+      {
+        "token": "hierarchies",
+        "count": 3,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "homogeneous",
+        "count": 3,
+        "mean": 1.6666666666666667
+      },
+      {
+        "token": "identity",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "image",
+        "count": 3,
+        "mean": 4.0
+      },
+      {
+        "token": "inner",
+        "count": 3,
+        "mean": 3.0
+      },
+      {
+        "token": "input",
+        "count": 3,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "inputs",
+        "count": 3,
+        "mean": 2.0
+      },
+      {
+        "token": "intelligence",
+        "count": 3,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "interactions",
+        "count": 3,
+        "mean": 1.6666666666666667
+      },
+      {
+        "token": "internal",
+        "count": 3,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "java",
+        "count": 3,
+        "mean": 1.6666666666666667
+      },
+      {
+        "token": "know",
+        "count": 3,
+        "mean": 3.3333333333333335
+      },
+      {
+        "token": "knowing",
+        "count": 3,
+        "mean": 4.333333333333333
+      },
+      {
+        "token": "labelled",
+        "count": 3,
+        "mean": 3.6666666666666665
+      },
+      {
+        "token": "lattice",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "learnability",
+        "count": 3,
+        "mean": 3.3333333333333335
+      },
+      {
+        "token": "learned",
+        "count": 3,
+        "mean": 3.3333333333333335
+      },
+      {
+        "token": "lens",
+        "count": 3,
+        "mean": 1.3333333333333333
+      },
+      {
+        "token": "leveraging",
+        "count": 3,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "library",
+        "count": 3,
+        "mean": 3.0
+      },
+      {
+        "token": "lifting",
+        "count": 3,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "limited",
+        "count": 3,
+        "mean": 3.3333333333333335
+      },
+      {
+        "token": "lite",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "localization",
+        "count": 3,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "logistics",
+        "count": 3,
+        "mean": 2.0
+      },
+      {
+        "token": "long",
+        "count": 3,
+        "mean": 3.0
+      },
+      {
+        "token": "machines",
+        "count": 3,
+        "mean": 2.0
+      },
+      {
+        "token": "managing",
+        "count": 3,
+        "mean": 3.0
+      },
+      {
+        "token": "many",
+        "count": 3,
+        "mean": 4.0
+      },
+      {
+        "token": "matching",
+        "count": 3,
+        "mean": 3.0
+      },
+      {
+        "token": "mean",
+        "count": 3,
+        "mean": 1.6666666666666667
+      },
+      {
+        "token": "medicine",
+        "count": 3,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "meet",
+        "count": 3,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "membership",
+        "count": 3,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "mining",
+        "count": 3,
+        "mean": 3.6666666666666665
+      },
+      {
+        "token": "mixed",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "mobile",
+        "count": 3,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "module",
+        "count": 3,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "monoidal",
+        "count": 3,
+        "mean": 1.3333333333333333
+      },
+      {
+        "token": "monte",
+        "count": 3,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "multimodal",
+        "count": 3,
+        "mean": 4.0
+      },
+      {
+        "token": "multiparty",
+        "count": 3,
+        "mean": 1.3333333333333333
+      },
+      {
+        "token": "muses",
+        "count": 3,
+        "mean": 3.6666666666666665
+      },
+      {
+        "token": "near",
+        "count": 3,
+        "mean": 1.3333333333333333
+      },
+      {
+        "token": "neighborhood",
+        "count": 3,
+        "mean": 5.0
+      },
+      {
+        "token": "nondeterminism",
+        "count": 3,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "notions",
+        "count": 3,
+        "mean": 1.6666666666666667
+      },
+      {
+        "token": "numbers",
+        "count": 3,
+        "mean": 1.6666666666666667
+      },
+      {
+        "token": "objects",
+        "count": 3,
+        "mean": 2.0
+      },
+      {
+        "token": "ontological",
+        "count": 3,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "operational",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "operator",
+        "count": 3,
+        "mean": 2.0
+      },
+      {
+        "token": "optimisation",
+        "count": 3,
+        "mean": 3.6666666666666665
+      },
+      {
+        "token": "optimized",
+        "count": 3,
+        "mean": 1.3333333333333333
+      },
+      {
+        "token": "ordered",
+        "count": 3,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "other",
+        "count": 3,
+        "mean": 1.6666666666666667
+      },
+      {
+        "token": "paraconsistent",
+        "count": 3,
+        "mean": 3.0
+      },
+      {
+        "token": "paradigm",
+        "count": 3,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "parameter",
+        "count": 3,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "parameters",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "partitions",
+        "count": 3,
+        "mean": 3.3333333333333335
+      },
+      {
+        "token": "past",
+        "count": 3,
+        "mean": 1.3333333333333333
+      },
+      {
+        "token": "payoff",
+        "count": 3,
+        "mean": 1.6666666666666667
+      },
+      {
+        "token": "picat",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "polyregular",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "pomdps",
+        "count": 3,
+        "mean": 1.3333333333333333
+      },
+      {
+        "token": "pose",
+        "count": 3,
+        "mean": 4.666666666666667
+      },
+      {
+        "token": "pre",
+        "count": 3,
+        "mean": 4.0
+      },
+      {
+        "token": "preorders",
+        "count": 3,
+        "mean": 1.3333333333333333
+      },
+      {
+        "token": "primary",
+        "count": 3,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "prioritized",
+        "count": 3,
+        "mean": 3.3333333333333335
+      },
+      {
+        "token": "private",
+        "count": 3,
+        "mean": 1.6666666666666667
+      },
+      {
+        "token": "processing",
+        "count": 3,
+        "mean": 3.6666666666666665
+      },
+      {
+        "token": "progression",
+        "count": 3,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "prototyping",
+        "count": 3,
+        "mean": 1.3333333333333333
+      },
+      {
+        "token": "pufs",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "pushing",
+        "count": 3,
+        "mean": 2.0
+      },
+      {
+        "token": "quantification",
+        "count": 3,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "quot",
+        "count": 3,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "race",
+        "count": 3,
+        "mean": 1.6666666666666667
+      },
+      {
+        "token": "randomized",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "reals",
+        "count": 3,
+        "mean": 3.0
+      },
+      {
+        "token": "recognition",
+        "count": 3,
+        "mean": 3.0
+      },
+      {
+        "token": "reduce",
+        "count": 3,
+        "mean": 1.3333333333333333
+      },
+      {
+        "token": "reduct",
+        "count": 3,
+        "mean": 1.6666666666666667
+      },
+      {
+        "token": "register",
+        "count": 3,
+        "mean": 2.0
+      },
+      {
+        "token": "relevance",
+        "count": 3,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "relevant",
+        "count": 3,
+        "mean": 3.0
+      },
+      {
+        "token": "reliable",
+        "count": 3,
+        "mean": 3.0
+      },
+      {
+        "token": "repairs",
+        "count": 3,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "rigid",
+        "count": 3,
+        "mean": 1.6666666666666667
+      },
+      {
+        "token": "rigorous",
+        "count": 3,
+        "mean": 2.0
+      },
+      {
+        "token": "robotic",
+        "count": 3,
+        "mean": 3.6666666666666665
+      },
+      {
+        "token": "routing",
+        "count": 3,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "scheme",
+        "count": 3,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "semantical",
+        "count": 3,
+        "mean": 2.0
+      },
+      {
+        "token": "sense",
+        "count": 3,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "signal",
+        "count": 3,
+        "mean": 2.0
+      },
+      {
+        "token": "simulating",
+        "count": 3,
+        "mean": 1.6666666666666667
+      },
+      {
+        "token": "skolem",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "small",
+        "count": 3,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "smooth",
+        "count": 3,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "social",
+        "count": 3,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "solidity",
+        "count": 3,
+        "mean": 2.0
+      },
+      {
+        "token": "squares",
+        "count": 3,
+        "mean": 1.3333333333333333
+      },
+      {
+        "token": "stateless",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "static",
+        "count": 3,
+        "mean": 1.3333333333333333
+      },
+      {
+        "token": "sticky",
+        "count": 3,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "stopping",
+        "count": 3,
+        "mean": 2.0
+      },
+      {
+        "token": "stratified",
+        "count": 3,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "strings",
+        "count": 3,
+        "mean": 2.0
+      },
+      {
+        "token": "studies",
+        "count": 3,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "summary",
+        "count": 3,
+        "mean": 2.0
+      },
+      {
+        "token": "supported",
+        "count": 3,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "symbols",
+        "count": 3,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "synchronization",
+        "count": 3,
+        "mean": 1.6666666666666667
+      },
+      {
+        "token": "systematic",
+        "count": 3,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "task",
+        "count": 3,
+        "mean": 3.0
+      },
+      {
+        "token": "tasks",
+        "count": 3,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "tensor",
+        "count": 3,
+        "mean": 3.3333333333333335
+      },
+      {
+        "token": "tests",
+        "count": 3,
+        "mean": 1.6666666666666667
+      },
+      {
+        "token": "them",
+        "count": 3,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "thin",
+        "count": 3,
+        "mean": 1.3333333333333333
+      },
+      {
+        "token": "tolerance",
+        "count": 3,
+        "mean": 2.0
+      },
+      {
+        "token": "toronto",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "toward",
+        "count": 3,
+        "mean": 3.3333333333333335
+      },
+      {
+        "token": "tractability",
+        "count": 3,
+        "mean": 1.6666666666666667
+      },
+      {
+        "token": "transformers",
+        "count": 3,
+        "mean": 3.6666666666666665
+      },
+      {
+        "token": "truthfulness",
+        "count": 3,
+        "mean": 4.333333333333333
+      },
+      {
+        "token": "unary",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "uncertain",
+        "count": 3,
+        "mean": 2.0
+      },
+      {
+        "token": "uncertainty",
+        "count": 3,
+        "mean": 3.3333333333333335
+      },
+      {
+        "token": "unifying",
+        "count": 3,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "unsatisfiable",
+        "count": 3,
+        "mean": 3.3333333333333335
+      },
+      {
+        "token": "use",
+        "count": 3,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "user",
+        "count": 3,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "v2x",
+        "count": 3,
+        "mean": 1.6666666666666667
+      },
+      {
+        "token": "variables",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "vass",
+        "count": 3,
+        "mean": 1.0
+      },
+      {
+        "token": "vectors",
+        "count": 3,
+        "mean": 1.6666666666666667
+      },
+      {
+        "token": "verifiers",
+        "count": 3,
+        "mean": 2.0
+      },
+      {
+        "token": "version",
+        "count": 3,
+        "mean": 2.6666666666666665
+      },
+      {
+        "token": "virtually",
+        "count": 3,
+        "mean": 1.6666666666666667
+      },
+      {
+        "token": "vision",
+        "count": 3,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "water",
+        "count": 3,
+        "mean": 4.0
+      },
+      {
+        "token": "wild",
+        "count": 3,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "words",
+        "count": 3,
+        "mean": 2.3333333333333335
+      },
+      {
+        "token": "workflow",
+        "count": 3,
+        "mean": 3.0
+      },
+      {
+        "token": "years",
+        "count": 3,
+        "mean": 1.0
+      }
+    ]
+  },
+  "association_n": 2181,
+  "duplicate_counts": {
+    "pairs": 26,
+    "pending": 0,
+    "label_conflicts": 4
+  },
+  "authors_policy": {
+    "delimiter": ",",
+    "count_is_approximate": true,
+    "note": "Counts estimate comma-separated names; do not infer author identity."
+  },
+  "elapsed_seconds": 0.11291580000397516,
+  "peak_rss_bytes": 80756736
+}

@@ -1,0 +1,21 @@
+{
+  "request_hash": "4da7a7d5a130ab2108c0659c6f7e84a3fbf15ae6cfa530d6f3b2a3aad9956b98",
+  "rows": 596,
+  "selected": 388,
+  "excluded": 208,
+  "format_valid": true,
+  "native_and_bundle_replay": true,
+  "old_incumbent_control_replay": true,
+  "ridge_coefficient_replay": true,
+  "max_priority_error": 0.0,
+  "max_component_score_error": 0.0,
+  "submission_sha256": "8bfc5a03752f50b4982f2fb165aeeae8df694e83a2bb03d4bb8b56c2ae90824b",
+  "fulltrain_rows": 2494,
+  "knn_reference_rows": 2494,
+  "ridge_alpha": 0.1,
+  "holdout_labels_only_used_for_frozen_fulltrain_refit": true,
+  "selection_mode": "explicit_user_override",
+  "automatic_gate_passed": false,
+  "public_score_unknown": true,
+  "uploaded_to_kaggle": false
+}

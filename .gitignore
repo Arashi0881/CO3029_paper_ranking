@@ -1,0 +1,9 @@
+.venv*/
+.uv-cache/
+__pycache__/
+*.py[cod]
+/output/
+/catboost_info/
+.DS_Store
+Thumbs.db
+~$*.docx
