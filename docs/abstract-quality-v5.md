@@ -44,6 +44,8 @@ Có341 trường hợp bỏ prefix Abstract,143 trường hợp sửa Unicode/en
 
 ## Thu thập bổ sung
 
+Các đường dẫn và lệnh ở phần này ghi lại thao tác trong repo nghiên cứu. Bản nộp dùng embedding trong `active-inputs/` theo [README](../README.md).
+
 Missing queue ban đầu:303 access_blocked,301 no_source_url,57 metadata_only,18 identity_review,10 fulltext_no_extractable_abstract. Các trạng thái này thừa kế bằng chứng v4; trạng thái sau thu thập nằm ở phần kết quả mới đầu báo cáo.
 
 Lệnh chạy lâu để người dùng tự chạy:

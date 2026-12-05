@@ -1,0 +1,41 @@
+name: Reproduce submission on macOS
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/reproduce-macos.yml
+      - active-inputs/**
+      - paper_priority/**
+      - reports/BTL_CO3029/*.py
+      - reports/BTL_CO3029/*.csv
+      - reports/BTL_CO3029/*.json
+      - reports/BTL_CO3029/requirements-active.txt
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up environment
+        run: |
+          brew install uv libomp
+          uv venv --python 3.13.1 .venv-active
+          uv pip install --only-binary :all: --python .venv-active/bin/python -r reports/BTL_CO3029/requirements-active.txt
+      - name: Train, infer and validate
+        run: |
+          .venv-active/bin/python reports/BTL_CO3029/reproduce_active.py --train-model output/trained.joblib
+          .venv-active/bin/python reports/BTL_CO3029/reproduce_active.py --model output/trained.joblib --out output/refit.csv
+          cmp reports/BTL_CO3029/submission-active.csv output/refit.csv
+          .venv-active/bin/python reports/BTL_CO3029/validate_outer.py active-inputs/outer

@@ -1,7 +1,7 @@
 # Báo cáo thu thập abstract v4
 
 Ngày hoàn tất kiểm tra: **21/10/2026**. Dữ liệu được lưu tại
-[`artifacts/abstracts-v4/`](../artifacts/abstracts-v4/), có abstract cho
+`artifacts/abstracts-v4/`, có abstract cho
 **2.402/3.090 bài (77,73%)**, tăng **265 bài** so với v3. Đây là bộ dữ liệu
 nghiên cứu; chưa đưa vào huấn luyện hoặc submission. Quy định của cuộc thi về
 external data vẫn chưa được xác minh.
@@ -62,7 +62,7 @@ thúc trong trường hợp PDF một trang.
 
 Candidate cũ vẫn được giữ và đánh dấu superseded; candidate thay thế có offsets,
 phương pháp xác định ranh giới và bằng chứng font. Xem
-[`boundary-repair.json`](../artifacts/abstracts-v4/boundary-repair.json).
+`boundary-repair.json`.
 Chạy lại sửa chữa cho kết quả CSV và candidates giống hệt theo SHA-256; bằng
 chứng nằm trong `quality-review/rerun-validation.json`.
 
@@ -87,13 +87,13 @@ tìm URL mới cho 301 bài chưa có nguồn, rồi review 17 trường hợp �
 Không thể bảo đảm 100% vì một số bản ghi có thể là proceedings, bài không có
 abstract hoặc tài liệu không công khai.
 
-## Tệp bàn giao và kiểm tra
+## Tệp của nghiên cứu v4 và kiểm tra
 
-- [`papers_abstracts.csv`](../artifacts/abstracts-v4/papers_abstracts.csv): đủ 3.090 bản ghi, gồm cả bài còn thiếu.
-- [`train_abstracts.csv`](../artifacts/abstracts-v4/train_abstracts.csv) và [`test_abstracts.csv`](../artifacts/abstracts-v4/test_abstracts.csv): ghép theo `id` dạng chuỗi trong từng split.
-- [`manual-review.csv`](../artifacts/abstracts-v4/manual-review.csv): 688 bài cần xử lý tiếp.
-- [`fulltext-gains.csv`](../artifacts/abstracts-v4/fulltext-gains.csv): 265 bài bổ sung so với v3, dùng nội dung đã sửa.
-- [`manifest.json`](../artifacts/abstracts-v4/manifest.json), [`validation.json`](../artifacts/abstracts-v4/validation.json), [`comparison.json`](../artifacts/abstracts-v4/comparison.json): provenance, audit và đối chiếu phiên bản.
+- `papers_abstracts.csv`: đủ 3.090 bản ghi, gồm cả bài còn thiếu.
+- `train_abstracts.csv` và `test_abstracts.csv`: ghép theo `id` dạng chuỗi trong từng split.
+- `manual-review.csv`: 688 bài cần xử lý tiếp.
+- `fulltext-gains.csv`: 265 bài bổ sung so với v3, dùng nội dung đã sửa.
+- `manifest.json`, `validation.json`, `comparison.json`: provenance, audit và đối chiếu phiên bản.
 
 **22 unit tests đạt** cho collector/parser, gồm ranh giới font, công thức inline,
 abstract nhiều đoạn, title/link association và xử lý nguồn bị chặn. Audit xác
@@ -105,9 +105,9 @@ Runtime mô hình giữ nguyên hash
 `3d2c6e7133280b46f224a5088ca07e5a10b4338542588dda76a1eb46efc3f634`.
 Các dependency thu thập chạy qua `uv --with`, không thay lock của mô hình.
 
-## Lệnh tái kiểm tra và tiếp tục
+## Lệnh đã dùng trong repo nghiên cứu
 
-Chạy trong thư mục `src` bằng PowerShell. `--offline` yêu cầu dependency đã có
+Các lệnh lịch sử dưới đây dùng mã và dữ liệu v4 trong repo nghiên cứu. Để tái lập CSV bản nộp dùng [README của repo này](../README.md). `--offline` yêu cầu dependency đã có
 trong cache; truy cập website vẫn cần mạng khi chạy stage thu thập.
 
 ```powershell

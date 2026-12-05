@@ -1,0 +1,47 @@
+{
+  "date": "2026-11-02",
+  "source_kind": "verbatim_user_supplied_text",
+  "source_sha256": "6cd2f5795e735fecd250c537445b4bfcda4b6ed161f1130d2d01500f6e4805da",
+  "copy_byte_identical": true,
+  "local_formula_matches_supplied_detailed_evaluation": true,
+  "comparison_method": "Manual clause-by-clause code/text comparison; existing independent scalar oracle semantic checks and exact 29-batch baseline replay. Does not execute official scorer.",
+  "semantic_checks": {
+    "passed": true,
+    "status": "verified_local",
+    "official_code_available": false,
+    "fixtures": [
+      {
+        "Q": 1.0,
+        "R": 1.0,
+        "Score": 1.0
+      },
+      {
+        "Q": 0.5,
+        "R": 1.0,
+        "Score": 0.6666666666666666
+      },
+      {
+        "Q": 0.0,
+        "R": 0.0,
+        "Score": 0.0
+      },
+      {
+        "Q": 0.6131471927654584,
+        "R": 0.5,
+        "Score": 0.5508231047523733
+      }
+    ]
+  },
+  "baseline_batches_replayed": 29,
+  "overview_conflict_retained": true,
+  "official_scorer_code_verified": false,
+  "independent_web_verification": false,
+  "training_fits": 0,
+  "holdout_test_labels_used": false,
+  "protected_parent_inputs_verified": 180,
+  "files": {
+    "paper_priority\\metric.py": "a46110892910684d57666bbb8755b3471acf7bf86017241e7790d0248e0fa2e4",
+    "priority_audit\\evaluator.py": "33318fa13479b217bd94dd0872075dac51d321edf28a40fbb5d903db798676fe",
+    "docs\\evaluation-comparison-2026-11-02.md": "0bdeb3582fb8da715372a04daa975f1194f3b09c534a3df452c2754ef5d11dda"
+  }
+}

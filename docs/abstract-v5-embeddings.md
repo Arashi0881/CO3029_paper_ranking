@@ -20,6 +20,8 @@ Title không đổi: tái sử dụng exact array từ original run. Title+abstr
 
 Lệnh chạy:
 
+Các đường dẫn và lệnh ở phần này ghi lại thao tác trong repo nghiên cứu. Bản nộp dùng embedding trong `active-inputs/` theo [README](../README.md).
+
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File D:\Code\261\DataMining\src\scripts\run_encode_abstracts_v5.ps1
 ```
