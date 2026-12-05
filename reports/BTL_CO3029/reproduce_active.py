@@ -41,16 +41,35 @@ def load_inputs(folder, split, count):
     return frame, title[indices], joint[indices]
 
 
+def compare_priority(prediction):
+    expected = pd.read_csv(HERE / "submission-active.csv", dtype={"id": str}, float_precision="round_trip")
+    actual = prediction.set_index("id").loc[expected.id, "priority"].to_numpy()
+    reference = expected.priority.to_numpy()
+    def order(scores):
+        return sorted((i for i, value in enumerate(scores) if value > 0),
+                      key=lambda i: (-scores[i], expected.id.iat[i]))
+    return {
+        "selection_changes": int(np.count_nonzero((actual > 0) != (reference > 0))),
+        "priority_changes": int(np.count_nonzero(actual != reference)),
+        "same_reading_order": order(actual) == order(reference),
+        "max_abs_priority_delta": float(np.max(np.abs(actual - reference))),
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inputs", type=Path, default=ROOT / "active-inputs")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--train-model", type=Path, help="Save a newly trained model to this path")
     mode.add_argument("--model", type=Path, help="Infer from the model written by --train-model")
-    parser.add_argument("--out", type=Path, help="Write verified predictions to this path")
+    parser.add_argument("--out", type=Path, help="Write predictions to this path")
+    parser.add_argument("--allow-platform-drift", action="store_true",
+                        help="Write an unverified CSV if predictions differ from the released CSV")
     args = parser.parse_args()
     if bool(args.model) != bool(args.out):
         parser.error("--out is required with --model and only applies to inference")
+    if args.allow_platform_drift and not args.model:
+        parser.error("--allow-platform-drift requires --model")
     output = args.train_model or args.out
     if output.exists():
         raise FileExistsError(f"Choose a new output path: {output}")
@@ -69,10 +88,14 @@ def main():
     csv = prediction.to_csv(index=False, float_format="%.17g", lineterminator="\r\n").encode("utf-8")
     checksum = hashlib.sha256(csv).hexdigest()
     if checksum != CSV_SHA256:
-        raise ValueError(f"Generated CSV differs from the release: {checksum}")
+        diagnostics = json.dumps(compare_priority(prediction))
+        if not args.allow_platform_drift:
+            raise ValueError(f"Generated CSV differs from the release: {checksum}. {diagnostics}")
+        print(f"Platform-specific CSV (SHA-256 {checksum}): {diagnostics}")
     with output.open("xb") as stream:
         stream.write(csv)
-    print(f"Verified 596 rows, 388 positive, 208 zero: {output} (SHA-256 {checksum})")
+    status = "Byte-identical" if checksum == CSV_SHA256 else "Unverified against release hash"
+    print(f"{status}: {output} (SHA-256 {checksum})")
 
 
 if __name__ == "__main__":

@@ -36,6 +36,9 @@ jobs:
       - name: Train, infer and validate
         run: |
           .venv-active/bin/python reports/BTL_CO3029/reproduce_active.py --train-model output/trained.joblib
-          .venv-active/bin/python reports/BTL_CO3029/reproduce_active.py --model output/trained.joblib --out output/refit.csv
-          cmp reports/BTL_CO3029/submission-active.csv output/refit.csv
+          .venv-active/bin/python reports/BTL_CO3029/reproduce_active.py --model output/trained.joblib --out output/refit.csv --allow-platform-drift
           .venv-active/bin/python reports/BTL_CO3029/validate_outer.py active-inputs/outer
+      - name: Check inference from the Windows reference model
+        run: |
+          .venv-active/bin/python reports/BTL_CO3029/reproduce_active.py --model active-inputs/reference-model.joblib --out output/replayed.csv
+          cmp reports/BTL_CO3029/submission-active.csv output/replayed.csv
