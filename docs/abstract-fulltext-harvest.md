@@ -7,7 +7,7 @@ nghiên cứu; chưa đưa vào huấn luyện hoặc submission. Quy định c�
 external data vẫn chưa được xác minh.
 
 Cập nhật sau báo cáo thu thập: người dùng đã yêu cầu huấn luyện với abstract.
-Thí nghiệm nghiên cứu riêng đã hoàn tất; xem [kết quả huấn luyện](abstract-training.md).
+Thí nghiệm huấn luyện với v4 đã hoàn tất trong repo nghiên cứu. Bản nộp sử dụng [corpus v5](abstract-quality-v5.md).
 Các phát biểu chưa dùng huấn luyện trong manifest/STATUS của collection là
 snapshot tại thời điểm hoàn tất thu thập, trước yêu cầu huấn luyện này.
 
