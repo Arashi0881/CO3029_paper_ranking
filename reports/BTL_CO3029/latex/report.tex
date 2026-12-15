@@ -15,7 +15,7 @@
 \usepackage{xurl}
 \usetikzlibrary{positioning}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-\definecolor{hcmutblue}{RGB}{0,79,135}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black}
 \setlength{\emergencystretch}{3em}
 \setlength{\headheight}{36pt}
 \setlength{\LTleft}{0pt}
@@ -36,38 +36,43 @@
   \renewcommand{\refname}{Tài liệu tham khảo}%
   \renewcommand{\appendixname}{Phụ lục}%
 }
-\titleformat{\section}{\Large\bfseries\color{hcmutblue}}{\thesection}{0.8em}{}
-\titleformat{\subsection}{\large\bfseries\color{hcmutblue}}{\thesubsection}{0.8em}{}
-\lstset{basicstyle=\small\ttfamily,breaklines=true,columns=fullflexible,frame=single,backgroundcolor=\color{gray!7},rulecolor=\color{gray!35},xleftmargin=0.5em,framexleftmargin=0.3em,aboveskip=6pt,belowskip=8pt}
+\titleformat{\section}{\Large\bfseries\color{black}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{black}}{\thesubsection}{0.8em}{}
+\lstset{basicstyle=\small\ttfamily,breaklines=true,columns=fullflexible,frame=single,backgroundcolor=\color{white},rulecolor=\color{black},xleftmargin=0.5em,framexleftmargin=0.3em,aboveskip=6pt,belowskip=8pt}
 \makeatletter
-\renewcommand{\@upperuniname}{[TÊN TRƯỜNG ĐẠI HỌC]}
-\renewcommand{\@uniname}{[TÊN TRƯỜNG ĐẠI HỌC]}
-\renewcommand{\@deptname}{[TÊN KHOA VÀ BỘ MÔN]}
-\newcommand{\@upperdeptname}{[TÊN KHOA VÀ BỘ MÔN]}
+\renewcommand{\@upperuniname}{ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH}
+\renewcommand{\@uniname}{Trường Đại học Bách khoa}
+\renewcommand{\@deptname}{Khoa Khoa học và Kỹ thuật Máy tính}
+\newcommand{\@upperdeptname}{KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH}
 \renewcommand{\@reportplace}{Tháng 12 năm 2026}
 \renewcommand{\@pnumwidth}{3em}
 \renewcommand{\@tocrmarg}{4em}
 \renewcommand{\coverpage}{%
   \pagestyle{empty}\vspace*{-3\baselineskip}
   \begin{center}
-    {\large [TÊN TRƯỜNG ĐẠI HỌC]}\\[1em]
-    {\large [TÊN KHOA VÀ BỘ MÔN]}
+    {\large \@upperuniname}\\[1em]
+    {\large TRƯỜNG ĐẠI HỌC BÁCH KHOA}\\[1em]
+    {\large \@upperdeptname}
     \vfill\includegraphics[scale=0.4]{graphics/hcmut.png}\vfill
     \bfseries
     \begin{tabular}{c}
       \Large MÔN KHAI PHÁ DỮ LIỆU CO3029\\[0.8em]
       \midrule\\[0.8em]
       \Large BÁO CÁO BÀI TẬP LỚN\\[0.6em]
-      \Huge\parbox[c]{0.85\linewidth}{\centering HỆ THỐNG XẾP HẠNG / ƯU TIÊN ĐỌC BÀI BÁO KHOA HỌC}\\[0.5em]
-      \large Kết hợp TF-IDF metadata và SPECTER2
+      \Huge\parbox[c]{0.85\linewidth}{\centering HỆ THỐNG XẾP HẠNG ĐỌC BÀI BÁO KHOA HỌC}\\[0.5em]
     \end{tabular}
     \vfill\mdseries
     \begin{tabular}{rl}
-      Giảng viên & [ĐIỀN HỌ VÀ TÊN]\\
-      Lớp và học kỳ & [ĐIỀN THÔNG TIN]\\
-      Tên đội Kaggle & [ĐIỀN TÊN ĐỘI]\\
-      Sinh viên và MSSV & xem Phụ lục A
+      Giảng viên & Vũ Ngọc Tú\\
+      Lớp & A01\\
+      Tên đội Kaggle & Huy Vu\\
+      Sinh viên và MSSV & Đinh Nguyên Huy Vũ -- 2353339
     \end{tabular}
+    \vspace{0.7em}
+    \begin{minipage}{0.9\linewidth}\centering\small
+      \textbf{Mã nguồn và hướng dẫn tái lập}\\
+      \url{https://github.com/Arashi0881/CO3029_paper_ranking}
+    \end{minipage}
     \vfill Tháng 12 năm 2026
   \end{center}\clearpage\pagestyle{fancy}}
 \makeatother
@@ -92,12 +97,11 @@ Từ khóa: ưu tiên đọc bài báo, classification, regression, TF-IDF, SPEC
 \clearpage\section*{DANH MỤC THUẬT NGỮ}\addcontentsline{toc}{section}{DANH MỤC THUẬT NGỮ}
 \par\smallskip
 \begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
-\rowcolors{2}{gray!7}{white}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.4095\linewidth}>{\raggedright\arraybackslash}p{0.5305\linewidth}@{}}
-\rowcolor{hcmutblue}
-\color{white}\textbf{\textbf{Thuật ngữ}} & \color{white}\textbf{\textbf{Ý nghĩa trong báo cáo}} \\
+
+\color{black}\textbf{\textbf{Thuật ngữ}} & \color{black}\textbf{\textbf{Ý nghĩa trong báo cáo}} \\
 \endfirsthead
-\rowcolor{hcmutblue}\color{white}\textbf{\textbf{Thuật ngữ}} & \color{white}\textbf{\textbf{Ý nghĩa trong báo cáo}} \\
+\color{black}\textbf{\textbf{Thuật ngữ}} & \color{black}\textbf{\textbf{Ý nghĩa trong báo cáo}} \\
 \endhead
 
 Active & Recipe được giữ làm phương pháp chính, mã cefc5f66670792dcedb8 \\
@@ -172,12 +176,11 @@ Bộ dữ liệu có 2.494 bài train và 596 bài test. Các nghiên cứu gầ
 \par\smallskip
 \begin{center}\small\textbf{\textbf{Bảng 2.1} Quy mô và mức sẵn có của dữ liệu}\end{center}
 \begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
-\rowcolors{2}{gray!7}{white}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.3485\linewidth}>{\raggedright\arraybackslash}p{0.2429\linewidth}>{\raggedright\arraybackslash}p{0.3485\linewidth}@{}}
-\rowcolor{hcmutblue}
-\color{white}\textbf{\textbf{Phạm vi}} & \color{white}\textbf{\textbf{Số bài}} & \color{white}\textbf{\textbf{Vai trò}} \\
+
+\color{black}\textbf{\textbf{Phạm vi}} & \color{black}\textbf{\textbf{Số bài}} & \color{black}\textbf{\textbf{Vai trò}} \\
 \endfirsthead
-\rowcolor{hcmutblue}\color{white}\textbf{\textbf{Phạm vi}} & \color{white}\textbf{\textbf{Số bài}} & \color{white}\textbf{\textbf{Vai trò}} \\
+\color{black}\textbf{\textbf{Phạm vi}} & \color{black}\textbf{\textbf{Số bài}} & \color{black}\textbf{\textbf{Vai trò}} \\
 \endhead
 
 Train được cung cấp & 2.494 & Dữ liệu có nhãn; refit cuối sau khi chốt recipe \\
@@ -203,12 +206,11 @@ Development thiếu abstract v5 & 445 & 20,40\%; joint encoder dùng title fallb
 \par\smallskip
 \begin{center}\small\textbf{\textbf{Bảng 2.2} Phân phối nhãn trên development}\end{center}
 \begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
-\rowcolors{2}{gray!7}{white}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.3133\linewidth}>{\raggedright\arraybackslash}p{0.3133\linewidth}>{\raggedright\arraybackslash}p{0.3133\linewidth}@{}}
-\rowcolor{hcmutblue}
-\color{white}\textbf{\textbf{Label}} & \color{white}\textbf{\textbf{Số bài}} & \color{white}\textbf{\textbf{Tỷ lệ}} \\
+
+\color{black}\textbf{\textbf{Label}} & \color{black}\textbf{\textbf{Số bài}} & \color{black}\textbf{\textbf{Tỷ lệ}} \\
 \endfirsthead
-\rowcolor{hcmutblue}\color{white}\textbf{\textbf{Label}} & \color{white}\textbf{\textbf{Số bài}} & \color{white}\textbf{\textbf{Tỷ lệ}} \\
+\color{black}\textbf{\textbf{Label}} & \color{black}\textbf{\textbf{Số bài}} & \color{black}\textbf{\textbf{Tỷ lệ}} \\
 \endhead
 
 1 & 790 & 36,22\% \\
@@ -239,12 +241,11 @@ Phân phối nhãn dẫn đến hai yêu cầu kiểm tra: đo đồng thời Q/
 \par\smallskip
 \begin{center}\small\textbf{\textbf{Bảng 2.3} Phân bố venue và nhãn trung bình trên development}\end{center}
 \begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
-\rowcolors{2}{gray!7}{white}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.3133\linewidth}>{\raggedright\arraybackslash}p{0.3133\linewidth}>{\raggedright\arraybackslash}p{0.3133\linewidth}@{}}
-\rowcolor{hcmutblue}
-\color{white}\textbf{\textbf{Venue}} & \color{white}\textbf{\textbf{Số bài}} & \color{white}\textbf{\textbf{Nhãn trung bình}} \\
+
+\color{black}\textbf{\textbf{Venue}} & \color{black}\textbf{\textbf{Số bài}} & \color{black}\textbf{\textbf{Nhãn trung bình}} \\
 \endfirsthead
-\rowcolor{hcmutblue}\color{white}\textbf{\textbf{Venue}} & \color{white}\textbf{\textbf{Số bài}} & \color{white}\textbf{\textbf{Nhãn trung bình}} \\
+\color{black}\textbf{\textbf{Venue}} & \color{black}\textbf{\textbf{Số bài}} & \color{black}\textbf{\textbf{Nhãn trung bình}} \\
 \endhead
 
 CAV & 565 & 2,142 \\
@@ -288,12 +289,11 @@ Insight phải nối quan sát với quyết định và phép kiểm tra. Nhữ
 \par\smallskip
 \begin{center}\small\textbf{\textbf{Bảng 3.1} Chuỗi bằng chứng và quyết định thiết kế}\end{center}
 \begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
-\rowcolors{2}{gray!7}{white}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.3133\linewidth}>{\raggedright\arraybackslash}p{0.3133\linewidth}>{\raggedright\arraybackslash}p{0.3133\linewidth}@{}}
-\rowcolor{hcmutblue}
-\color{white}\textbf{\textbf{Bằng chứng quan sát}} & \color{white}\textbf{\textbf{Hệ quả cho thiết kế}} & \color{white}\textbf{\textbf{Cách kiểm tra}} \\
+
+\color{black}\textbf{\textbf{Bằng chứng quan sát}} & \color{black}\textbf{\textbf{Hệ quả cho thiết kế}} & \color{black}\textbf{\textbf{Cách kiểm tra}} \\
 \endfirsthead
-\rowcolor{hcmutblue}\color{white}\textbf{\textbf{Bằng chứng quan sát}} & \color{white}\textbf{\textbf{Hệ quả cho thiết kế}} & \color{white}\textbf{\textbf{Cách kiểm tra}} \\
+\color{black}\textbf{\textbf{Bằng chứng quan sát}} & \color{black}\textbf{\textbf{Hệ quả cho thiết kế}} & \color{black}\textbf{\textbf{Cách kiểm tra}} \\
 \endhead
 
 Title ngắn; cùng từ khóa có thể khác task & Dùng lexical và dense song song & Ablation toàn hệ và đọc hàng xóm training \\
@@ -347,12 +347,11 @@ Phiên bản checkpoint được truy vết trong phụ lục. Kết quả khôn
 \par\smallskip
 \begin{center}\small\textbf{\textbf{Bảng 4.1} Cấu hình sáu nhánh}\end{center}
 \begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
-\rowcolors{2}{gray!7}{white}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2419\linewidth}>{\raggedright\arraybackslash}p{0.3491\linewidth}>{\raggedright\arraybackslash}p{0.3491\linewidth}@{}}
-\rowcolor{hcmutblue}
-\color{white}\textbf{\textbf{Nhánh}} & \color{white}\textbf{\textbf{Đặc trưng}} & \color{white}\textbf{\textbf{Learner và cấu hình}} \\
+
+\color{black}\textbf{\textbf{Nhánh}} & \color{black}\textbf{\textbf{Đặc trưng}} & \color{black}\textbf{\textbf{Learner và cấu hình}} \\
 \endfirsthead
-\rowcolor{hcmutblue}\color{white}\textbf{\textbf{Nhánh}} & \color{white}\textbf{\textbf{Đặc trưng}} & \color{white}\textbf{\textbf{Learner và cấu hình}} \\
+\color{black}\textbf{\textbf{Nhánh}} & \color{black}\textbf{\textbf{Đặc trưng}} & \color{black}\textbf{\textbf{Learner và cấu hình}} \\
 \endhead
 
 L & Hybrid title word + character TF-IDF & Logistic đa lớp, C = 1; expected Label \\
@@ -429,12 +428,11 @@ Nguồn ngoài và pretrained models được nhận diện, dùng theo Rules ch
 \par\smallskip
 \begin{center}\small\textbf{\textbf{Bảng 6.1} Tác động của các nhánh embedding trên cùng năm fold đánh giá và cùng tỷ lệ chọn 65\%}\end{center}
 \begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
-\rowcolors{2}{gray!7}{white}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}@{}}
-\rowcolor{hcmutblue}
-\color{white}\textbf{\textbf{Phương án}} & \color{white}\textbf{\textbf{Q}} & \color{white}\textbf{\textbf{R}} & \color{white}\textbf{\textbf{Score}} \\
+
+\color{black}\textbf{\textbf{Phương án}} & \color{black}\textbf{\textbf{Q}} & \color{black}\textbf{\textbf{R}} & \color{black}\textbf{\textbf{Score}} \\
 \endfirsthead
-\rowcolor{hcmutblue}\color{white}\textbf{\textbf{Phương án}} & \color{white}\textbf{\textbf{Q}} & \color{white}\textbf{\textbf{R}} & \color{white}\textbf{\textbf{Score}} \\
+\color{black}\textbf{\textbf{Phương án}} & \color{black}\textbf{\textbf{Q}} & \color{black}\textbf{\textbf{R}} & \color{black}\textbf{\textbf{Score}} \\
 \endhead
 
 TF-IDF tiêu đề + metadata & 0,523043 & 0,792244 & 0,630032 \\
@@ -450,12 +448,11 @@ Với cùng số bài được đề xuất trong mỗi fold, ensemble thu hồi
 \par\smallskip
 \begin{center}\small\textbf{\textbf{Bảng 6.2} Q và R cùng Score của active theo từng track}\end{center}
 \begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
-\rowcolors{2}{gray!7}{white}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2430\linewidth}>{\raggedright\arraybackslash}p{0.2323\linewidth}>{\raggedright\arraybackslash}p{0.2323\linewidth}>{\raggedright\arraybackslash}p{0.2323\linewidth}@{}}
-\rowcolor{hcmutblue}
-\color{white}\textbf{\textbf{Track}} & \color{white}\textbf{\textbf{Q}} & \color{white}\textbf{\textbf{R}} & \color{white}\textbf{\textbf{Score}} \\
+
+\color{black}\textbf{\textbf{Track}} & \color{black}\textbf{\textbf{Q}} & \color{black}\textbf{\textbf{R}} & \color{black}\textbf{\textbf{Score}} \\
 \endfirsthead
-\rowcolor{hcmutblue}\color{white}\textbf{\textbf{Track}} & \color{white}\textbf{\textbf{Q}} & \color{white}\textbf{\textbf{R}} & \color{white}\textbf{\textbf{Score}} \\
+\color{black}\textbf{\textbf{Track}} & \color{black}\textbf{\textbf{Q}} & \color{black}\textbf{\textbf{R}} & \color{black}\textbf{\textbf{Score}} \\
 \endhead
 
 Mean 5 outer folds & 0,540610 & 0,817411 & 0,650782 \\
@@ -471,12 +468,11 @@ Mean 120 panel halves là 0,637106, khác mean 3 full panel batches. Mỗi con s
 \par\smallskip
 \begin{center}\small\textbf{\textbf{Bảng 6.3} Active trên từng outer fold}\end{center}
 \begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
-\rowcolors{2}{gray!7}{white}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.1880\linewidth}>{\raggedright\arraybackslash}p{0.1880\linewidth}>{\raggedright\arraybackslash}p{0.1880\linewidth}>{\raggedright\arraybackslash}p{0.1880\linewidth}>{\raggedright\arraybackslash}p{0.1880\linewidth}@{}}
-\rowcolor{hcmutblue}
-\color{white}\textbf{\textbf{Fold}} & \color{white}\textbf{\textbf{Số bài eval}} & \color{white}\textbf{\textbf{Q}} & \color{white}\textbf{\textbf{R}} & \color{white}\textbf{\textbf{Score}} \\
+
+\color{black}\textbf{\textbf{Fold}} & \color{black}\textbf{\textbf{Số bài eval}} & \color{black}\textbf{\textbf{Q}} & \color{black}\textbf{\textbf{R}} & \color{black}\textbf{\textbf{Score}} \\
 \endfirsthead
-\rowcolor{hcmutblue}\color{white}\textbf{\textbf{Fold}} & \color{white}\textbf{\textbf{Số bài eval}} & \color{white}\textbf{\textbf{Q}} & \color{white}\textbf{\textbf{R}} & \color{white}\textbf{\textbf{Score}} \\
+\color{black}\textbf{\textbf{Fold}} & \color{black}\textbf{\textbf{Số bài eval}} & \color{black}\textbf{\textbf{Q}} & \color{black}\textbf{\textbf{R}} & \color{black}\textbf{\textbf{Score}} \\
 \endhead
 
 outer 0 & 436 & 0,557906 & 0,848921 & 0,673314 \\
@@ -499,12 +495,11 @@ Score dao động từ 0,634657 đến 0,673314; sample standard deviation giữ
 \par\smallskip
 \begin{center}\small\textbf{\textbf{Bảng 6.4} Loại feature trên cùng active graph và top65\%}\end{center}
 \begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
-\rowcolors{2}{gray!7}{white}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.3335\linewidth}>{\raggedright\arraybackslash}p{0.2966\linewidth}>{\raggedright\arraybackslash}p{0.3098\linewidth}@{}}
-\rowcolor{hcmutblue}
-\color{white}\textbf{\textbf{Biến thể}} & \color{white}\textbf{\textbf{Outer Score}} & \color{white}\textbf{\textbf{Delta active}} \\
+
+\color{black}\textbf{\textbf{Biến thể}} & \color{black}\textbf{\textbf{Outer Score}} & \color{black}\textbf{\textbf{Delta active}} \\
 \endfirsthead
-\rowcolor{hcmutblue}\color{white}\textbf{\textbf{Biến thể}} & \color{white}\textbf{\textbf{Outer Score}} & \color{white}\textbf{\textbf{Delta active}} \\
+\color{black}\textbf{\textbf{Biến thể}} & \color{black}\textbf{\textbf{Outer Score}} & \color{black}\textbf{\textbf{Delta active}} \\
 \endhead
 
 Active đầy đủ & 0,650782 & 0 \\
@@ -547,12 +542,11 @@ Metadata có tác động nhỏ hơn và không ổn định trên mọi track. 
 \par\smallskip
 \begin{center}\small\textbf{\textbf{Bảng 6.5} Điểm của nhánh đứng riêng và điểm khi đưa nhánh vào hệ kết hợp}\end{center}
 \begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
-\rowcolors{2}{gray!7}{white}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}@{}}
-\rowcolor{hcmutblue}
-\color{white}\textbf{\textbf{Phép đo}} & \color{white}\textbf{\textbf{Title-only}} & \color{white}\textbf{\textbf{Joint title--abstract}} & \color{white}\textbf{\textbf{Abstract-only}} \\
+
+\color{black}\textbf{\textbf{Phép đo}} & \color{black}\textbf{\textbf{Title-only}} & \color{black}\textbf{\textbf{Joint title--abstract}} & \color{black}\textbf{\textbf{Abstract-only}} \\
 \endfirsthead
-\rowcolor{hcmutblue}\color{white}\textbf{\textbf{Phép đo}} & \color{white}\textbf{\textbf{Title-only}} & \color{white}\textbf{\textbf{Joint title--abstract}} & \color{white}\textbf{\textbf{Abstract-only}} \\
+\color{black}\textbf{\textbf{Phép đo}} & \color{black}\textbf{\textbf{Title-only}} & \color{black}\textbf{\textbf{Joint title--abstract}} & \color{black}\textbf{\textbf{Abstract-only}} \\
 \endhead
 
 Standalone Ridge outer Score & 0,636056 & 0,617705 & 0,574543 \\
@@ -568,12 +562,11 @@ Abstract-only còn bị giới hạn bởi coverage: 445 bài thiếu abstract d
 \par\smallskip
 \begin{center}\small\textbf{\textbf{Bảng 6.6} Tác động local của mở rộng danh sách}\end{center}
 \begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
-\rowcolors{2}{gray!7}{white}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2677\linewidth}>{\raggedright\arraybackslash}p{0.2241\linewidth}>{\raggedright\arraybackslash}p{0.2241\linewidth}>{\raggedright\arraybackslash}p{0.2241\linewidth}@{}}
-\rowcolor{hcmutblue}
-\color{white}\textbf{\textbf{Chính sách outer}} & \color{white}\textbf{\textbf{Q}} & \color{white}\textbf{\textbf{R}} & \color{white}\textbf{\textbf{Score}} \\
+
+\color{black}\textbf{\textbf{Chính sách outer}} & \color{black}\textbf{\textbf{Q}} & \color{black}\textbf{\textbf{R}} & \color{black}\textbf{\textbf{Score}} \\
 \endfirsthead
-\rowcolor{hcmutblue}\color{white}\textbf{\textbf{Chính sách outer}} & \color{white}\textbf{\textbf{Q}} & \color{white}\textbf{\textbf{R}} & \color{white}\textbf{\textbf{Score}} \\
+\color{black}\textbf{\textbf{Chính sách outer}} & \color{black}\textbf{\textbf{Q}} & \color{black}\textbf{\textbf{R}} & \color{black}\textbf{\textbf{Score}} \\
 \endhead
 
 Active top65\% & 0,540610 & 0,817411 & 0,650782 \\
@@ -586,12 +579,11 @@ Chọn tất cả đạt recall 1 nhưng Score giảm 0,056203 vì relevance gi�
 \par\smallskip
 \begin{center}\small\textbf{\textbf{Bảng 6.7} Oracle trên 5 outer folds dùng development labels}\end{center}
 \begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
-\rowcolors{2}{gray!7}{white}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.3510\linewidth}>{\raggedright\arraybackslash}p{0.2822\linewidth}>{\raggedright\arraybackslash}p{0.3068\linewidth}@{}}
-\rowcolor{hcmutblue}
-\color{white}\textbf{\textbf{Phép kiểm tra}} & \color{white}\textbf{\textbf{Mean Score}} & \color{white}\textbf{\textbf{Delta active}} \\
+
+\color{black}\textbf{\textbf{Phép kiểm tra}} & \color{black}\textbf{\textbf{Mean Score}} & \color{black}\textbf{\textbf{Delta active}} \\
 \endfirsthead
-\rowcolor{hcmutblue}\color{white}\textbf{\textbf{Phép kiểm tra}} & \color{white}\textbf{\textbf{Mean Score}} & \color{white}\textbf{\textbf{Delta active}} \\
+\color{black}\textbf{\textbf{Phép kiểm tra}} & \color{black}\textbf{\textbf{Mean Score}} & \color{black}\textbf{\textbf{Delta active}} \\
 \endhead
 
 Active & 0,650782 & 0 \\
@@ -611,12 +603,11 @@ Xếp đúng các bài đã chọn còn dư địa +0,020062. Chọn điểm d�
 \par\smallskip
 \begin{center}\small\textbf{\textbf{Bảng 6.8} Một số candidate theo thiết kế riêng đã đăng ký}\end{center}
 \begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
-\rowcolors{2}{gray!7}{white}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2422\linewidth}>{\raggedright\arraybackslash}p{0.2227\linewidth}>{\raggedright\arraybackslash}p{0.2330\linewidth}>{\raggedright\arraybackslash}p{0.2422\linewidth}@{}}
-\rowcolor{hcmutblue}
-\color{white}\textbf{\textbf{Candidate hoặc pipeline}} & \color{white}\textbf{\textbf{Outer Score}} & \color{white}\textbf{\textbf{Delta active}} & \color{white}\textbf{\textbf{Diễn giải}} \\
+
+\color{black}\textbf{\textbf{Candidate hoặc pipeline}} & \color{black}\textbf{\textbf{Outer Score}} & \color{black}\textbf{\textbf{Delta active}} & \color{black}\textbf{\textbf{Diễn giải}} \\
 \endfirsthead
-\rowcolor{hcmutblue}\color{white}\textbf{\textbf{Candidate hoặc pipeline}} & \color{white}\textbf{\textbf{Outer Score}} & \color{white}\textbf{\textbf{Delta active}} & \color{white}\textbf{\textbf{Diễn giải}} \\
+\color{black}\textbf{\textbf{Candidate hoặc pipeline}} & \color{black}\textbf{\textbf{Outer Score}} & \color{black}\textbf{\textbf{Delta active}} & \color{black}\textbf{\textbf{Diễn giải}} \\
 \endhead
 
 CE adapter chọn epoch và blend bằng inner & 0,650789 & +0,000007 & 3/5 fold tăng; chưa đạt ngưỡng thay mô hình \\
@@ -635,12 +626,11 @@ Trên năm outer folds, thêm nhiệm vụ, hệ biểu diễn và phương phá
 \par\smallskip
 \begin{center}\small\textbf{\textbf{Bảng 6.9} Public do nhóm thực hiện báo lại}\end{center}
 \begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
-\rowcolors{2}{gray!7}{white}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.3180\linewidth}>{\raggedright\arraybackslash}p{0.3040\linewidth}>{\raggedright\arraybackslash}p{0.3180\linewidth}@{}}
-\rowcolor{hcmutblue}
-\color{white}\textbf{\textbf{Submission}} & \color{white}\textbf{\textbf{Public}} & \color{white}\textbf{\textbf{Vai trò trong báo cáo}} \\
+
+\color{black}\textbf{\textbf{Submission}} & \color{black}\textbf{\textbf{Public}} & \color{black}\textbf{\textbf{Vai trò trong báo cáo}} \\
 \endfirsthead
-\rowcolor{hcmutblue}\color{white}\textbf{\textbf{Submission}} & \color{white}\textbf{\textbf{Public}} & \color{white}\textbf{\textbf{Vai trò trong báo cáo}} \\
+\color{black}\textbf{\textbf{Submission}} & \color{black}\textbf{\textbf{Public}} & \color{black}\textbf{\textbf{Vai trò trong báo cáo}} \\
 \endhead
 
 Active cũ & 0,64891 & Phương pháp chính được giữ \\
@@ -664,12 +654,11 @@ Phân tích sâu dùng chín ca ưu tiên đã chọn trước và chín đối 
 \par\smallskip
 \begin{center}\small\textbf{\textbf{Bảng 7.1} Ca lỗi và đối chứng tiêu biểu}\end{center}
 \begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
-\rowcolors{2}{gray!7}{white}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}@{}}
-\rowcolor{hcmutblue}
-\color{white}\textbf{\textbf{Ca và nhãn}} & \color{white}\textbf{\textbf{Quan sát prediction}} & \color{white}\textbf{\textbf{Đối chứng hoặc lân cận}} & \color{white}\textbf{\textbf{Hàm ý được hỗ trợ}} \\
+
+\color{black}\textbf{\textbf{Ca và nhãn}} & \color{black}\textbf{\textbf{Quan sát prediction}} & \color{black}\textbf{\textbf{Đối chứng hoặc lân cận}} & \color{black}\textbf{\textbf{Hàm ý được hỗ trợ}} \\
 \endfirsthead
-\rowcolor{hcmutblue}\color{white}\textbf{\textbf{Ca và nhãn}} & \color{white}\textbf{\textbf{Quan sát prediction}} & \color{white}\textbf{\textbf{Đối chứng hoặc lân cận}} & \color{white}\textbf{\textbf{Hàm ý được hỗ trợ}} \\
+\color{black}\textbf{\textbf{Ca và nhãn}} & \color{black}\textbf{\textbf{Quan sát prediction}} & \color{black}\textbf{\textbf{Đối chứng hoặc lân cận}} & \color{black}\textbf{\textbf{Hàm ý được hỗ trợ}} \\
 \endhead
 
 2383, Label 5, Soundness of reset workflow nets & L rank 241; active rank 312, cutoff 284 & Control 2602 Label 5 được active giữ; train 1634 Label 2 cùng workflow/soundness & Có lân cận đúng task; lexical chọn nhưng blend làm bị loại khỏi tập chọn \\
@@ -725,6 +714,10 @@ Hướng tiếp theo có cơ sở là làm rõ preference, mở rộng nhãn đ�
 
 [7] CatBoost developers. How training is performed. \url{https://catboost.ai/docs/en/concepts/algorithm-main-stages}. Truy cập 29/11/2026.
 
+\par\bigskip\noindent\textbf{HỒ SƠ THỰC NGHIỆM NỘI BỘ TRONG REPOSITORY}\par
+Các mục [8]--[18] là hồ sơ do nhóm tự lập và được lưu trong repository \texttt{CO3029\_paper\_ranking}. Đường dẫn được tính từ thư mục gốc repo; các hồ sơ này phục vụ truy vết thiết kế, dữ liệu và kết quả, không phải nguồn độc lập.
+\par\smallskip
+
 [8] Hồ sơ priority policy audit. artifacts/priority-policy-audit-v1/reports/findings-vi.md.
 
 [9] Hồ sơ global feature ablation. artifacts/global-feature-ablation-v1/findings-vi.md; final-findings-vi.md; reports/main/report.json.
@@ -747,65 +740,18 @@ Hướng tiếp theo có cơ sở là làm rõ preference, mở rộng nhãn đ�
 
 [18] Thí nghiệm trích trường nội dung. \path{artifacts/structured-content-v1/final-findings-vi.md} (so sánh hai bộ đặc trưng \ensuremath{\times} hai thuật toán). Các lượt kiểm tra chất lượng sau đó được ghi tại extraction-generalization-v1/report-vi.md, \path{body-semantic-constrained-v1/findings-vi.md} và \path{reference-pilot-v1/findings-vi.md} trong artifacts.
 
-\clearpage\section*{PHỤ LỤC A THÔNG TIN BẢN NỘP VÀ ĐÓNG GÓP}\addcontentsline{toc}{section}{PHỤ LỤC A THÔNG TIN BẢN NỘP VÀ ĐÓNG GÓP}
-Kho mã nguồn của nhóm là \url{https://github.com/Arashi0881/CO3029_paper_ranking}. Nhánh main chứa mã huấn luyện, mã suy luận, dữ liệu tái lập và CSV đối chiếu. Người chấm chạy các lệnh ở đầu README sau khi clone.
-
-\begin{quote}\small\itshape Bảng A.1 Thông tin cần chốt trước khi nộp\end{quote}
-\par\smallskip
-\begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
-\rowcolors{2}{gray!7}{white}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.4700\linewidth}>{\raggedright\arraybackslash}p{0.4700\linewidth}@{}}
-\rowcolor{hcmutblue}
-\color{white}\textbf{\textbf{Trường}} & \color{white}\textbf{\textbf{Nội dung}} \\
-\endfirsthead
-\rowcolor{hcmutblue}\color{white}\textbf{\textbf{Trường}} & \color{white}\textbf{\textbf{Nội dung}} \\
-\endhead
-
-Tên đội Kaggle & [ĐIỀN TÊN ĐỘI KAGGLE] \\
-\addlinespace[2pt]
-
-Giảng viên và lớp & [ĐIỀN THEO THÔNG TIN MÔN HỌC] \\
-\addlinespace[2pt]
-
-Commit mã nguồn tái lập & \texttt{78fc9a66\hspace{0pt}9890420b\hspace{0pt}a15c1bf2\hspace{0pt}86167463\hspace{0pt}0e9afce9} \\
-\addlinespace[2pt]
-
-Submission identifier của active & [ĐIỀN ID KAGGLE TƯƠNG ỨNG CSV ACTIVE] \\
-\addlinespace[2pt]
-
-Final selected submission trên Kaggle & [XÁC NHẬN ID THỰC TẾ TRƯỚC HẠN] \\
-\addlinespace[2pt]
-
-Quyền truy cập repo nếu private & [KIỂM TRA QUYỀN CHO tuvn@hcmut.edu.vn] \\
-\end{longtable}\endgroup\par\smallskip
-\begin{quote}\small\itshape Bảng A.2 Đóng góp cá nhân cần điền đúng thực tế\end{quote}
-\par\smallskip
-\begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
-\rowcolors{2}{gray!7}{white}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.3028\linewidth}>{\raggedright\arraybackslash}p{0.2591\linewidth}>{\raggedright\arraybackslash}p{0.3781\linewidth}@{}}
-\rowcolor{hcmutblue}
-\color{white}\textbf{\textbf{Họ và tên}} & \color{white}\textbf{\textbf{MSSV}} & \color{white}\textbf{\textbf{Công việc và sản phẩm phụ trách}} \\
-\endfirsthead
-\rowcolor{hcmutblue}\color{white}\textbf{\textbf{Họ và tên}} & \color{white}\textbf{\textbf{MSSV}} & \color{white}\textbf{\textbf{Công việc và sản phẩm phụ trách}} \\
-\endhead
-
-[THÀNH VIÊN] & [MSSV] & [PHÂN TÍCH DỮ LIỆU / MODEL / KIỂM CHỨNG / BÁO CÁO THEO THỰC TẾ] \\
-\end{longtable}\endgroup\par\smallskip
-Thêm hàng theo số thành viên thực tế, tối đa năm; không tự quy đổi số commit thành tỷ lệ đóng góp. Bản soạn này không tự điền danh tính hoặc xác nhận ai đã thực hiện phần việc nào. Các mục trong ngoặc vuông cần hoàn thiện trước khi nộp.
-
-\clearpage\section*{PHỤ LỤC B HƯỚNG DẪN TÁI LẬP VÀ TRUY VẾT}\addcontentsline{toc}{section}{PHỤ LỤC B HƯỚNG DẪN TÁI LẬP VÀ TRUY VẾT}
-\subsection*{B.1 Input và phiên bản được sử dụng}\addcontentsline{toc}{subsection}{B.1 Input và phiên bản được sử dụng}
+\clearpage\section*{PHỤ LỤC A HƯỚNG DẪN TÁI LẬP VÀ TRUY VẾT}\addcontentsline{toc}{section}{PHỤ LỤC A HƯỚNG DẪN TÁI LẬP VÀ TRUY VẾT}
+\subsection*{A.1 Input và phiên bản được sử dụng}\addcontentsline{toc}{subsection}{A.1 Input và phiên bản được sử dụng}
 Input gốc gồm train.csv, Test.csv và Submission.csv theo bộ dữ liệu cuộc thi; dữ liệu chuẩn hóa và hai ma trận SPECTER2 đóng băng của corpus v5 nằm trong active-inputs/. Các file có nhãn test không tồn tại trong recipe này. Khi lấy lại dữ liệu, phải giữ mapping id--split đúng embedding-rows.json, không ghép theo thứ tự dòng tình cờ.
 
-\begin{quote}\small\itshape Bảng B.1 Phiên bản numerical được protocol ghi nhận\end{quote}
+\begin{quote}\small\itshape Bảng A.1 Phiên bản numerical được protocol ghi nhận\end{quote}
 \par\smallskip
 \begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
-\rowcolors{2}{gray!7}{white}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.4700\linewidth}>{\raggedright\arraybackslash}p{0.4700\linewidth}@{}}
-\rowcolor{hcmutblue}
-\color{white}\textbf{\textbf{Thành phần}} & \color{white}\textbf{\textbf{Phiên bản}} \\
+
+\color{black}\textbf{\textbf{Thành phần}} & \color{black}\textbf{\textbf{Phiên bản}} \\
 \endfirsthead
-\rowcolor{hcmutblue}\color{white}\textbf{\textbf{Thành phần}} & \color{white}\textbf{\textbf{Phiên bản}} \\
+\color{black}\textbf{\textbf{Thành phần}} & \color{black}\textbf{\textbf{Phiên bản}} \\
 \endhead
 
 Python & 3.13.1 \\
@@ -829,7 +775,7 @@ Base SPECTER2 revision: \texttt{3447645e\hspace{0pt}1def9117\hspace{0pt}99720345
 
 Seed historical CV là 261/262/263 theo configs/baseline.json. Các task outer/inner giữ train/evaluation IDs và seeds trong registration/splits; tái dùng các manifest đó thay vì tạo split ngẫu nhiên mới. CatBoost recipe dùng CPU bốn threads trong các lượt đã ghi; số workers và BLAS threads là tham số tài nguyên, không thay seeds hoặc training scope.
 
-\subsection*{B.2 Sinh priority và kiểm tra kết quả}\addcontentsline{toc}{subsection}{B.2 Sinh priority và kiểm tra kết quả}
+\subsection*{A.2 Sinh priority và kiểm tra kết quả}\addcontentsline{toc}{subsection}{A.2 Sinh priority và kiểm tra kết quả}
 Clone repo, cài Python 3.13.1 và các phiên bản trong requirements-active.txt theo README. Dữ liệu đã có trong active-inputs/. Chạy các lệnh sau bằng Python của môi trường đã cài.
 
 \begin{lstlisting}
@@ -848,41 +794,9 @@ Lệnh train học lại vectorizer, Logistic, ba Ridge, PCA và CatBoost từ 2
 
 CSV SHA256: \texttt{8bfc5a03\hspace{0pt}752f50b4\hspace{0pt}982f2fb1\hspace{0pt}65aeeae8\hspace{0pt}df694e83\hspace{0pt}a2bb03d4\hspace{0pt}bb8b56c2\hspace{0pt}ae90824b}.
 
-\subsection*{B.3 Phần cứng và phạm vi tái lập}\addcontentsline{toc}{subsection}{B.3 Phần cứng và phạm vi tái lập}
+\subsection*{A.3 Phần cứng và phạm vi tái lập}\addcontentsline{toc}{subsection}{A.3 Phần cứng và phạm vi tái lập}
 Máy kiểm tra chạy Windows với AMD Ryzen AI 9 HX 370 và khoảng 31,1 GiB RAM khả dụng. Quy trình huấn luyện và suy luận từ embedding đã lưu mất khoảng vài chục giây, tùy máy. CatBoost chạy 1.213 cây với bốn luồng CPU, seed 261.
 
 Repo chứa hai ma trận embedding đã khóa, chỉ mục (split, id), metadata và đầu ra của năm fold để chấm lại. Các lệnh kiểm tra checksum đầu vào trước khi huấn luyện hoặc suy luận. Trên Windows, CSV sinh từ mô hình mới khớp từng byte với CSV gốc. Bước validation khớp đến 12 chữ số thập phân. Trên macOS, huấn luyện lại có thể thay đổi một số priority. README hướng dẫn xuất CSV từ mô hình vừa huấn luyện và chạy thêm suy luận từ mô hình tham chiếu. Lượt kiểm chứng trên Apple Silicon cho thấy suy luận từ mô hình tham chiếu khớp SHA256 của CSV active. Xem nhật ký tại trang Actions của repo.
 
-\clearpage\section*{PHỤ LỤC C ĐỐI CHIẾU RUBRIC VỚI NỘI DUNG}\addcontentsline{toc}{section}{PHỤ LỤC C ĐỐI CHIẾU RUBRIC VỚI NỘI DUNG}
-\par\smallskip
-\begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
-\rowcolors{2}{gray!7}{white}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.3302\linewidth}>{\raggedright\arraybackslash}p{0.2796\linewidth}>{\raggedright\arraybackslash}p{0.3302\linewidth}@{}}
-\rowcolor{hcmutblue}
-\color{white}\textbf{\textbf{Tiêu chí}} & \color{white}\textbf{\textbf{Điểm tối đa}} & \color{white}\textbf{\textbf{Phần cung cấp bằng chứng}} \\
-\endfirsthead
-\rowcolor{hcmutblue}\color{white}\textbf{\textbf{Tiêu chí}} & \color{white}\textbf{\textbf{Điểm tối đa}} & \color{white}\textbf{\textbf{Phần cung cấp bằng chứng}} \\
-\endhead
-
-Trình bày và rõ ràng & 1,0 & Cấu trúc chương, thuật ngữ, bảng/hình và references \\
-\addlinespace[2pt]
-
-Bài toán và domain & 1,5 & Chương 1 \\
-\addlinespace[2pt]
-
-Phân tích dữ liệu & 1,5 & Chương 2 \\
-\addlinespace[2pt]
-
-Insights & 1,5 & Chương 3 và diễn giải kết quả \\
-\addlinespace[2pt]
-
-Thiết kế và triển khai & 2,0 & Chương 4, Phụ lục B \\
-\addlinespace[2pt]
-
-Đánh giá, lỗi và công bằng & 2,0 & Chương 5--7 \\
-\addlinespace[2pt]
-
-Kết luận và insight tổng quát & 0,5 & Chương 8 \\
-\end{longtable}\endgroup\par\smallskip
-\begin{quote}\small\itshape Bảng này ánh xạ nội dung theo rubric, không phải tự chấm điểm. Điểm báo cáo do giảng viên đánh giá. Private và thứ hạng cuối chưa biết; điều kiện Public thấp hơn baseline chính thức cần đối chiếu baseline do môn quy định, không mặc định là active của nhóm.\end{quote}
 \end{document}

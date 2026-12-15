@@ -168,7 +168,7 @@ def table_tex(table, caption: str | None, doc) -> str:
     if caption:
         out.append(r"\begin{center}\small\textbf{" + caption + r"}\end{center}")
     out += [r"\begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}",
-            r"\rowcolors{2}{gray!7}{white}", rf"\begin{{longtable}}{{@{{}}{spec}@{{}}}}"]
+            rf"\begin{{longtable}}{{@{{}}{spec}@{{}}}}"]
     for i, row in enumerate(rows):
         cells = []
         for c in range(cols):
@@ -176,13 +176,13 @@ def table_tex(table, caption: str | None, doc) -> str:
             paras = [paragraph_text(p._p, doc) for p in cell.paragraphs] if cell else [""]
             value = r"\newline ".join(x for x in paras if x)
             if i == 0:
-                value = r"\color{white}\textbf{" + value + "}"
+                value = r"\color{black}\textbf{" + value + "}"
             cells.append(value)
-        out.append(r"\rowcolor{hcmutblue}" if i == 0 else "")
+        out.append("")
         out.append(" & ".join(cells) + r" \\")
         if i == 0:
             out.append(r"\endfirsthead")
-            out.append(r"\rowcolor{hcmutblue}" + " & ".join(cells) + r" \\")
+            out.append(" & ".join(cells) + r" \\")
             out.append(r"\endhead")
         elif i == len(rows) - 1:
             pass
@@ -345,7 +345,7 @@ def write_tex() -> None:
 \usepackage{xurl}
 \usetikzlibrary{positioning}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-\definecolor{hcmutblue}{RGB}{0,79,135}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black}
 \setlength{\emergencystretch}{3em}
 \setlength{\headheight}{36pt}
 \setlength{\LTleft}{0pt}
@@ -366,22 +366,23 @@ def write_tex() -> None:
   \renewcommand{\refname}{Tài liệu tham khảo}%
   \renewcommand{\appendixname}{Phụ lục}%
 }
-\titleformat{\section}{\Large\bfseries\color{hcmutblue}}{\thesection}{0.8em}{}
-\titleformat{\subsection}{\large\bfseries\color{hcmutblue}}{\thesubsection}{0.8em}{}
-\lstset{basicstyle=\small\ttfamily,breaklines=true,columns=fullflexible,frame=single,backgroundcolor=\color{gray!7},rulecolor=\color{gray!35},xleftmargin=0.5em,framexleftmargin=0.3em,aboveskip=6pt,belowskip=8pt}
+\titleformat{\section}{\Large\bfseries\color{black}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{black}}{\thesubsection}{0.8em}{}
+\lstset{basicstyle=\small\ttfamily,breaklines=true,columns=fullflexible,frame=single,backgroundcolor=\color{white},rulecolor=\color{black},xleftmargin=0.5em,framexleftmargin=0.3em,aboveskip=6pt,belowskip=8pt}
 \makeatletter
-\renewcommand{\@upperuniname}{[TÊN TRƯỜNG ĐẠI HỌC]}
-\renewcommand{\@uniname}{[TÊN TRƯỜNG ĐẠI HỌC]}
-\renewcommand{\@deptname}{[TÊN KHOA VÀ BỘ MÔN]}
-\newcommand{\@upperdeptname}{[TÊN KHOA VÀ BỘ MÔN]}
+\renewcommand{\@upperuniname}{ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH}
+\renewcommand{\@uniname}{Trường Đại học Bách khoa}
+\renewcommand{\@deptname}{Khoa Khoa học và Kỹ thuật Máy tính}
+\newcommand{\@upperdeptname}{KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH}
 \renewcommand{\@reportplace}{Tháng 12 năm 2026}
 \renewcommand{\@pnumwidth}{3em}
 \renewcommand{\@tocrmarg}{4em}
 \renewcommand{\coverpage}{%
   \pagestyle{empty}\vspace*{-3\baselineskip}
   \begin{center}
-    {\large [TÊN TRƯỜNG ĐẠI HỌC]}\\[1em]
-    {\large [TÊN KHOA VÀ BỘ MÔN]}
+    {\large \@upperuniname}\\[1em]
+    {\large TRƯỜNG ĐẠI HỌC BÁCH KHOA}\\[1em]
+    {\large \@upperdeptname}
     \vfill\includegraphics[scale=0.4]{graphics/hcmut.png}\vfill
     \bfseries
     \begin{tabular}{c}
@@ -389,15 +390,19 @@ def write_tex() -> None:
       \midrule\\[0.8em]
       \Large BÁO CÁO BÀI TẬP LỚN\\[0.6em]
       \Huge\parbox[c]{0.85\linewidth}{\centering HỆ THỐNG XẾP HẠNG / ƯU TIÊN ĐỌC BÀI BÁO KHOA HỌC}\\[0.5em]
-      \large Kết hợp TF-IDF metadata và SPECTER2
     \end{tabular}
     \vfill\mdseries
     \begin{tabular}{rl}
-      Giảng viên & [ĐIỀN HỌ VÀ TÊN]\\
-      Lớp và học kỳ & [ĐIỀN THÔNG TIN]\\
-      Tên đội Kaggle & [ĐIỀN TÊN ĐỘI]\\
-      Sinh viên và MSSV & xem Phụ lục A
+      Giảng viên & Vũ Ngọc Tú\\
+      Lớp & A01\\
+      Tên đội Kaggle & Huy Vu\\
+      Sinh viên và MSSV & Đinh Nguyên Huy Vũ -- 2353339
     \end{tabular}
+    \vspace{0.7em}
+    \begin{minipage}{0.9\linewidth}\centering\small
+      \textbf{Mã nguồn và hướng dẫn tái lập}\\
+      \url{https://github.com/Arashi0881/CO3029_paper_ranking}
+    \end{minipage}
     \vfill Tháng 12 năm 2026
   \end{center}\clearpage\pagestyle{fancy}}
 \makeatother
@@ -410,6 +415,36 @@ def write_tex() -> None:
 \tableofcontents
 """
     tex = preamble + "\n".join(output) + "\n\\end{document}\n"
+    appendix_a_marker = r"\clearpage\section*{PHỤ LỤC A THÔNG TIN BẢN NỘP VÀ ĐÓNG GÓP}"
+    appendix_b_marker = r"\clearpage\section*{PHỤ LỤC B HƯỚNG DẪN TÁI LẬP VÀ TRUY VẾT}"
+    a_start = tex.index(appendix_a_marker)
+    b_start = tex.index(appendix_b_marker, a_start)
+    tex = tex[:a_start] + tex[b_start:]
+    for old, new in (
+        ("PHỤ LỤC B HƯỚNG DẪN TÁI LẬP VÀ TRUY VẾT", "PHỤ LỤC A HƯỚNG DẪN TÁI LẬP VÀ TRUY VẾT"),
+        ("PHỤ LỤC C ĐỐI CHIẾU RUBRIC VỚI NỘI DUNG", "PHỤ LỤC B ĐỐI CHIẾU RUBRIC VỚI NỘI DUNG"),
+        ("Bảng B.1", "Bảng A.1"),
+        ("B.1 ", "A.1 "),
+        ("B.2 ", "A.2 "),
+        ("B.3 ", "A.3 "),
+        ("Phụ lục B", "Phụ lục A"),
+        ("Phụ lục C", "Phụ lục B"),
+    ):
+        tex = tex.replace(old, new)
+    rubric_appendix_marker = r"\clearpage\section*{PHỤ LỤC B ĐỐI CHIẾU RUBRIC VỚI NỘI DUNG}"
+    rubric_start = tex.index(rubric_appendix_marker)
+    document_end = tex.rindex(r"\end{document}")
+    tex = tex[:rubric_start] + tex[document_end:]
+    internal_records = (
+        r"\par\bigskip\noindent\textbf{HỒ SƠ THỰC NGHIỆM NỘI BỘ TRONG REPOSITORY}\par"
+        "\n"
+        r"Các mục [8]--[18] là hồ sơ do nhóm tự lập và được lưu trong repository \texttt{CO3029\_paper\_ranking}. Đường dẫn được tính từ thư mục gốc repo; các hồ sơ này phục vụ truy vết thiết kế, dữ liệu và kết quả, không phải nguồn độc lập."
+        "\n\\par\\smallskip\n\n"
+    )
+    marker = "[8] Hồ sơ priority policy audit."
+    if marker not in tex:
+        raise ValueError("Internal experiment records heading could not be placed")
+    tex = tex.replace(marker, internal_records + marker, 1)
     (ROOT / "report.tex").write_text(tex, encoding="utf-8")
     print(f"Wrote {ROOT / 'report.tex'}; paragraphs={len(doc.paragraphs)}, tables={len(doc.tables)}, figures={len(image_names)}, equations={eq_index}")
 
