@@ -1,0 +1,888 @@
+% Source: unchanged content from Bao_cao_BTL_CO3029_Xep_hang_bai_bao.docx
+\documentclass[oneside,final]{hcmut-report}
+\usepackage{tikz}
+\usepackage{listings}
+\usepackage{textcomp}
+\usepackage{array,longtable,multicol,multirow,siunitx,tabularx}
+\usepackage{enumitem}
+\usepackage{caption,float}
+\usepackage[table]{xcolor}
+\usepackage[export]{adjustbox}
+\usepackage{pdflscape}
+\usepackage{needspace}
+\usepackage[nameinlink]{cleveref}
+\usepackage{titlesec}
+\usepackage{xurl}
+\usetikzlibrary{positioning}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\definecolor{hcmutblue}{RGB}{0,79,135}
+\setlength{\emergencystretch}{3em}
+\setlength{\headheight}{36pt}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\AtBeginDocument{%
+  \crefname{section}{mục}{các mục}\Crefname{section}{Mục}{Các mục}%
+  \crefname{subsection}{mục}{các mục}\Crefname{subsection}{Mục}{Các mục}%
+  \crefname{figure}{hình}{các hình}\Crefname{figure}{Hình}{Các hình}%
+  \crefname{table}{bảng}{các bảng}\Crefname{table}{Bảng}{Các bảng}%
+  \crefname{equation}{công thức}{các công thức}\Crefname{equation}{Công thức}{Các công thức}%
+}
+\addto\captionsenglish{%
+  \renewcommand{\figurename}{Hình}%
+  \renewcommand{\tablename}{Bảng}%
+  \renewcommand{\contentsname}{Mục lục}%
+  \renewcommand{\listfigurename}{Danh sách hình}%
+  \renewcommand{\listtablename}{Danh sách bảng}%
+  \renewcommand{\refname}{Tài liệu tham khảo}%
+  \renewcommand{\appendixname}{Phụ lục}%
+}
+\titleformat{\section}{\Large\bfseries\color{hcmutblue}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{hcmutblue}}{\thesubsection}{0.8em}{}
+\lstset{basicstyle=\small\ttfamily,breaklines=true,columns=fullflexible,frame=single,backgroundcolor=\color{gray!7},rulecolor=\color{gray!35},xleftmargin=0.5em,framexleftmargin=0.3em,aboveskip=6pt,belowskip=8pt}
+\makeatletter
+\renewcommand{\@upperuniname}{[TÊN TRƯỜNG ĐẠI HỌC]}
+\renewcommand{\@uniname}{[TÊN TRƯỜNG ĐẠI HỌC]}
+\renewcommand{\@deptname}{[TÊN KHOA VÀ BỘ MÔN]}
+\newcommand{\@upperdeptname}{[TÊN KHOA VÀ BỘ MÔN]}
+\renewcommand{\@reportplace}{Tháng 12 năm 2026}
+\renewcommand{\@pnumwidth}{3em}
+\renewcommand{\@tocrmarg}{4em}
+\renewcommand{\coverpage}{%
+  \pagestyle{empty}\vspace*{-3\baselineskip}
+  \begin{center}
+    {\large [TÊN TRƯỜNG ĐẠI HỌC]}\\[1em]
+    {\large [TÊN KHOA VÀ BỘ MÔN]}
+    \vfill\includegraphics[scale=0.4]{graphics/hcmut.png}\vfill
+    \bfseries
+    \begin{tabular}{c}
+      \Large MÔN KHAI PHÁ DỮ LIỆU CO3029\\[0.8em]
+      \midrule\\[0.8em]
+      \Large BÁO CÁO BÀI TẬP LỚN\\[0.6em]
+      \Huge\parbox[c]{0.85\linewidth}{\centering HỆ THỐNG XẾP HẠNG / ƯU TIÊN ĐỌC BÀI BÁO KHOA HỌC}\\[0.5em]
+      \large Kết hợp TF-IDF metadata và SPECTER2
+    \end{tabular}
+    \vfill\mdseries
+    \begin{tabular}{rl}
+      Giảng viên & [ĐIỀN HỌ VÀ TÊN]\\
+      Lớp và học kỳ & [ĐIỀN THÔNG TIN]\\
+      Tên đội Kaggle & [ĐIỀN TÊN ĐỘI]\\
+      Sinh viên và MSSV & xem Phụ lục A
+    \end{tabular}
+    \vfill Tháng 12 năm 2026
+  \end{center}\clearpage\pagestyle{fancy}}
+\makeatother
+\coursename{MÔN KHAI PHÁ DỮ LIỆU CO3029}
+\reporttype{BÁO CÁO BÀI TẬP LỚN}
+\title{HỆ THỐNG XẾP HẠNG / ƯU TIÊN ĐỌC BÀI BÁO KHOA HỌC}
+\begin{document}
+\coverpage
+\pagenumbering{roman}\setcounter{page}{1}
+\tableofcontents
+\clearpage\section*{TÓM TẮT}\addcontentsline{toc}{section}{TÓM TẮT}
+Báo cáo trình bày hệ thống đề xuất thứ tự đọc bài báo khoa học trong bài tập lớn môn Khai phá dữ liệu CO3029. Hệ thống sử dụng 2.494 bài có nhãn ưu tiên từ 1 đến 5 để sinh priority cho 596 bài chưa có nhãn. Nhu cầu của người đọc gồm hai mặt: gặp các bài hữu ích sớm và không bỏ sót quá nhiều bài đáng đọc. Vì vậy, chất lượng danh sách phải được đánh giá đồng thời qua relevance Q, coverage R và trung bình điều hòa Score theo phần Evaluation được cung cấp.
+
+Phương pháp chính kết hợp đặc trưng từ ngữ TF-IDF, metadata và biểu diễn SPECTER2 đóng băng. Classification và regression là nền tảng thực chất: Logistic đa lớp ước lượng phân phối nhãn, các nhánh Ridge dự đoán rating; CatBoost và kNN cung cấp tín hiệu bổ sung. Sáu nhánh được kết hợp bằng graph percentile lồng nhau rồi chọn top 65\% trong từng batch. Encoder của active không được cập nhật bằng nhãn cuộc thi.
+
+Trên 5 outer folds, active đạt Q = 0,540610, R = 0,817411 và Score = 0,650782. Mean historical CV đạt 0,652439; mean 3 panel batches đạt 0,631974. Public của active được nhóm thực hiện ghi nhận là 0,64891. Ablation toàn hệ cho thấy bỏ TF-IDF hoặc bỏ các nhánh embedding làm outer Score giảm khoảng 0,0205--0,0207. Thay title--abstract bằng title-only trong đúng slot TA cũng làm giảm 0,002674, dù title-only mạnh hơn khi xét nhánh độc lập.
+
+Các phép mở rộng chưa tạo ra cải thiện ổn định theo điều kiện thay mô hình. CE adapter chọn epoch và blend bằng inner đạt outer 0,650789, gần ngang active; submission tổng hợp năm model về sau có Public 0,65036 nhưng không thay active trong báo cáo này. Private cuối chưa biết. Toàn bộ kết quả development được xem là exploratory vì dữ liệu đã được sử dụng qua nhiều vòng nghiên cứu. Báo cáo giữ riêng các phạm vi đánh giá, phân tích lỗi bằng hàng xóm training và cung cấp lệnh tái tạo đúng priority của active từ artifacts đã lưu.
+
+Từ khóa: ưu tiên đọc bài báo, classification, regression, TF-IDF, SPECTER2, ensemble, đánh giá theo nhóm.
+
+\clearpage\section*{DANH MỤC THUẬT NGỮ}\addcontentsline{toc}{section}{DANH MỤC THUẬT NGỮ}
+\par\smallskip
+\begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
+\rowcolors{2}{gray!7}{white}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.4095\linewidth}>{\raggedright\arraybackslash}p{0.5305\linewidth}@{}}
+\rowcolor{hcmutblue}
+\color{white}\textbf{\textbf{Thuật ngữ}} & \color{white}\textbf{\textbf{Ý nghĩa trong báo cáo}} \\
+\endfirsthead
+\rowcolor{hcmutblue}\color{white}\textbf{\textbf{Thuật ngữ}} & \color{white}\textbf{\textbf{Ý nghĩa trong báo cáo}} \\
+\endhead
+
+Active & Recipe được giữ làm phương pháp chính, mã cefc5f66670792dcedb8 \\
+\addlinespace[2pt]
+
+Head & Một mô hình thành phần tạo score trước khi kết hợp \\
+\addlinespace[2pt]
+
+Batch & Tập bài được xếp hạng cùng nhau trong một lượt đánh giá \\
+\addlinespace[2pt]
+
+Development & 2.181 bài được dùng trong các nghiên cứu gần đây \\
+\addlinespace[2pt]
+
+Inner fold & Phần đánh giá bên trong training scope, dùng chọn cấu hình \\
+\addlinespace[2pt]
+
+Outer fold & Phần đánh giá ngoài phạm vi chọn cấu hình trong một vòng nested \\
+\addlinespace[2pt]
+
+OOF & Prediction của một bài được tạo bởi model không fit trên bài đó \\
+\addlinespace[2pt]
+
+Q và R & Relevance có trọng số vị trí và recall của các bài Label > 1 \\
+\addlinespace[2pt]
+
+Score & Trung bình điều hòa Q và R; không phải điểm báo cáo môn học \\
+\addlinespace[2pt]
+
+Gate & Bộ điều kiện kỹ thuật để cân nhắc một candidate thay active \\
+\addlinespace[2pt]
+
+Ablation & Loại hoặc thay một nhóm input theo đối chứng xác định trước \\
+\end{longtable}\endgroup\par\smallskip
+\clearpage\pagenumbering{arabic}\setcounter{page}{1}
+\clearpage\section{BÀI TOÁN VÀ NHU CẦU CỦA NGƯỜI ĐỌC}
+\subsection{Phát biểu bài toán}
+Đối tượng sử dụng là người nghiên cứu cần quyết định bài nào nên đọc trước trong một tập tài liệu. Thời gian đọc có hạn, trong khi các bài có thể gần chủ đề nhưng khác nhiệm vụ, loại đóng góp và mức phù hợp với sở thích. Một danh sách chỉ xếp các bài tương tự nhau theo từ khóa chưa đủ để đáp ứng nhu cầu đó. Đầu ra cần vừa ưu tiên bài hữu ích ở các vị trí đầu vừa duy trì khả năng thu hồi những bài đáng đọc trong cả bộ sưu tập.
+
+Dữ liệu huấn luyện gồm id, title, venue, year, authors, doi và Label từ 1 đến 5. Label 1 được hiểu là không nên đọc; Label 2--5 thể hiện mức ưu tiên tăng dần. Đây là reading preference trong dữ liệu, không phải đánh giá khách quan về chất lượng khoa học. Người đọc cụ thể, quy trình gán nhãn và những tiêu chí preference chi tiết chưa được mô tả đầy đủ, nên báo cáo không tự gán ý nghĩa như ``lý thuyết luôn kém ứng dụng'' cho thang nhãn.
+
+Với mỗi bài test, hệ thống phải xuất đúng một priority hữu hạn trong CSV có hai cột id,priority. Có 596 ID test và mỗi ID phải xuất hiện đúng một lần. Theo Evaluation chi tiết, priority bằng 0 nghĩa là không đề xuất; priority dương dùng để xác định thứ tự đọc. Điểm này phân biệt việc dự đoán rating để học mô hình với việc mã hóa priority để nộp bài. [1, 2]
+
+\subsection{Relevance và coverage theo hợp đồng đánh giá}
+Trong danh sách được đề xuất, gọi y\_r là nhãn thật của bài ở vị trí r, bắt đầu từ 1. Evaluation định nghĩa gain và trọng số vị trí như sau:
+
+\[\displaystyle g_r=\frac{y_r-1}{4},\qquad w_r=\frac{1}{\log_2(r+1)}\]
+Với m bài có priority dương, relevance là trung bình gain có trọng số:
+
+\[\displaystyle Q=\frac{\sum_{r=1}^{m}w_rg_r}{\sum_{r=1}^{m}w_r}\]
+Coverage là tỷ lệ bài đáng đọc được đưa vào danh sách:
+
+\[\displaystyle R=\frac{|\{i\text{ được chọn và }y_i>1\}|}{|\{i\text{ trong batch và }y_i>1\}|}\]
+Điểm tổng được tính bằng trung bình điều hòa:
+
+\[\displaystyle \operatorname{Score}=\frac{2QR}{Q+R}\]
+Nếu một thành phần bằng 0 thì Score bằng 0; danh sách rỗng có Q bằng 0, batch không có bài đáng đọc có R bằng 0. Các bài được xếp priority giảm dần; tie được phá bằng ID tăng dần theo chuỗi ký tự. Priority không được chuyển thành dự đoán nhãn 1--5 để tính gain. [2]
+
+Hai thành phần tạo ra sự đánh đổi rõ ràng. Đề xuất thêm một bài Label 1 không tăng R nhưng có thể kéo giảm Q vì vẫn chiếm trọng số vị trí. Đổi thứ tự hai bài đã chọn chỉ làm thay đổi Q, còn thay đổi tập bài được chọn có thể làm thay đổi cả Q và R. Vì vậy, tối ưu MSE hoặc accuracy của nhánh chỉ là mục tiêu thay thế; tiêu chí quyết định vẫn là Score của toàn danh sách.
+
+Overview đã cung cấp từng đề cập coverage bằng title similarity và tổ hợp 60/40, trong khi Evaluation chi tiết nêu recall theo nhãn và harmonic mean. Nhóm sử dụng Evaluation chi tiết làm hợp đồng local, lưu lại sự khác biệt và chưa coi scorer local là mã scorer Kaggle được xác minh độc lập. Coverage trong các bảng của báo cáo không phải độ đa dạng chủ đề. [2]
+
+\subsection{Phạm vi triển khai và tiêu chí thành công}
+Giải pháp có nền tảng classification và regression đúng yêu cầu môn học. Các kỹ thuật pretrained embedding, boosting và ensemble hỗ trợ biểu diễn và kết hợp tín hiệu; không thay thế vai trò học có giám sát từ các nhãn đã có. ID và DOI phục vụ đối chiếu nguồn và truy vết, không được dùng như feature dự đoán của active.
+
+Báo cáo giữ recipe active cũ theo quyết định đã chốt. Một candidate chỉ được cân nhắc thay thế khi cải thiện Score toàn ensemble đủ lớn và ổn định theo protocol; việc cứu một vài ID hoặc tăng Public đơn lẻ chưa đủ. Công thức điểm BTL A = 0,60L + 0,40R\_report là quy tắc chấm môn học riêng. L được quy đổi từ thứ hạng Private hợp lệ, không phải raw Score nhân 10. Ký hiệu R\_report ở đây tránh nhầm với coverage R. [1]
+
+\clearpage\section{DỮ LIỆU VÀ PHÂN TÍCH KHÁM PHÁ}
+\subsection{Phạm vi dữ liệu được phân tích}
+Bộ dữ liệu có 2.494 bài train và 596 bài test. Các nghiên cứu gần đây sử dụng 2.181 bài development; 313 bài được tách khỏi phạm vi đó. Nhãn test không được cung cấp. Những thống kê liên quan nhãn trong chương này dùng development, trừ khi nêu rõ là số liệu tổng hợp của audit lịch sử đã có. Cách phân biệt này tránh biến thông tin của một phạm vi đánh giá khác thành bằng chứng tuning mới.
+
+\par\smallskip
+\begin{center}\small\textbf{\textbf{Bảng 2.1} Quy mô và mức sẵn có của dữ liệu}\end{center}
+\begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
+\rowcolors{2}{gray!7}{white}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.3485\linewidth}>{\raggedright\arraybackslash}p{0.2429\linewidth}>{\raggedright\arraybackslash}p{0.3485\linewidth}@{}}
+\rowcolor{hcmutblue}
+\color{white}\textbf{\textbf{Phạm vi}} & \color{white}\textbf{\textbf{Số bài}} & \color{white}\textbf{\textbf{Vai trò}} \\
+\endfirsthead
+\rowcolor{hcmutblue}\color{white}\textbf{\textbf{Phạm vi}} & \color{white}\textbf{\textbf{Số bài}} & \color{white}\textbf{\textbf{Vai trò}} \\
+\endhead
+
+Train được cung cấp & 2.494 & Dữ liệu có nhãn; refit cuối sau khi chốt recipe \\
+\addlinespace[2pt]
+
+Development & 2.181 & Nguồn cho các thí nghiệm và chẩn đoán gần đây \\
+\addlinespace[2pt]
+
+Phần tách khỏi development & 313 & Có lịch sử sử dụng; không gọi là holdout cuối còn nguyên vẹn \\
+\addlinespace[2pt]
+
+Test & 596 & Sinh priority; không có nhãn thật \\
+\addlinespace[2pt]
+
+Development có abstract v5 & 1.736 & 79,60\% development \\
+\addlinespace[2pt]
+
+Development thiếu abstract v5 & 445 & 20,40\%; joint encoder dùng title fallback \\
+\end{longtable}\endgroup\par\smallskip
+\textit{Nguồn: dữ liệu scope đã khóa, truth-development và records của active; xem [3, 9, 13]. Các tỷ lệ abstract được tính trên 2.181 bài development, không áp cho toàn bộ train hoặc test.}
+
+\subsection{Phân phối nhãn và hệ quả cho học mô hình}
+\par\smallskip
+\begin{center}\small\textbf{\textbf{Bảng 2.2} Phân phối nhãn trên development}\end{center}
+\begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
+\rowcolors{2}{gray!7}{white}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.3133\linewidth}>{\raggedright\arraybackslash}p{0.3133\linewidth}>{\raggedright\arraybackslash}p{0.3133\linewidth}@{}}
+\rowcolor{hcmutblue}
+\color{white}\textbf{\textbf{Label}} & \color{white}\textbf{\textbf{Số bài}} & \color{white}\textbf{\textbf{Tỷ lệ}} \\
+\endfirsthead
+\rowcolor{hcmutblue}\color{white}\textbf{\textbf{Label}} & \color{white}\textbf{\textbf{Số bài}} & \color{white}\textbf{\textbf{Tỷ lệ}} \\
+\endhead
+
+1 & 790 & 36,22\% \\
+\addlinespace[2pt]
+
+2 & 449 & 20,59\% \\
+\addlinespace[2pt]
+
+3 & 383 & 17,56\% \\
+\addlinespace[2pt]
+
+4 & 321 & 14,72\% \\
+\addlinespace[2pt]
+
+5 & 238 & 10,91\% \\
+\addlinespace[2pt]
+
+Tổng & 2.181 & 100,00\% \\
+\end{longtable}\endgroup\par\smallskip
+\begin{figure}[H]\centering\includegraphics[width=0.94\linewidth]{figures/figure-3.png}
+\caption*{\textbf{Hình 2.1} Phân phối năm nhãn trên 2.181 bài development}
+\end{figure}
+Label 1 là lớp lớn nhất, trong khi hai nhãn cao 4--5 chỉ gồm 559 bài, tương đương 25,63\%. Bài toán có 1.391 bài relevant theo định nghĩa Label > 1. Mất cân bằng này làm rõ vì sao chỉ báo cáo accuracy phân loại là chưa đủ: model có thể dự đoán đúng nhiều bài Label 1 nhưng vẫn bỏ sót bài có gain lớn. Theo hướng ngược lại, ưu tiên mọi bài có khả năng Label 2 cao cũng có thể làm mất vị trí của Label 4--5.
+
+Phân phối nhãn dẫn đến hai yêu cầu kiểm tra: đo đồng thời Q/R/Score và theo dõi số bài nhãn 4--5 bị bỏ ngoài tập chọn. Active được đánh giá bằng cùng shortlist policy cho mọi fold; nhóm không chọn lại cutoff bằng một tập con nhãn cao sau khi xem kết quả.
+
+\subsection{Venue và năm có tín hiệu nhưng không phải quy tắc sở thích}
+\par\smallskip
+\begin{center}\small\textbf{\textbf{Bảng 2.3} Phân bố venue và nhãn trung bình trên development}\end{center}
+\begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
+\rowcolors{2}{gray!7}{white}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.3133\linewidth}>{\raggedright\arraybackslash}p{0.3133\linewidth}>{\raggedright\arraybackslash}p{0.3133\linewidth}@{}}
+\rowcolor{hcmutblue}
+\color{white}\textbf{\textbf{Venue}} & \color{white}\textbf{\textbf{Số bài}} & \color{white}\textbf{\textbf{Nhãn trung bình}} \\
+\endfirsthead
+\rowcolor{hcmutblue}\color{white}\textbf{\textbf{Venue}} & \color{white}\textbf{\textbf{Số bài}} & \color{white}\textbf{\textbf{Nhãn trung bình}} \\
+\endhead
+
+CAV & 565 & 2,142 \\
+\addlinespace[2pt]
+
+ICLP & 412 & 2,937 \\
+\addlinespace[2pt]
+
+KR & 568 & 2,710 \\
+\addlinespace[2pt]
+
+LICS & 536 & 1,938 \\
+\addlinespace[2pt]
+
+LPNMR & 100 & 3,130 \\
+\end{longtable}\endgroup\par\smallskip
+\textit{Nguồn: feature--label associations của audit development, n = 2.181. [3]}
+
+Các venue có nhãn trung bình khác nhau, nhưng độ lớn mẫu cũng rất khác. LPNMR có mean cao nhất trong bảng và chỉ có 100 bài, trong khi CAV/KR/LICS có hơn 500 bài. Đây là quan sát mô tả, không chứng minh venue gây ra preference. Chủ đề, năm, loại bài và quy trình lấy mẫu đều có thể cùng ảnh hưởng. Vì vậy, venue được đưa vào một nhánh có regularization, không dùng để đặt priority cố định cho mọi bài cùng hội nghị.
+
+Dữ liệu development trải từ năm 2016 đến 2026, nhưng năm 2026 chỉ có một bài. Nhãn trung bình theo năm không đơn điệu: năm 2019 khoảng 2,212, năm 2022 khoảng 2,723, năm 2025 khoảng 2,581. Một ngưỡng như ``bài mới luôn relevant hơn'' không được hỗ trợ bởi các thống kê này. Year được xử lý như feature phụ, có imputation/scaling và được kiểm tra bằng ablation riêng.
+
+\subsection{Missing metadata và dịch chuyển phân phối}
+Audit metadata lịch sử ghi nhận title, venue và year không thiếu trong 2.494 train; authors thiếu \path{192/2.494} bài, khoảng 7,70\%. Test có 41/596 bài thiếu authors, khoảng 6,88\%. Trường doi không rỗng không đồng nghĩa mọi giá trị là DOI hợp lệ: audit phân loại 1.458 giá trị dạng DOI, 1.011 định danh Semantic Scholar và 25 loại khác trong train. [3]
+
+Authors trong active được đếm xấp xỉ từ chuỗi tên, kèm cờ thiếu. Nó chưa phải danh tính tác giả đã disambiguate. Tên trùng cách viết hoặc dấu phân cách không nhất quán có thể làm sai số đếm; báo cáo không diễn giải cột này như số người chắc chắn đúng. Title có độ dài trung bình khoảng 66,69 ký tự ở train và 65,67 ở test trong audit lịch sử, cho thấy văn bản đầu vào thường ngắn so với nội dung của một bài khoa học.
+
+Test có bốn venue, train có năm; không có venue test mới ngoài tập train trong audit đó. Tuy vậy, sự giống nhau về support không bảo đảm giống tỷ lệ các chủ đề hay preference. Local validation được dùng làm đối chứng kỹ thuật, không phải cam kết rằng Public/Private sẽ trùng điểm. Việc xem phân phối metadata test không có nhãn được công bố ở đây; không có bước học vocabulary hoặc scaler từ test trong các nhánh active.
+
+\subsection{Duplicate groups và chất lượng corpus abstract}
+Audit gốc ghi nhận 26 cặp ứng viên trùng đã có quyết định xử lý, không còn pending review và có bốn xung đột nhãn trong hồ sơ. ``26 cặp'' không được đổi thành ``26 bài trùng'' hoặc ``26 nhóm''. Các bản ghi liên quan được xử lý theo duplicate groups trong protocol để giảm nguy cơ một tác phẩm gần như giống nhau xuất hiện ở cả training và evaluation của cùng fold. [3]
+
+Nhóm thu thập tóm tắt từ mục lục hội nghị, HAL, Crossref và các bản HTML/PDF công khai. Ở lượt bổ sung cuối, 17 tóm tắt đến từ truy vấn Crossref theo tiêu đề và tác giả, một đến từ metadata trên trang toàn văn. Với tiêu đề chung như ``Introduction'', nhóm yêu cầu thêm bằng chứng từ DOI, tác giả hoặc mục lục kèm trang đầu. Bản v5 đã loại một tóm tắt gắn nhầm theo tiêu đề chung. Mỗi bản ghi lưu URL, cách khớp và dấu kiểm tra nội dung. Corpus cuối có \path{1.976/2.494} bài train và 443/596 bài test có tóm tắt. [17]
+
+Cả 445 bài development thiếu tóm tắt vẫn được chấm. Nhánh title--abstract dùng tiêu đề cho những bài này. Giữ cùng tập bài ở mọi phép so sánh giúp tránh đánh giá thiên về những tác phẩm dễ tìm toàn văn.
+
+\clearpage\section{TỪ PHÂN TÍCH DỮ LIỆU ĐẾN LỰA CHỌN THIẾT KẾ}
+\subsection{Từ quan sát dữ liệu đến giả thuyết có thể kiểm tra}
+Insight phải nối quan sát với quyết định và phép kiểm tra. Những từ như ``answer set'', ``neural'' hay ``verification'' có thể liên hệ với nhãn nhưng chưa đủ để gán priority: cùng thuật ngữ có thể chỉ task hoặc loại đóng góp khác nhau.
+
+\par\smallskip
+\begin{center}\small\textbf{\textbf{Bảng 3.1} Chuỗi bằng chứng và quyết định thiết kế}\end{center}
+\begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
+\rowcolors{2}{gray!7}{white}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.3133\linewidth}>{\raggedright\arraybackslash}p{0.3133\linewidth}>{\raggedright\arraybackslash}p{0.3133\linewidth}@{}}
+\rowcolor{hcmutblue}
+\color{white}\textbf{\textbf{Bằng chứng quan sát}} & \color{white}\textbf{\textbf{Hệ quả cho thiết kế}} & \color{white}\textbf{\textbf{Cách kiểm tra}} \\
+\endfirsthead
+\rowcolor{hcmutblue}\color{white}\textbf{\textbf{Bằng chứng quan sát}} & \color{white}\textbf{\textbf{Hệ quả cho thiết kế}} & \color{white}\textbf{\textbf{Cách kiểm tra}} \\
+\endhead
+
+Title ngắn; cùng từ khóa có thể khác task & Dùng lexical và dense song song & Ablation toàn hệ và đọc hàng xóm training \\
+\addlinespace[2pt]
+
+20,40\% development thiếu abstract & Duy trì title fallback, không bỏ hàng khỏi metric & Kiểm tra coverage và ablation abstract cùng slot \\
+\addlinespace[2pt]
+
+Venue/year khác mean nhưng có confounding & Metadata là tín hiệu phụ có regularization & Loại riêng venue, year và author count \\
+\addlinespace[2pt]
+
+Q và R phản ứng khác với shortlist & Chấm toàn danh sách bằng metric cuộc thi & Replay top65\% so với full list \\
+\addlinespace[2pt]
+
+Một số nhánh bất đồng về tập bài được chọn & Kiểm tra tác dụng bổ sung, không chọn nhánh từ điểm riêng lẻ & Rank từng nhánh, graph stages và đối chứng đúng \\
+\end{longtable}\endgroup\par\smallskip
+\subsection{Lexical và dense có thể bổ sung nhau}
+TF-IDF giữ thuật ngữ và cụm từ; embedding biểu diễn quan hệ nội dung ở dạng đặc hơn. Giả thuyết là hai loại input có lỗi khác nhau nên có thể bổ sung. Ablation toàn hệ ở Chương 6 hỗ trợ điều này trong active đã khóa: bỏ mỗi loại đều làm Score giảm khoảng 0,02.
+
+Tính bổ sung phụ thuộc graph: title-only Ridge mạnh hơn joint khi đứng riêng, nhưng thay joint bằng title-only ở slot TA lại làm ensemble giảm. Graph đã có nhiều nhánh title; input yếu hơn riêng lẻ vẫn có thể cung cấp thông tin khác. Vì vậy, quyết định dùng Score toàn ensemble thay vì thứ hạng standalone. [9]
+
+\subsection{Dữ liệu giống chủ đề chưa giải thích hết preference}
+Các ca lỗi có bài gần task và phương pháp nhưng nhãn khác đáng kể. Nhóm LLM--ASP có cả Label 1 lẫn nhãn cao; một số bài nhãn cao bị bỏ dù có training example gần. Chi tiết task hoặc ngữ cảnh preference có thể còn thiếu, nhưng quan sát này chưa chứng minh nhãn sai hay cho phép tạo rule theo ID.
+
+Hệ quả thực hành là phân tích cả lân cận training và từng nhánh trước blend. Nếu lexical đã chọn đúng nhưng dense kéo bài ra khỏi shortlist, câu hỏi thuộc cách kết hợp; nếu mọi nhánh đều sai, việc chỉnh vài trọng số chưa có cơ sở sửa lỗi. Chương 7 dùng các đối chứng đúng để giới hạn từng kết luận thay vì áp dụng một câu chuyện chung cho mọi ca. [11]
+
+\clearpage\section{PHƯƠNG PHÁP VÀ TRIỂN KHAI}
+\subsection{Quy trình tạo danh sách đọc}
+Pipeline nhận metadata và corpus abstract v5 đã khóa. Từ title, hệ tạo feature lexical và frozen title embedding; từ title nối abstract, hệ tạo joint embedding. Metadata chỉ đi vào nhánh R. Sáu nhánh tạo raw score, sau đó graph percentile lồng nhau tạo score chung. Cuối cùng, chính sách top65\% biến score thành priority không âm.
+
+\begin{figure}[H]\centering\includegraphics[width=0.94\linewidth]{figures/figure-2.png}
+\caption*{\textbf{Hình 4.1} Các nguồn feature và sáu nhánh của hệ thống active}
+\end{figure}
+Không có quy tắc tăng/giảm score theo ID hoặc theo danh sách ca lỗi. Encoder active đóng băng, không cập nhật bằng Label. Các phiên bản encoder fine-tune thuộc phần mở rộng được báo riêng. Cách tách này giữ rõ phần nào học từ dataset cuộc thi và phần nào tái sử dụng tri thức pretrained.
+
+\subsection{Tiền xử lý lexical và metadata}
+Title word TF-IDF dùng word 1--2 grams, min\_df = 2, tối đa 30.000 feature và sublinear term frequency. Character TF-IDF dùng char\_wb 3--5 grams, min\_df = 2, tối đa 50.000 feature. Vocabulary và IDF chỉ fit trên training scope tương ứng; dữ liệu evaluation/test chỉ được transform. Hai block trong nhánh L được scale 1/\$\textbackslash{}sqrt\{2\}\$ trước khi ghép để cân bằng hình học đầu vào. [5, 13]
+
+TF-IDF tăng trọng số của từ có tần suất tương đối đặc trưng trong corpus training. Word grams giữ cụm thuật ngữ, còn character grams giúp nhận các biến thể hình thái và tên kỹ thuật. Chúng vẫn có thể nhầm các từ đa nghĩa giữa task. Thực nghiệm không giả định mọi ký tự hoặc stop word đều mang ý nghĩa domain; cấu hình được giữ theo recipe và kiểm tra bằng loại nhóm feature.
+
+Venue dùng one-hot và cách xử lý category thiếu/không thấy trong training. Year được impute median và scale theo train, kèm missing indicator. Authors chỉ đóng góp số tác giả xấp xỉ và missing indicator. DOI không đi vào ma trận feature. Toàn bộ các thống kê imputation và scaling thuộc training scope, không fit chung trên train và evaluation.
+
+\subsection{Encoder SPECTER2 đóng băng}
+Hệ dùng allenai/specter2\_base cùng proximity adapter allenai/specter2. Biểu diễn có 768 chiều, lấy token CLS ở đầu ra cuối; input joint là title nối separator và abstract, max length 512. Với title-only, phần abstract rỗng. Embedding được L2 normalize trước các nhánh tương ứng. Base checkpoint và adapter là pretrained bên ngoài, không được học lại bằng Label trong active. [4, 13]
+
+Frozen embedding có thể tính trước vì phép biến đổi từng văn bản không dùng nhãn hoặc thống kê fit từ toàn tập. Điều này không đồng nghĩa được phép fit PCA/scaler trên evaluation: những phép biến đổi học thống kê vẫn phải nằm trong training scope. Khi abstract thiếu, joint input giữ title; không tự tạo abstract bằng nhãn hay prediction.
+
+Phiên bản checkpoint được truy vết trong phụ lục. Kết quả không được suy rộng thành bằng chứng mọi encoder khoa học đều tương đương. Cách tokenize, giới hạn token, adapter và corpus đều là một phần của recipe, nên không đổi encoder giữa các fold hay thay embedding cache mà giữ nguyên nhãn kết quả cũ.
+
+\subsection{Các thuật toán học từ nhãn và vai trò trong hệ thống}
+\par\smallskip
+\begin{center}\small\textbf{\textbf{Bảng 4.1} Cấu hình sáu nhánh}\end{center}
+\begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
+\rowcolors{2}{gray!7}{white}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2419\linewidth}>{\raggedright\arraybackslash}p{0.3491\linewidth}>{\raggedright\arraybackslash}p{0.3491\linewidth}@{}}
+\rowcolor{hcmutblue}
+\color{white}\textbf{\textbf{Nhánh}} & \color{white}\textbf{\textbf{Đặc trưng}} & \color{white}\textbf{\textbf{Learner và cấu hình}} \\
+\endfirsthead
+\rowcolor{hcmutblue}\color{white}\textbf{\textbf{Nhánh}} & \color{white}\textbf{\textbf{Đặc trưng}} & \color{white}\textbf{\textbf{Learner và cấu hình}} \\
+\endhead
+
+L & Hybrid title word + character TF-IDF & Logistic đa lớp, C = 1; expected Label \\
+\addlinespace[2pt]
+
+R & Title word TF-IDF + metadata & Ridge alpha = 1 \\
+\addlinespace[2pt]
+
+E & Title embedding 768 chiều, L2 & Ridge alpha = 0,1 \\
+\addlinespace[2pt]
+
+Cat & Title embedding qua PCA64 & CatBoost P08; depth 6, lr 0,02, leaf L2 10, random strength 5 \\
+\addlinespace[2pt]
+
+TA & Joint title--abstract 768 chiều, L2 & Ridge alpha = 0,1 \\
+\addlinespace[2pt]
+
+kNN & Title embedding, cosine qua vector L2 & k = 30, trung bình đều nhãn hàng xóm train \\
+\end{longtable}\endgroup\par\smallskip
+Classification hiện diện trực tiếp trong nhánh L. Với xác suất P(Y = c | x), score của nhánh là tổng các giá trị c \ensuremath{\times} P(Y = c | x) với c từ 1 đến 5. Hệ sử dụng toàn phân phối nhãn để tạo score liên tục thay vì chỉ lấy argmax. Đây là đầu ra học từ Label thật, sau đó được chuyển thành thứ tự qua ensemble, đáp ứng yêu cầu phương pháp được giảng dạy có đóng góp thực chất. [6]
+
+Regression hiện diện ở R, E và TA. Ridge học hàm tuyến tính có phạt L2, giảm độ lớn hệ số khi feature nhiều so với số bài. Alpha của R là 1, của hai nhánh embedding là 0,1; chúng thuộc recipe cụ thể, không được mô tả là giá trị tối ưu phổ quát. Dự đoán rating là mục tiêu thay thế giúp học score, còn việc chọn mô hình phải xét Q/R/Score sau ranking. [6]
+
+CatBoost cung cấp một cách học phi tuyến trên title embedding đã giảm chiều. Recipe dùng PCA full SVD, lấy 64 chiều theo protocol, tree depth 6 và learning rate 0,02. Trong các scope cần early stopping, training split nội bộ xác định số cây; validation outer không được dùng để dừng cây. PCA và số cây refit theo đúng scope, không dùng PCA fit toàn development cho cross-validation. [7, 13]
+
+kNN là một tín hiệu dựa trên lân cận nội dung: lấy 30 title vectors training gần query và trung bình đều các Label. Nó có lợi thế kiểm tra trực tiếp các ví dụ liên quan nhưng phụ thuộc độ phủ task trong training. Những hàng xóm gần theo cosine chưa chắc cùng preference, nên kNN chỉ có vai trò bổ sung với trọng số nhỏ trong graph.
+
+\subsection{Kết hợp bằng thứ hạng phần trăm và mã hóa priority}
+Gọi P(s) là percentile của score trong một batch, dùng average rank khi bằng điểm. Phép kết hợp ở mỗi node được định nghĩa:
+
+\[\displaystyle \operatorname{mix}(a,b,w)=1+4\times\left[wP(a)+(1-w)P(b)\right]\]
+Các node được thực hiện theo đúng thứ tự sau:
+
+\[\displaystyle M=\operatorname{mix}(L,R,0.75);\qquad B=\operatorname{mix}(E,M,0.50)\]
+\[\displaystyle C=\operatorname{mix}(\operatorname{Cat},B,0.25);\qquad F=\operatorname{mix}(TA,C,0.20)\]
+\[\displaystyle I=\operatorname{mix}(\operatorname{kNN},F,0.10)\]
+Percentile được áp lại ở từng bước, nên không thể trải phẳng graph thành một trung bình của sáu raw score với trọng số cố định tương đương. Cách này hạn chế việc một nhánh chi phối chỉ vì thang raw score rộng hơn. Mặt khác, nó làm vai trò của một nhánh phụ thuộc thứ tự node và các nhánh khác; ablation phải được đo trên cả graph.
+
+Hệ xếp toàn bộ N bài trong batch theo score I, phá tie bằng ID chuỗi tăng, rồi giữ ceil(0,65N) bài. Nhóm được chọn nhận priority dương trong thang của recipe; phần còn lại nhận 0. Với 596 bài test, có 388 priority dương và 208 zero. Top65\% là chính sách hệ thống, không phải cutoff bắt buộc của evaluator. [8, 13]
+
+Percentile và cutoff được tính riêng từng evaluation batch. Không nối raw scores từ các model khác fold rồi rank chung. Trên test, việc tính percentile và chọn top65\% sử dụng toàn bộ 596 metadata/prediction không có nhãn; đây là bước dùng cấu trúc batch test không giám sát và được công bố rõ. Việc chia ID giữa Public và Private không được dùng để điều chỉnh shortlist.
+
+\clearpage\section{THIẾT KẾ ĐÁNH GIÁ VÀ KIỂM SOÁT SAI LỆCH}
+\subsection{Các tầng validation}
+Protocol gần đây có 5 outer folds, với 3 inner folds trong mỗi outer-training scope, tổng cộng 15 inner evaluation scopes. Outer batches lần lượt có 436, 436, 437, 436 và 436 bài. Các bài của cùng duplicate group được ràng buộc theo split để hạn chế leakage do cùng tác phẩm hoặc nội dung rất gần. Các preprocessors học thống kê chỉ fit trên phần training của scope. [8, 9]
+
+Khi một study có lựa chọn cấu hình, mean Score của ba inner folds trong một outer scope dùng để chọn; outer evaluation chỉ được mở sau khi quyết định scope đã khóa. Những thao tác như chọn epoch, blend hoặc early stopping cũng phải nằm đúng tầng. Nếu nhánh nhận feature đã train từ scope rộng hơn thì không được coi prediction đó là OOF của scope nhỏ hơn.
+
+Ngoài 5 outer folds, repo giữ 21 historical CV batches và 3 panel batches. Historical CV là track cũ với ba repeats \ensuremath{\times} bảy folds. Hai mươi cách chia đôi mỗi panel tạo 120 half metrics; 5 outer batches tạo 100 half metrics theo protocol. Halves kế thừa tập chọn của full batch, không tự lấy lại top65\% trong từng nửa.
+
+Các track trả lời những câu hỏi khác nhau, nên báo cáo không gộp chúng thành một mean chung. Half samples và repeated folds có phụ thuộc dữ liệu; không coi là hàng trăm mẫu độc lập để suy ra confidence interval rất hẹp. Mean Score được tính từ Score từng batch, không tính harmonic mean của mean Q và mean R.
+
+\subsection{Điều kiện thay mô hình và giới hạn của đánh giá lồng nhau}
+Để thay active, kết quả outer cần mean delta ít nhất +0,003 so active, ít nhất 4/5 folds tăng và mean 100 half deltas không âm. Nếu vượt outer, study mới tiếp tục historical CV/panel theo kế hoạch; các điều kiện xác nhận ở đó phải không suy giảm. Candidate không đạt được đóng trong menu đã đăng ký, không mở rộng grid chỉ vì có một fold thuận lợi.
+
+Các ngưỡng trên hướng dẫn quyết định triển khai. Ở lần chuyển sang corpus v5, nhóm đã chọn cấu hình hiện tại dù so sánh với phiên bản trước chưa đạt ngưỡng tự động. Các nghiên cứu tiếp theo dùng cấu hình đó làm đối chứng. [13]
+
+Nested splitting ngăn một loại leakage trực tiếp trong từng study, nhưng không xóa tác động của việc lựa chọn hướng nghiên cứu sau nhiều lần xem development. Vì đã có nhiều nghiên cứu, các kết quả đều được xem là exploratory. Phần 313 bài cũng không được gọi là xác nhận cuối chưa từng chạm: lịch sử có đánh giá baseline và active release refit trên toàn 2.494 train sau khi chốt recipe.
+
+\subsection{Baseline công bằng và kiểm chứng metric}
+Đối chứng trung tâm của các ablation là đúng active, cùng batch/folds/metric/top65\%. Bản chỉ còn lexical + metadata khi bỏ các nhánh embedding đóng vai trò baseline đơn giản trên cùng partitions. Baseline này khác các model metadata giai đoạn trước từng dùng top70\%, nên không dùng điểm lịch sử đó để suy ra hiệu ứng feature cô lập.
+
+Trước khi audit priority, nhóm replay đủ 29 active batches, gồm 5 outer, 21 CV và 3 panel, kiểm tra Q/R/Score cùng mask/order và hashes. Audit còn kiểm tra xáo trộn dòng nhưng giữ cặp ID/priority, thay cách mã hóa priority bảo toàn thứ tự và hành vi nhóm zero. Các phép thử cho biết thay thứ tự dòng không tạo cải thiện local; mở rộng tập chọn ra toàn bộ bài làm điểm giảm. [8]
+
+Metric local đã đối chiếu Evaluation nguyên văn nhưng chưa có mã scorer chính thức được xác minh độc lập. Những sai khác float64 cực nhỏ từng tạo tie khi biến đổi score được lưu như cảnh báo số học, không dùng để tune. Kiểm chứng của các study dùng scalar evaluator độc lập đối chiếu với vectorized pipeline; điều này kiểm tra implementation local, không tự xác nhận scorer leaderboard.
+
+\subsection{Public feedback và công bố sử dụng dữ liệu}
+Public là phản hồi trên một phần test ẩn, không phải validation độc lập sau mỗi lần gửi. Báo cáo ghi các điểm do nhóm thực hiện báo lại và không suy ra Private hoặc grade từ chúng. Các submission khác nhau về recipe hoặc training scope được phân biệt; không quy toàn bộ một chênh lệch Public cho duy nhất một feature nếu có nhiều yếu tố cùng thay đổi.
+
+Nguồn ngoài và pretrained models được nhận diện, dùng theo Rules cho phép. Abstract retrieval dùng metadata để xác minh; các ca lỗi được đọc phục vụ chẩn đoán, không dùng để sửa priority theo ID. Việc xem metadata test, encode bằng frozen encoder và percentile toàn batch đã được công bố; vocab/IDF/PCA/scaler của nhánh vẫn thuộc train. Nhóm không tìm nhãn ẩn hoặc cấu trúc chia Public/Private. [1, 4]
+
+\clearpage\section{KẾT QUẢ THỰC NGHIỆM}
+\subsection{So sánh với mô hình cơ sở}
+\par\smallskip
+\begin{center}\small\textbf{\textbf{Bảng 6.1} Tác động của các nhánh embedding trên cùng năm fold đánh giá và cùng tỷ lệ chọn 65\%}\end{center}
+\begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
+\rowcolors{2}{gray!7}{white}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}@{}}
+\rowcolor{hcmutblue}
+\color{white}\textbf{\textbf{Phương án}} & \color{white}\textbf{\textbf{Q}} & \color{white}\textbf{\textbf{R}} & \color{white}\textbf{\textbf{Score}} \\
+\endfirsthead
+\rowcolor{hcmutblue}\color{white}\textbf{\textbf{Phương án}} & \color{white}\textbf{\textbf{Q}} & \color{white}\textbf{\textbf{R}} & \color{white}\textbf{\textbf{Score}} \\
+\endhead
+
+TF-IDF tiêu đề + metadata & 0,523043 & 0,792244 & 0,630032 \\
+\addlinespace[2pt]
+
+Ensemble active & 0,540610 & 0,817411 & 0,650782 \\
+\addlinespace[2pt]
+
+Chênh lệch từ số liệu gốc & +0,017566 & +0,025167 & +0,020749 \\
+\end{longtable}\endgroup\par\smallskip
+Với cùng số bài được đề xuất trong mỗi fold, ensemble thu hồi thêm trung bình 2,52 điểm phần trăm số bài đáng đọc. Chất lượng có trọng số theo vị trí cũng tăng 0,017566. Bởi vậy mức tăng Score phản ánh cả việc chọn bài lẫn giá trị của danh sách ở các vị trí đọc sớm. Các chênh lệch được tính trước khi làm tròn. [9]
+
+\par\smallskip
+\begin{center}\small\textbf{\textbf{Bảng 6.2} Q và R cùng Score của active theo từng track}\end{center}
+\begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
+\rowcolors{2}{gray!7}{white}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2430\linewidth}>{\raggedright\arraybackslash}p{0.2323\linewidth}>{\raggedright\arraybackslash}p{0.2323\linewidth}>{\raggedright\arraybackslash}p{0.2323\linewidth}@{}}
+\rowcolor{hcmutblue}
+\color{white}\textbf{\textbf{Track}} & \color{white}\textbf{\textbf{Q}} & \color{white}\textbf{\textbf{R}} & \color{white}\textbf{\textbf{Score}} \\
+\endfirsthead
+\rowcolor{hcmutblue}\color{white}\textbf{\textbf{Track}} & \color{white}\textbf{\textbf{Q}} & \color{white}\textbf{\textbf{R}} & \color{white}\textbf{\textbf{Score}} \\
+\endhead
+
+Mean 5 outer folds & 0,540610 & 0,817411 & 0,650782 \\
+\addlinespace[2pt]
+
+Mean 21 historical CV batches & 0,544122 & 0,814770 & 0,652439 \\
+\addlinespace[2pt]
+
+Mean 3 panel batches & 0,522807 & 0,798803 & 0,631974 \\
+\end{longtable}\endgroup\par\smallskip
+Mean 120 panel halves là 0,637106, khác mean 3 full panel batches. Mỗi con số được giữ đúng đơn vị tổng hợp. Active có recall trên outer khoảng 0,8174 nhưng Q khoảng 0,5406, thể hiện danh sách đã giữ phần lớn bài relevant song còn cả bài gain thấp và lỗi ưu tiên vị trí. Không diễn giải hai mean này thành một score mới bằng cách tính harmonic mean lại. [8]
+
+\par\smallskip
+\begin{center}\small\textbf{\textbf{Bảng 6.3} Active trên từng outer fold}\end{center}
+\begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
+\rowcolors{2}{gray!7}{white}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.1880\linewidth}>{\raggedright\arraybackslash}p{0.1880\linewidth}>{\raggedright\arraybackslash}p{0.1880\linewidth}>{\raggedright\arraybackslash}p{0.1880\linewidth}>{\raggedright\arraybackslash}p{0.1880\linewidth}@{}}
+\rowcolor{hcmutblue}
+\color{white}\textbf{\textbf{Fold}} & \color{white}\textbf{\textbf{Số bài eval}} & \color{white}\textbf{\textbf{Q}} & \color{white}\textbf{\textbf{R}} & \color{white}\textbf{\textbf{Score}} \\
+\endfirsthead
+\rowcolor{hcmutblue}\color{white}\textbf{\textbf{Fold}} & \color{white}\textbf{\textbf{Số bài eval}} & \color{white}\textbf{\textbf{Q}} & \color{white}\textbf{\textbf{R}} & \color{white}\textbf{\textbf{Score}} \\
+\endhead
+
+outer 0 & 436 & 0,557906 & 0,848921 & 0,673314 \\
+\addlinespace[2pt]
+
+outer 1 & 436 & 0,528154 & 0,794964 & 0,634657 \\
+\addlinespace[2pt]
+
+outer 2 & 437 & 0,537107 & 0,799283 & 0,642478 \\
+\addlinespace[2pt]
+
+outer 3 & 436 & 0,538116 & 0,827338 & 0,652096 \\
+\addlinespace[2pt]
+
+outer 4 & 436 & 0,541767 & 0,816547 & 0,651364 \\
+\end{longtable}\endgroup\par\smallskip
+Score dao động từ 0,634657 đến 0,673314; sample standard deviation giữa năm fold khoảng 0,014480. Đây là mô tả variability của partitions, không phải standard error hoặc confidence interval. Mức dao động này cho thấy một delta vài phần triệu hoặc vài phần vạn không đủ lập luận thay mô hình, nhất là khi chưa tăng qua nhiều fold.
+
+\subsection{Ablation toàn hệ và baseline đơn giản}
+\par\smallskip
+\begin{center}\small\textbf{\textbf{Bảng 6.4} Loại feature trên cùng active graph và top65\%}\end{center}
+\begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
+\rowcolors{2}{gray!7}{white}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.3335\linewidth}>{\raggedright\arraybackslash}p{0.2966\linewidth}>{\raggedright\arraybackslash}p{0.3098\linewidth}@{}}
+\rowcolor{hcmutblue}
+\color{white}\textbf{\textbf{Biến thể}} & \color{white}\textbf{\textbf{Outer Score}} & \color{white}\textbf{\textbf{Delta active}} \\
+\endfirsthead
+\rowcolor{hcmutblue}\color{white}\textbf{\textbf{Biến thể}} & \color{white}\textbf{\textbf{Outer Score}} & \color{white}\textbf{\textbf{Delta active}} \\
+\endhead
+
+Active đầy đủ & 0,650782 & 0 \\
+\addlinespace[2pt]
+
+Bỏ toàn bộ word TF-IDF & 0,643767 & -0,007015 \\
+\addlinespace[2pt]
+
+Bỏ toàn bộ character TF-IDF & 0,650042 & -0,000740 \\
+\addlinespace[2pt]
+
+Bỏ toàn bộ TF-IDF & 0,630280 & -0,020502 \\
+\addlinespace[2pt]
+
+Bỏ toàn bộ metadata & 0,648671 & -0,002111 \\
+\addlinespace[2pt]
+
+Bỏ venue & 0,650097 & -0,000684 \\
+\addlinespace[2pt]
+
+Bỏ year & 0,649680 & -0,001101 \\
+\addlinespace[2pt]
+
+Bỏ author count và cờ thiếu & 0,650153 & -0,000629 \\
+\addlinespace[2pt]
+
+Bỏ các nhánh embedding, còn lexical + metadata & 0,630032 & -0,020749 \\
+\addlinespace[2pt]
+
+Thay joint TA bằng title-only cùng slot & 0,648108 & -0,002674 \\
+\end{longtable}\endgroup\par\smallskip
+\begin{figure}[H]\centering\includegraphics[width=0.94\linewidth]{figures/figure-1.png}
+\caption*{\textbf{Hình 6.1} Mức giảm outer Score khi loại các nhóm feature chính}
+\end{figure}
+Lexical + metadata đạt 0,630032, trong khi active đầy đủ đạt 0,650782 trên cùng outer protocol. Bỏ TF-IDF khỏi active cũng giảm gần 0,0205. Cả hai chiều đều hỗ trợ giữ các biểu diễn bổ sung. Riêng word TF-IDF đóng góp rõ hơn character trong phép loại nhóm đã thử. Đây là tác động có điều kiện trên graph, không phải phân rã cộng được của feature importance. [9]
+
+Metadata có tác động nhỏ hơn và không ổn định trên mọi track. Loại venue hoặc author count làm outer giảm nhẹ nhưng mean panel có thể tăng. Vì vậy, khác biệt mean venue ở EDA không đủ để gán một quy tắc ưu tiên hội nghị. Thực nghiệm hỗ trợ vai trò tín hiệu phụ, không hỗ trợ kết luận metadata là nguyên nhân quyết định nhãn.
+
+\subsection{Abstract có giá trị bổ sung trong đúng slot TA}
+\par\smallskip
+\begin{center}\small\textbf{\textbf{Bảng 6.5} Điểm của nhánh đứng riêng và điểm khi đưa nhánh vào hệ kết hợp}\end{center}
+\begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
+\rowcolors{2}{gray!7}{white}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}@{}}
+\rowcolor{hcmutblue}
+\color{white}\textbf{\textbf{Phép đo}} & \color{white}\textbf{\textbf{Title-only}} & \color{white}\textbf{\textbf{Joint title--abstract}} & \color{white}\textbf{\textbf{Abstract-only}} \\
+\endfirsthead
+\rowcolor{hcmutblue}\color{white}\textbf{\textbf{Phép đo}} & \color{white}\textbf{\textbf{Title-only}} & \color{white}\textbf{\textbf{Joint title--abstract}} & \color{white}\textbf{\textbf{Abstract-only}} \\
+\endhead
+
+Standalone Ridge outer Score & 0,636056 & 0,617705 & 0,574543 \\
+\addlinespace[2pt]
+
+Ensemble khi dùng input ở slot TA & 0,648108 & 0,650782 & 0,646160 \\
+\end{longtable}\endgroup\par\smallskip
+Title-only đứng riêng mạnh hơn joint, nhưng ensemble joint vẫn cao hơn. Thay joint bằng title-only cùng 768 chiều, L2, Ridge alpha 0,1 và cùng graph làm Score giảm 0,002674; Q giảm 0,001801 và R giảm 0,004311. So active, phép bỏ abstract đưa thêm 16 relevant nhưng làm mất 22, thêm 14 bài Label 1 và loại 8; số nhãn 4--5 bỏ sót tăng 25 lên 26. [9]
+
+Abstract-only còn bị giới hạn bởi coverage: 445 bài thiếu abstract dùng zero vector ở phép thử này, khác title fallback của joint. Do đó kết quả thấp hơn không chứng minh abstract nói chung yếu hoặc một encoder khác không thể khai thác nó tốt hơn. Phép bỏ title toàn hệ còn thay đổi cả cấu trúc learner; nó đạt 0,563017 nhưng không được gọi là tỷ lệ đóng góp độc lập của title.
+
+\subsection{Cutoff và oracle giúp xác định dư địa}
+\par\smallskip
+\begin{center}\small\textbf{\textbf{Bảng 6.6} Tác động local của mở rộng danh sách}\end{center}
+\begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
+\rowcolors{2}{gray!7}{white}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2677\linewidth}>{\raggedright\arraybackslash}p{0.2241\linewidth}>{\raggedright\arraybackslash}p{0.2241\linewidth}>{\raggedright\arraybackslash}p{0.2241\linewidth}@{}}
+\rowcolor{hcmutblue}
+\color{white}\textbf{\textbf{Chính sách outer}} & \color{white}\textbf{\textbf{Q}} & \color{white}\textbf{\textbf{R}} & \color{white}\textbf{\textbf{Score}} \\
+\endfirsthead
+\rowcolor{hcmutblue}\color{white}\textbf{\textbf{Chính sách outer}} & \color{white}\textbf{\textbf{Q}} & \color{white}\textbf{\textbf{R}} & \color{white}\textbf{\textbf{Score}} \\
+\endhead
+
+Active top65\% & 0,540610 & 0,817411 & 0,650782 \\
+\addlinespace[2pt]
+
+Chọn tất cả theo cùng prediction order & 0,423064 & 1,000000 & 0,594579 \\
+\end{longtable}\endgroup\par\smallskip
+Chọn tất cả đạt recall 1 nhưng Score giảm 0,056203 vì relevance giảm mạnh. Audit còn cho thấy đổi thứ tự dòng zero hoặc đổi mã priority giữ nguyên selection/order không tạo lợi ích local. Kết quả bác bỏ cách tăng điểm chỉ bằng thao tác file trong các chính sách đã kiểm tra, không chứng minh mọi cutoff khác 65\% đều kém. [8]
+
+\par\smallskip
+\begin{center}\small\textbf{\textbf{Bảng 6.7} Oracle trên 5 outer folds dùng development labels}\end{center}
+\begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
+\rowcolors{2}{gray!7}{white}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.3510\linewidth}>{\raggedright\arraybackslash}p{0.2822\linewidth}>{\raggedright\arraybackslash}p{0.3068\linewidth}@{}}
+\rowcolor{hcmutblue}
+\color{white}\textbf{\textbf{Phép kiểm tra}} & \color{white}\textbf{\textbf{Mean Score}} & \color{white}\textbf{\textbf{Delta active}} \\
+\endfirsthead
+\rowcolor{hcmutblue}\color{white}\textbf{\textbf{Phép kiểm tra}} & \color{white}\textbf{\textbf{Mean Score}} & \color{white}\textbf{\textbf{Delta active}} \\
+\endhead
+
+Active & 0,650782 & 0 \\
+\addlinespace[2pt]
+
+Giữ tập bài được chọn, xếp theo Label & 0,670844 & +0,020062 \\
+\addlinespace[2pt]
+
+Giữ prediction order, chọn prefix tốt nhất bằng nhãn & 0,653301 & +0,002519 \\
+\addlinespace[2pt]
+
+Giữ số bài, chọn nhãn cao nhất rồi xếp theo nhãn & 0,767316 & +0,116534 \\
+\end{longtable}\endgroup\par\smallskip
+Xếp đúng các bài đã chọn còn dư địa +0,020062. Chọn điểm dừng bằng nhãn chỉ tăng +0,002519. Dư địa lớn nhất nằm ở chọn đúng bài rồi xếp thứ tự (+0,116534). Các mức này dùng nhãn thật để chẩn đoán; khả năng học được từ tiêu đề và tóm tắt còn phải kiểm chứng. [10]
+
+\subsection{Các nghiên cứu mở rộng và quyết định giữ active}
+\par\smallskip
+\begin{center}\small\textbf{\textbf{Bảng 6.8} Một số candidate theo thiết kế riêng đã đăng ký}\end{center}
+\begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
+\rowcolors{2}{gray!7}{white}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2422\linewidth}>{\raggedright\arraybackslash}p{0.2227\linewidth}>{\raggedright\arraybackslash}p{0.2330\linewidth}>{\raggedright\arraybackslash}p{0.2422\linewidth}@{}}
+\rowcolor{hcmutblue}
+\color{white}\textbf{\textbf{Candidate hoặc pipeline}} & \color{white}\textbf{\textbf{Outer Score}} & \color{white}\textbf{\textbf{Delta active}} & \color{white}\textbf{\textbf{Diễn giải}} \\
+\endfirsthead
+\rowcolor{hcmutblue}\color{white}\textbf{\textbf{Candidate hoặc pipeline}} & \color{white}\textbf{\textbf{Outer Score}} & \color{white}\textbf{\textbf{Delta active}} & \color{white}\textbf{\textbf{Diễn giải}} \\
+\endhead
+
+CE adapter chọn epoch và blend bằng inner & 0,650789 & +0,000007 & 3/5 fold tăng; chưa đạt ngưỡng thay mô hình \\
+\addlinespace[2pt]
+
+Tên tác giả chọn bằng inner & 0,649561 & -0,001220 & Chưa cải thiện việc chọn bài \\
+\addlinespace[2pt]
+
+MLP thay TA chọn bằng inner & 0,649632 & -0,001150 & Menu nhỏ chưa hơn active \\
+\end{longtable}\endgroup\par\smallskip
+Ở CE, Q tăng lên 0,541251 nhưng R giảm còn 0,815979. Hệ thu thêm 29 bài đáng đọc và mất 31; số bài nhãn 4--5 bỏ sót giảm từ 25 xuống 24. Điểm tổng chỉ tăng ở ba fold. Loss huấn luyện còn giảm sau epoch 3 trong khi loss validation trung bình tăng. [12, 14, 15]
+
+Trên năm outer folds, thêm nhiệm vụ, hệ biểu diễn và phương pháp trích bằng luật làm Score giảm 0,001879 với Ridge và 0,003372 với Logistic năm lớp so với đối chứng của từng thuật toán. Luật sửa chỉ trích hoàn toàn đúng 5/10 giá trị phương pháp trên mẫu mới. Lượt sửa luật, thử nghiệm mô hình ngôn ngữ và pilot danh mục tham khảo dừng ở đánh giá dữ liệu. [18]
+
+\subsection{Public submissions và phạm vi kết luận}
+\par\smallskip
+\begin{center}\small\textbf{\textbf{Bảng 6.9} Public do nhóm thực hiện báo lại}\end{center}
+\begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
+\rowcolors{2}{gray!7}{white}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.3180\linewidth}>{\raggedright\arraybackslash}p{0.3040\linewidth}>{\raggedright\arraybackslash}p{0.3180\linewidth}@{}}
+\rowcolor{hcmutblue}
+\color{white}\textbf{\textbf{Submission}} & \color{white}\textbf{\textbf{Public}} & \color{white}\textbf{\textbf{Vai trò trong báo cáo}} \\
+\endfirsthead
+\rowcolor{hcmutblue}\color{white}\textbf{\textbf{Submission}} & \color{white}\textbf{\textbf{Public}} & \color{white}\textbf{\textbf{Vai trò trong báo cáo}} \\
+\endhead
+
+Active cũ & 0,64891 & Phương pháp chính được giữ \\
+\addlinespace[2pt]
+
+CE adapter tổng hợp năm model & 0,65036 & Mở rộng; không thay active \\
+\addlinespace[2pt]
+
+Bagging RidgeTA & 0,64615 & Mở rộng; không thay active \\
+\end{longtable}\endgroup\par\smallskip
+Bản nộp CE lấy trung bình năm dự đoán sau khi kết hợp (epoch 5/8/3/8/8, trọng số 0,3), rồi chọn top65\% một lần trên test. Điểm outer 0,650789 thuộc quy trình chọn một mô hình cho mỗi fold. Phép tổng hợp năm mô hình chỉ có quan sát Public. [12, 16]
+
+Ở bản bagging, nhánh TA học trên 2.181 bài, các nhánh khác học trên 2.494 bài. Khác biệt tập huấn luyện cũng có thể ảnh hưởng điểm. Cả ba điểm Public do nhóm ghi nhận. Điểm Private và thứ hạng cuối còn chờ công bố.
+
+\clearpage\section{PHÂN TÍCH LỖI VÀ GIỚI HẠN}
+\subsection{Mẫu có đối chứng và hàng xóm training}
+Phân tích sâu dùng chín ca ưu tiên đã chọn trước và chín đối chứng đúng thay cho việc chỉ so với proceedings. Với mỗi query/control, lấy top 2 training neighbours riêng theo title TF-IDF, title embedding và joint embedding, chỉ trong đúng training fold tương ứng. Kết quả có 108 hàng lân cận; việc đọc nội dung được giới hạn ở mẫu đã khóa, không suy tỷ lệ lỗi toàn corpus từ mẫu thiên về các ca khó. [11]
+
+Đối chứng được chọn theo loại đóng góp tương đương khi có thể, nhưng không phải mọi cặp cùng task hoặc venue. Ví dụ một bài về soundness của workflow nets được đặt cạnh bài correctness/abstract interpretation: chúng cùng liên quan chứng minh tính đúng, nhưng bài toán kỹ thuật khác nhau. Báo cáo giữ giới hạn này thay vì coi chúng là cặp hoàn toàn tương đương.
+
+\par\smallskip
+\begin{center}\small\textbf{\textbf{Bảng 7.1} Ca lỗi và đối chứng tiêu biểu}\end{center}
+\begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
+\rowcolors{2}{gray!7}{white}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}@{}}
+\rowcolor{hcmutblue}
+\color{white}\textbf{\textbf{Ca và nhãn}} & \color{white}\textbf{\textbf{Quan sát prediction}} & \color{white}\textbf{\textbf{Đối chứng hoặc lân cận}} & \color{white}\textbf{\textbf{Hàm ý được hỗ trợ}} \\
+\endfirsthead
+\rowcolor{hcmutblue}\color{white}\textbf{\textbf{Ca và nhãn}} & \color{white}\textbf{\textbf{Quan sát prediction}} & \color{white}\textbf{\textbf{Đối chứng hoặc lân cận}} & \color{white}\textbf{\textbf{Hàm ý được hỗ trợ}} \\
+\endhead
+
+2383, Label 5, Soundness of reset workflow nets & L rank 241; active rank 312, cutoff 284 & Control 2602 Label 5 được active giữ; train 1634 Label 2 cùng workflow/soundness & Có lân cận đúng task; lexical chọn nhưng blend làm bị loại khỏi tập chọn \\
+\addlinespace[2pt]
+
+1041, Label 4, Intelligent Clustering for Horizontal Attacks & L/R rank 222/264; active 337 & Control 1929 được giữ; có lân cận side-channel thiếu abstract & Vừa có task mismatch theo keyword vừa có thiếu nội dung training \\
+\addlinespace[2pt]
+
+174, Label 1, Argument analysis using ASP and LLMs & Cả sáu nhánh ở trong top65\%; active rank 13 & Training 178/702/588 có nhãn cao; control 37 Label 4 cũng là LLM--logic pipeline & Tương đồng framework chưa đủ phân biệt preference; không chỉ lỗi blend \\
+\addlinespace[2pt]
+
+519, Label 5, Non deterministic Action Reversibility & Tất cả nhánh bỏ; active rank 379 & Joint neighbour 978 Label 4 cùng reversibility/complexity & Có positive training gần; không thể quy đơn thuần thiếu task coverage \\
+\end{longtable}\endgroup\par\smallskip
+Rank ở bảng dùng full batch gốc; cutoff 284 là số vị trí được chọn trong batch 436 bài của các ca này, không phải tổng số bài. Metadata và phiên bản của từng bài được giữ như hồ sơ audit; bảng không tự xác nhận mọi DOI/authors đều đúng. Nhất là ca 1041 có venue gốc còn nghi vấn, không dùng nó như bằng chứng metadata sạch. [11]
+
+\subsection{Tác động của từng nhánh và từng bước kết hợp}
+Ở ca 2383, lexical stage M có rank 252, sau khi thêm E ở node B chuyển thành 304 và cuối cùng là 312. Với 1041, M có rank 229, B thành 305, rồi TA/kNN chưa kéo trở lại shortlist. Đây là hai trường hợp lặp lại của việc một tín hiệu lexical đúng bị yếu đi khi kết hợp dense. Tuy nhiên, các control có dense cứu bài bị lexical bỏ; ablation bỏ toàn bộ embedding làm outer giảm 0,020749. Không có cơ sở xóa embedding chỉ từ hai ca này.
+
+Năm false positive trong mẫu chín ca đều được cả sáu nhánh thành phần chọn nếu đứng riêng. Vì vậy, việc chỉnh lại trọng số không được kỳ vọng tự sửa mọi lỗi đó. Ở ca 174, title kNN30 có mean Label khoảng 4,0667 và không có Label 1 trong 30 hàng xóm, giải thích trực tiếp vì sao kNN chấm cao. Song nearest neighbours của Ridge/Logistic chỉ là proxy đọc lân cận, không phải chứng cứ influence của từng training example lên hệ số.
+
+Các trường hợp nhãn khác dù nội dung rất gần gợi ý ngữ cảnh preference còn thiếu hoặc biểu diễn chưa giữ đúng khác biệt. Chúng chưa được xác nhận là cùng nội dung hoàn toàn, nên chưa kết luận nhãn sai. Những nhận định như ``model thích ứng dụng hơn lý thuyết'' có phản ví dụ ở control và không đủ nhất quán để chuyển thành feature hay rule.
+
+\subsection{Giới hạn về dữ liệu và khả năng khái quát}
+Thứ nhất, corpus thiếu abstract cho khoảng một phần năm development và metadata có rủi ro định danh/phiên bản. Title fallback giúp hệ vẫn dự đoán được nhưng không thay thế toàn bộ thông tin phương pháp hay nhiệm vụ. Thêm dữ liệu ngoài chỉ hữu ích khi xác minh đúng tác phẩm và đem so cùng pipeline; số lượng abstract tăng chưa tự chứng minh chất lượng prediction tăng.
+
+Thứ hai, Label là preference của bối cảnh chưa mô tả đầy đủ. Chủ đề tương đồng và chất lượng khoa học không đồng nhất với sở thích đọc, nên mô hình nội dung có thể không học được một số khác biệt dù có thêm tầng phi tuyến. Oracle cho thấy dư địa nhưng không xác định nguyên nhân lỗi hoặc khả năng học được của input.
+
+Thứ ba, development đã dùng nhiều lần để quyết định hướng nghiên cứu. Group splits và nested selection giảm leakage bên trong lượt thử, nhưng không làm kết quả trở thành xác nhận độc lập. Năm folds, repeated CV và các half batches không tạo thành nhiều mẫu ngẫu nhiên độc lập. Không tuyên bố significance từ những delta nhỏ hoặc từ việc Public tăng ở một lần gửi.
+
+Thứ tư, scorer local khớp Evaluation được cung cấp nhưng chưa có kiểm chứng độc lập mã scorer chính thức. Public/Private mỗi phần 298 bài ẩn, trong khi hệ tạo shortlist trên toàn test 596 bài. Halves local giúp quan sát độ nhạy, không xác định cách Kaggle chia hai tập ẩn. Khả năng tái lập priority đã được kiểm tra, còn score hidden vẫn do ban tổ chức xác minh.
+
+\clearpage\section{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}
+Hệ thống active kết hợp classification, regression và các nguồn biểu diễn để tạo thứ tự đọc cho 596 bài test. Kết quả outer Score 0,650782 với Q = 0,540610 và R = 0,817411 cho thấy hệ có thể thu hồi phần lớn bài đáng đọc trong khi vẫn phải xử lý lỗi chọn bài và xếp thứ tự ở đầu danh sách. Public được ghi nhận là 0,64891; Private cuối chưa có.
+
+Bằng chứng nổi bật là tính bổ sung của lexical và dense, cùng tác dụng có điều kiện của abstract trong graph. Head mạnh hơn độc lập chưa chắc thay thế tốt hơn trong ensemble. Metadata có tín hiệu mô tả nhưng đóng góp nhỏ và biến động giữa tracks. Các kết quả này kết nối nhu cầu đọc với lựa chọn biểu diễn và cách đánh giá trên toàn danh sách, thay vì tối ưu một metric nhánh riêng lẻ.
+
+Nghiên cứu giữ active cũ. CE adapter có Public cao hơn được trình bày minh bạch như một mở rộng; local outer của pipeline chọn bằng inner gần như ngang active và chưa đạt ngưỡng thay mô hình. Những kết quả âm của các menu nhỏ không bác bỏ mọi mô hình thuộc cùng họ, nhưng chưa tạo bằng chứng để tiếp tục tăng độ phức tạp vô hạn trên development đã xem nhiều lần.
+
+Hướng tiếp theo có cơ sở là làm rõ preference, mở rộng nhãn đáng tin cậy nếu có nguồn hợp lệ và sửa các lỗi định danh theo quy tắc xác minh áp dụng chung. Một phương án mới cần khóa recipe trước một đánh giá xác nhận thực sự chưa dùng; hiện không gọi 313 bài lịch sử là tập như vậy. Đối với hệ đã có nhiều nhánh đọc tiêu đề, phép so sánh đáng dùng khi quyết định bổ sung tóm tắt là thay đúng đầu vào của một nhánh rồi đo lại chất lượng danh sách cuối.
+
+\clearpage\section*{TÀI LIỆU THAM KHẢO}\addcontentsline{toc}{section}{TÀI LIỆU THAM KHẢO}
+[1] CO3029. Competition Rules và Assignment Rules and Report Rubric. Rubric do môn học cung cấp ngày 29/11/2026. \url{https://www.kaggle.com/competitions/assignment-data-mining-261/rules}. Đối chiếu: docs/report-assignment-requirements-vi.md.
+
+[2] CO3029. Evaluation của bài toán reading priority. Bản nguyên văn được cung cấp và lưu ngày 02/11/2026: artifacts/evaluation-evidence-2026-11-02/source.txt. Đối chiếu implementation: docs/evaluation-comparison-2026-11-02.md. Overview và Evaluation có mô tả khác nhau; báo cáo dùng Evaluation chi tiết.
+
+[3] Hồ sơ phân tích dữ liệu của dự án. artifacts/eda-development-v1/data-quality.json; artifacts/eda-development-v1/report.md; artifacts/ranking-optimization-v1/truth-development.json. Thống kê feature--label chỉ trên 2.181 development IDs.
+
+[4] Allen Institute for AI. SPECTER2 official repository and usage. \url{https://github.com/allenai/SPECTER2}. Truy cập 29/11/2026. Phiên bản model thực tế được khóa riêng trong phụ lục.
+
+[5] Scikit-learn developers. Feature extraction and text feature extraction. \url{https://scikit-learn.org/stable/modules/feature_extraction.html}. Truy cập 29/11/2026.
+
+[6] Scikit-learn developers. Linear Models. \url{https://scikit-learn.org/stable/modules/linear_model.html}. Truy cập 29/11/2026.
+
+[7] CatBoost developers. How training is performed. \url{https://catboost.ai/docs/en/concepts/algorithm-main-stages}. Truy cập 29/11/2026.
+
+[8] Hồ sơ priority policy audit. artifacts/priority-policy-audit-v1/reports/findings-vi.md.
+
+[9] Hồ sơ global feature ablation. artifacts/global-feature-ablation-v1/findings-vi.md; final-findings-vi.md; reports/main/report.json.
+
+[10] Hồ sơ oracle headroom. artifacts/oracle-headroom-v1/reports/report.md.
+
+[11] Hồ sơ training neighbour và head audit. artifacts/training-neighbor-head-audit-v1/report-vi.md; reading-pack.md. Mẫu giới hạn chín ca và chín đối chứng.
+
+[12] Hồ sơ CE epoch/blend chọn bằng inner. artifacts/kaggle-ce-outer-review-v1/findings-vi.md; artifacts/kaggle-ce-review-v1/inner-selection-freeze.json. Kết quả foldwise và phép tổng hợp test được phân biệt.
+
+[13] Hồ sơ active release. \path{artifacts/abstract-v5-eval/release/cefc5f66670792dcedb8/request.json} và proof.json. CSV lưu tại reports/BTL\_CO3029/submission-active.csv. Recipe và cấu hình: \path{artifacts/ranking-optimization-v1/baseline-recipe.json} và docs/global-feature-ablation.md.
+
+[14] Hồ sơ author identity. artifacts/author-identity-v1/findings-vi.md. Coverage và kết quả tên tác giả theo train scope.
+
+[15] Hồ sơ MLP TA. artifacts/mlp-ta-v1/findings-vi.md. Menu activation và quyết định inner-selected.
+
+[16] Quan sát Public và kiểm chứng submission. artifacts/ce-adapter-submission-v1/public-result-user-reported.json; artifacts/ta-bagging-layout-recovery-v1/submission-devfit-v1/public-result-user-reported.json; artifacts/abstract-v5-eval/public-score-observation.json. Điểm do nhóm thực hiện báo, chưa xác minh độc lập trên Kaggle.
+
+[17] Hồ sơ thu thập tóm tắt. \path{docs/abstract-fulltext-harvest.md} và docs/abstract-quality-v5.md. Chi tiết phiên bản encoder và nguồn dữ liệu tại reports/BTL\_CO3029/DATA-PROVENANCE.md.
+
+[18] Thí nghiệm trích trường nội dung. \path{artifacts/structured-content-v1/final-findings-vi.md} (so sánh hai bộ đặc trưng \ensuremath{\times} hai thuật toán). Các lượt kiểm tra chất lượng sau đó được ghi tại extraction-generalization-v1/report-vi.md, \path{body-semantic-constrained-v1/findings-vi.md} và \path{reference-pilot-v1/findings-vi.md} trong artifacts.
+
+\clearpage\section*{PHỤ LỤC A THÔNG TIN BẢN NỘP VÀ ĐÓNG GÓP}\addcontentsline{toc}{section}{PHỤ LỤC A THÔNG TIN BẢN NỘP VÀ ĐÓNG GÓP}
+Kho mã nguồn của nhóm là \url{https://github.com/Arashi0881/CO3029_paper_ranking}. Nhánh main chứa mã huấn luyện, mã suy luận, dữ liệu tái lập và CSV đối chiếu. Người chấm chạy các lệnh ở đầu README sau khi clone.
+
+\begin{quote}\small\itshape Bảng A.1 Thông tin cần chốt trước khi nộp\end{quote}
+\par\smallskip
+\begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
+\rowcolors{2}{gray!7}{white}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.4700\linewidth}>{\raggedright\arraybackslash}p{0.4700\linewidth}@{}}
+\rowcolor{hcmutblue}
+\color{white}\textbf{\textbf{Trường}} & \color{white}\textbf{\textbf{Nội dung}} \\
+\endfirsthead
+\rowcolor{hcmutblue}\color{white}\textbf{\textbf{Trường}} & \color{white}\textbf{\textbf{Nội dung}} \\
+\endhead
+
+Tên đội Kaggle & [ĐIỀN TÊN ĐỘI KAGGLE] \\
+\addlinespace[2pt]
+
+Giảng viên và lớp & [ĐIỀN THEO THÔNG TIN MÔN HỌC] \\
+\addlinespace[2pt]
+
+Commit mã nguồn tái lập & \texttt{78fc9a66\hspace{0pt}9890420b\hspace{0pt}a15c1bf2\hspace{0pt}86167463\hspace{0pt}0e9afce9} \\
+\addlinespace[2pt]
+
+Submission identifier của active & [ĐIỀN ID KAGGLE TƯƠNG ỨNG CSV ACTIVE] \\
+\addlinespace[2pt]
+
+Final selected submission trên Kaggle & [XÁC NHẬN ID THỰC TẾ TRƯỚC HẠN] \\
+\addlinespace[2pt]
+
+Quyền truy cập repo nếu private & [KIỂM TRA QUYỀN CHO tuvn@hcmut.edu.vn] \\
+\end{longtable}\endgroup\par\smallskip
+\begin{quote}\small\itshape Bảng A.2 Đóng góp cá nhân cần điền đúng thực tế\end{quote}
+\par\smallskip
+\begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
+\rowcolors{2}{gray!7}{white}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.3028\linewidth}>{\raggedright\arraybackslash}p{0.2591\linewidth}>{\raggedright\arraybackslash}p{0.3781\linewidth}@{}}
+\rowcolor{hcmutblue}
+\color{white}\textbf{\textbf{Họ và tên}} & \color{white}\textbf{\textbf{MSSV}} & \color{white}\textbf{\textbf{Công việc và sản phẩm phụ trách}} \\
+\endfirsthead
+\rowcolor{hcmutblue}\color{white}\textbf{\textbf{Họ và tên}} & \color{white}\textbf{\textbf{MSSV}} & \color{white}\textbf{\textbf{Công việc và sản phẩm phụ trách}} \\
+\endhead
+
+[THÀNH VIÊN] & [MSSV] & [PHÂN TÍCH DỮ LIỆU / MODEL / KIỂM CHỨNG / BÁO CÁO THEO THỰC TẾ] \\
+\end{longtable}\endgroup\par\smallskip
+Thêm hàng theo số thành viên thực tế, tối đa năm; không tự quy đổi số commit thành tỷ lệ đóng góp. Bản soạn này không tự điền danh tính hoặc xác nhận ai đã thực hiện phần việc nào. Các mục trong ngoặc vuông cần hoàn thiện trước khi nộp.
+
+\clearpage\section*{PHỤ LỤC B HƯỚNG DẪN TÁI LẬP VÀ TRUY VẾT}\addcontentsline{toc}{section}{PHỤ LỤC B HƯỚNG DẪN TÁI LẬP VÀ TRUY VẾT}
+\subsection*{B.1 Input và phiên bản được sử dụng}\addcontentsline{toc}{subsection}{B.1 Input và phiên bản được sử dụng}
+Input gốc gồm train.csv, Test.csv và Submission.csv theo bộ dữ liệu cuộc thi; dữ liệu chuẩn hóa và hai ma trận SPECTER2 đóng băng của corpus v5 nằm trong active-inputs/. Các file có nhãn test không tồn tại trong recipe này. Khi lấy lại dữ liệu, phải giữ mapping id--split đúng embedding-rows.json, không ghép theo thứ tự dòng tình cờ.
+
+\begin{quote}\small\itshape Bảng B.1 Phiên bản numerical được protocol ghi nhận\end{quote}
+\par\smallskip
+\begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
+\rowcolors{2}{gray!7}{white}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.4700\linewidth}>{\raggedright\arraybackslash}p{0.4700\linewidth}@{}}
+\rowcolor{hcmutblue}
+\color{white}\textbf{\textbf{Thành phần}} & \color{white}\textbf{\textbf{Phiên bản}} \\
+\endfirsthead
+\rowcolor{hcmutblue}\color{white}\textbf{\textbf{Thành phần}} & \color{white}\textbf{\textbf{Phiên bản}} \\
+\endhead
+
+Python & 3.13.1 \\
+\addlinespace[2pt]
+
+NumPy / SciPy & 2.5.4 / 1.18.1 \\
+\addlinespace[2pt]
+
+pandas / scikit-learn & 3.0.6 / 1.9.1 \\
+\addlinespace[2pt]
+
+CatBoost & 1.2.10 \\
+\addlinespace[2pt]
+
+threadpoolctl & 3.7.0 \\
+\addlinespace[2pt]
+
+Encoder lịch sử & PyTorch 2.8.0 CPU; adapters 1.2.0; transformers 4.51.3 \\
+\end{longtable}\endgroup\par\smallskip
+Base SPECTER2 revision: \texttt{3447645e\hspace{0pt}1def9117\hspace{0pt}99720345\hspace{0pt}4fa44959\hspace{0pt}37bfbd83}. Proximity adapter revision: \texttt{20815596\hspace{0pt}30a80fc5\hspace{0pt}851d8f79\hspace{0pt}8a05ba81\hspace{0pt}e9468089}. Không thay checkpoint bằng latest rồi coi là cùng input. Encoder và numerical nhánh dùng các môi trường riêng; tái lập priority bằng cache không cần chạy encoder lần nữa.
+
+Seed historical CV là 261/262/263 theo configs/baseline.json. Các task outer/inner giữ train/evaluation IDs và seeds trong registration/splits; tái dùng các manifest đó thay vì tạo split ngẫu nhiên mới. CatBoost recipe dùng CPU bốn threads trong các lượt đã ghi; số workers và BLAS threads là tham số tài nguyên, không thay seeds hoặc training scope.
+
+\subsection*{B.2 Sinh priority và kiểm tra kết quả}\addcontentsline{toc}{subsection}{B.2 Sinh priority và kiểm tra kết quả}
+Clone repo, cài Python 3.13.1 và các phiên bản trong requirements-active.txt theo README. Dữ liệu đã có trong active-inputs/. Chạy các lệnh sau bằng Python của môi trường đã cài.
+
+\begin{lstlisting}
+$work = 'reports/BTL_CO3029'
+\end{lstlisting}
+\begin{lstlisting}
+python "$work/reproduce_active.py" --train-model output/trained.joblib
+\end{lstlisting}
+\begin{lstlisting}
+python "$work/reproduce_active.py" --model output/trained.joblib --out output/refit.csv
+\end{lstlisting}
+\begin{lstlisting}
+python "$work/validate_outer.py" active-inputs/outer
+\end{lstlisting}
+Lệnh train học lại vectorizer, Logistic, ba Ridge, PCA và CatBoost từ 2.494 bài train, đồng thời tạo tập tham chiếu cho kNN. Lệnh infer mở mô hình vừa ghi và tính priority. CSV có 596 ID, 388 priority dương và 208 số 0. Lệnh cuối chấm lại prediction development theo từng fold và tính trung bình Q, R và Score như Bảng 6.1.
+
+CSV SHA256: \texttt{8bfc5a03\hspace{0pt}752f50b4\hspace{0pt}982f2fb1\hspace{0pt}65aeeae8\hspace{0pt}df694e83\hspace{0pt}a2bb03d4\hspace{0pt}bb8b56c2\hspace{0pt}ae90824b}.
+
+\subsection*{B.3 Phần cứng và phạm vi tái lập}\addcontentsline{toc}{subsection}{B.3 Phần cứng và phạm vi tái lập}
+Máy kiểm tra chạy Windows với AMD Ryzen AI 9 HX 370 và khoảng 31,1 GiB RAM khả dụng. Quy trình huấn luyện và suy luận từ embedding đã lưu mất khoảng vài chục giây, tùy máy. CatBoost chạy 1.213 cây với bốn luồng CPU, seed 261.
+
+Repo chứa hai ma trận embedding đã khóa, chỉ mục (split, id), metadata và đầu ra của năm fold để chấm lại. Các lệnh kiểm tra checksum đầu vào trước khi huấn luyện hoặc suy luận. Trên Windows, CSV sinh từ mô hình mới khớp từng byte với CSV gốc. Bước validation khớp đến 12 chữ số thập phân. Trên macOS, huấn luyện lại có thể thay đổi một số priority. README hướng dẫn xuất CSV từ mô hình vừa huấn luyện và chạy thêm suy luận từ mô hình tham chiếu. Lượt kiểm chứng trên Apple Silicon cho thấy suy luận từ mô hình tham chiếu khớp SHA256 của CSV active. Xem nhật ký tại trang Actions của repo.
+
+\clearpage\section*{PHỤ LỤC C ĐỐI CHIẾU RUBRIC VỚI NỘI DUNG}\addcontentsline{toc}{section}{PHỤ LỤC C ĐỐI CHIẾU RUBRIC VỚI NỘI DUNG}
+\par\smallskip
+\begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.18}
+\rowcolors{2}{gray!7}{white}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.3302\linewidth}>{\raggedright\arraybackslash}p{0.2796\linewidth}>{\raggedright\arraybackslash}p{0.3302\linewidth}@{}}
+\rowcolor{hcmutblue}
+\color{white}\textbf{\textbf{Tiêu chí}} & \color{white}\textbf{\textbf{Điểm tối đa}} & \color{white}\textbf{\textbf{Phần cung cấp bằng chứng}} \\
+\endfirsthead
+\rowcolor{hcmutblue}\color{white}\textbf{\textbf{Tiêu chí}} & \color{white}\textbf{\textbf{Điểm tối đa}} & \color{white}\textbf{\textbf{Phần cung cấp bằng chứng}} \\
+\endhead
+
+Trình bày và rõ ràng & 1,0 & Cấu trúc chương, thuật ngữ, bảng/hình và references \\
+\addlinespace[2pt]
+
+Bài toán và domain & 1,5 & Chương 1 \\
+\addlinespace[2pt]
+
+Phân tích dữ liệu & 1,5 & Chương 2 \\
+\addlinespace[2pt]
+
+Insights & 1,5 & Chương 3 và diễn giải kết quả \\
+\addlinespace[2pt]
+
+Thiết kế và triển khai & 2,0 & Chương 4, Phụ lục B \\
+\addlinespace[2pt]
+
+Đánh giá, lỗi và công bằng & 2,0 & Chương 5--7 \\
+\addlinespace[2pt]
+
+Kết luận và insight tổng quát & 0,5 & Chương 8 \\
+\end{longtable}\endgroup\par\smallskip
+\begin{quote}\small\itshape Bảng này ánh xạ nội dung theo rubric, không phải tự chấm điểm. Điểm báo cáo do giảng viên đánh giá. Private và thứ hạng cuối chưa biết; điều kiện Public thấp hơn baseline chính thức cần đối chiếu baseline do môn quy định, không mặc định là active của nhóm.\end{quote}
+\end{document}
