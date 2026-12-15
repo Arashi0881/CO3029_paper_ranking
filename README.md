@@ -1,13 +1,17 @@
 # CO3029 · Xếp hạng ưu tiên đọc bài báo
 
-**[Báo cáo Word](reports/BTL_CO3029/Bao_cao_BTL_CO3029_Xep_hang_bai_bao.docx)** · **[CSV nộp](reports/BTL_CO3029/submission-active.csv)**
+**[Báo cáo PDF](reports/BTL_CO3029/latex/report.pdf)** · **[Bản Word](reports/BTL_CO3029/Bao_cao_BTL_CO3029_Xep_hang_bai_bao.docx)** · **[CSV nộp](reports/BTL_CO3029/submission-active.csv)**
+
+## Báo cáo LaTeX
+
+PDF được biên dịch từ [mã nguồn LaTeX](reports/BTL_CO3029/latex/report.tex). Chữ, bảng và khung mã dùng đen trắng; logo trường và biểu đồ giữ màu. Mục hồ sơ thực nghiệm nội bộ trong báo cáo trỏ tới các tệp `artifacts/` đã có trong repository. Cách biên dịch nằm trong [README LaTeX](reports/BTL_CO3029/latex/README.md).
 
 ## Chạy trên macOS
 
 Cần Git, Homebrew và quyền đọc repo private. Mở Terminal và chạy cả khối dưới đây. Git clone tải sẵn dữ liệu vào `active-inputs/`.
 
 ```sh
-git clone https://github.com/Arashi0881/CO3029_paper_ranking.git &&
+git clone --branch submission --single-branch https://github.com/Arashi0881/CO3029_paper_ranking.git &&
 cd CO3029_paper_ranking &&
 brew install uv libomp &&
 uv venv --python 3.13.1 .venv-active &&
@@ -27,7 +31,7 @@ GitHub Actions đã xác nhận `replayed.csv` khớp từng byte trên cả App
 Cần Git, uv và quyền đọc repo private. Mở PowerShell.
 
 ```powershell
-git clone https://github.com/Arashi0881/CO3029_paper_ranking.git
+git clone --branch submission --single-branch https://github.com/Arashi0881/CO3029_paper_ranking.git
 if ($LASTEXITCODE -ne 0) { throw 'Clone failed' }
 Set-Location CO3029_paper_ranking
 uv venv --python 3.13.1 .venv-active

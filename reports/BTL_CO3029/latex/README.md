@@ -1,6 +1,6 @@
 # Báo cáo CO3029 — bản LaTeX
 
-Đây là bản dàn trang LaTeX theo theme HCMUT trong `D:\Code\odometry\path-planning`. Nội dung báo cáo được chuyển từ bản Word hiện tại; không biên tập lại phần nội dung. Mục lục được tạo tự động để số trang khớp với bản PDF.
+Đây là bản LaTeX của báo cáo CO3029, dàn trang theo theme HCMUT. Nội dung kỹ thuật chính được giữ lại; phụ lục đối chiếu rubric đã bỏ, phần hướng dẫn tái lập vẫn còn. Chữ, bảng và khung mã dùng đen trắng; logo trường và biểu đồ giữ màu. Mục lục được tạo tự động để số trang khớp với bản PDF.
 
 ## Biên dịch
 
@@ -11,6 +11,6 @@ pdflatex -interaction=nonstopmode report.tex
 pdflatex -interaction=nonstopmode report.tex
 ```
 
-Các file `hcmut-report.cls`, logo trong `graphics/` và ba hình trong `figures/` là tài nguyên cần thiết của theme và báo cáo.
+Các file `hcmut-report.cls`, logo trong `graphics/` và ba hình trong `figures/` được lưu cùng báo cáo để biên dịch độc lập với thư mục theme ban đầu.
 
-`convert_report.py` ghi lại phép chuyển từ DOCX sang LaTeX. Muốn tạo lại `report.tex` bằng script này cần Python có `python-docx` và bản DOCX nguồn ở thư mục cha. Các tài nguyên theme đã nằm trong thư mục này. Để biên dịch hoặc chỉnh sửa trực tiếp báo cáo LaTeX, không cần chạy script chuyển đổi.
+`convert_report.py` ghi lại phép chuyển từ DOCX sang LaTeX, gồm định dạng đen trắng, bỏ phụ lục rubric và nhóm hồ sơ thực nghiệm nội bộ trong repository. Để tạo lại `report.tex`, cần Python có `python-docx` và DOCX nguồn trong `reports/BTL_CO3029/`. Để biên dịch hoặc chỉnh sửa trực tiếp báo cáo LaTeX, không cần chạy script chuyển đổi.
