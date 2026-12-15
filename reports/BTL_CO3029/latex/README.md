@@ -13,4 +13,4 @@ pdflatex -interaction=nonstopmode report.tex
 
 Các file `hcmut-report.cls`, logo trong `graphics/` và ba hình trong `figures/` được lưu cùng báo cáo để biên dịch độc lập với thư mục theme ban đầu.
 
-`convert_report.py` ghi lại phép chuyển từ DOCX sang LaTeX, gồm định dạng đen trắng, bỏ phụ lục rubric và nhóm hồ sơ thực nghiệm nội bộ trong repository. Để tạo lại `report.tex`, cần Python có `python-docx` và DOCX nguồn trong `reports/BTL_CO3029/`. Để biên dịch hoặc chỉnh sửa trực tiếp báo cáo LaTeX, không cần chạy script chuyển đổi.
+Chỉnh sửa nội dung trực tiếp trong `report.tex`. Mã nguồn LaTeX, class HCMUT, logo và các biểu đồ đều được lưu trong thư mục này.

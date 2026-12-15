@@ -1,6 +1,6 @@
 # CO3029 · Xếp hạng ưu tiên đọc bài báo
 
-**[Báo cáo PDF](reports/BTL_CO3029/latex/report.pdf)** · **[Bản Word](reports/BTL_CO3029/Bao_cao_BTL_CO3029_Xep_hang_bai_bao.docx)** · **[CSV nộp](reports/BTL_CO3029/submission-active.csv)**
+**[Báo cáo PDF](reports/BTL_CO3029/latex/report.pdf)** · **[CSV nộp](reports/BTL_CO3029/submission-active.csv)**
 
 ## Báo cáo LaTeX
 
