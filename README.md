@@ -8,7 +8,7 @@ PDF được biên dịch từ [mã nguồn LaTeX](reports/BTL_CO3029/latex/repo
 
 ## Chạy trên macOS
 
-Cần Git, Homebrew và quyền đọc repo private. Mở Terminal và chạy cả khối dưới đây. Git clone tải sẵn dữ liệu vào `active-inputs/`.
+Cần Git, Homebrew. Git clone tải sẵn dữ liệu vào `active-inputs/`.
 
 ```sh
 git clone --branch submission --single-branch https://github.com/Arashi0881/CO3029_paper_ranking.git &&
@@ -28,7 +28,7 @@ GitHub Actions đã xác nhận `replayed.csv` khớp từng byte trên cả App
 
 ## Chạy trên Windows
 
-Cần Git, uv và quyền đọc repo private. Mở PowerShell.
+Cần Git, uv. Mở PowerShell.
 
 ```powershell
 git clone --branch submission --single-branch https://github.com/Arashi0881/CO3029_paper_ranking.git
